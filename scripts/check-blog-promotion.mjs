@@ -101,10 +101,44 @@ export function assertStagedDeployment(staged, assignments) {
   }
 }
 
-async function readResponse(url, { headers, method, body } = {}) {
-  const response = await fetch(url, { headers, method, body, redirect: 'error', signal: AbortSignal.timeout(15000) });
+async function readResponse(url, { headers, method, body, signal = AbortSignal.timeout(15000) } = {}) {
+  const response = await fetch(url, { headers, method, body, redirect: 'error', signal });
   if (!response.ok) throw Error(`Rental release could not verify ${new URL(url).hostname} (${response.status})`);
   return response;
+}
+
+async function verifyStagedBlog(deployment, candidateManifest, candidate, readCandidateFile) {
+  const signal = AbortSignal.timeout(45000);
+  const fetchStaged = path => readResponse(new URL(path, deployment), { signal });
+  const stagedManifest = await (await fetchStaged(`/${sourceManifest}`)).arrayBuffer();
+  if (!Buffer.from(stagedManifest).equals(candidateManifest)) throw Error('Staged rental manifest does not match the checkout');
+
+  const pages = [];
+  for (const path of candidate.keys()) {
+    if (!blogJSON.test(path)) continue;
+    const slug = path.slice('blog/posts/'.length, -'.json'.length);
+    const post = JSON.parse((await readCandidateFile(path)).toString('utf8').replace(/^\uFEFF/, ''));
+    pages.push({ path: `/blog/${slug}/`, language: 'en', headline: post.en.title });
+    pages.push({ path: `/sr/blog/${slug}/`, language: 'sr-Latn', headline: post.sr.title });
+  }
+  const maxParallel = 6;
+  for (let offset = 0; offset < pages.length; offset += maxParallel) {
+    await Promise.all(pages.slice(offset, offset + maxParallel).map(async page => {
+      const canonical = `https://${businessAlias}${page.path}`;
+      const response = await fetchStaged(page.path);
+      const html = await response.text();
+      const schemaBlocks = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+      const article = schemaBlocks.some(([, block]) => {
+        const entry = JSON.parse(block);
+        return entry?.['@type'] === 'BlogPosting' && entry.mainEntityOfPage === canonical &&
+          entry.inLanguage === page.language && entry.headline === page.headline;
+      });
+      if (!response.headers.get('content-type')?.toLowerCase().startsWith('text/html') ||
+          !html.includes(`<link rel="canonical" href="${canonical}">`) || !article) {
+        throw Error(`Staged rental article does not match the checkout at ${page.path}`);
+      }
+    }));
+  }
 }
 
 export async function run([mode, checkout, previous]) {
@@ -170,6 +204,7 @@ export async function run([mode, checkout, previous]) {
     return;
   }
   assertStagedDeployment(staged, assignments);
+  await verifyStagedBlog(deploymentUrl, candidateManifest, candidate, readCandidate);
   const changes = await Promise.all(productionAliases.map(async alias => {
     const liveFiles = manifestFiles(JSON.parse(await liveManifest(alias)));
     return blogBytesChanged(candidate, liveFiles, readCandidate, { personal });

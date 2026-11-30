@@ -88,6 +88,8 @@
 
 .blog-list__intro .lead,
 .blog-article__intro .lead { margin-top: 1rem; }
+.blog-rental-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: .65rem; }
+.blog-rental-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .blog-list__posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.25vw, 1.75rem); }
 .blog-list__empty { padding-block: 1rem; border-block-start: 1px solid var(--blog-rule); color: var(--text-2); }
 

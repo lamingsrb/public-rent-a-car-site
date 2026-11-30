@@ -295,7 +295,9 @@ function initComposer(root) {
 
   const params = new URLSearchParams(location.search)
   setCar(params.get('car'))
-  applyTrip({ pickup: params.get('pickup') })
+  const pickup = params.get('pickup')
+  applyTrip({ pickup })
+  if (pickup) document.dispatchEvent(new CustomEvent('prc:tripupdate', { detail: { pickup: pickSel.value } }))
 }
 
 function showStaticState(root) {
