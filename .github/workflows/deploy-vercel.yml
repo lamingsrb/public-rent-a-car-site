@@ -61,8 +61,6 @@ jobs:
         run: |
           set -euo pipefail
           blog_changed=$(node scripts/check-blog-promotion.mjs promote . "$STAGED_URL")
-          timeout --kill-after=5s 70s npx --yes vercel@65.9.0 promote "$STAGED_URL" \
-            --scope public-hotel-rentacar --yes --timeout 60s
           printf 'blog_changed=%s\n' "$blog_changed" >> "$GITHUB_OUTPUT"
       - name: Confirm assigned rental alias
         shell: bash

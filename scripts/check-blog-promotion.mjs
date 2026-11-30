@@ -11,6 +11,7 @@ const fleetImage = /^public\/assets\/img\/fleet\/[a-z0-9-]+\/(?:\d{2}|card|cut)-
 const sourceManifest = 'public-source-manifest.json';
 const businessAlias = 'publicrentacar.rs';
 const demoAlias = 'public-rent-a-car.vercel.app';
+const productionAliases = [businessAlias, demoAlias];
 const clockOptions = { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -80,20 +81,21 @@ export function promotionAllowed({ changed, approved, period, now = Date.now(), 
   if (now + reserveMs >= end) throw Error('Rental blog publication has insufficient time to finish promotion');
 }
 
-export function assertStagedDeployment(staged, assignment) {
+export function assertStagedDeployment(staged, assignments) {
   if (staged.readySubstate !== 'STAGED' || staged.aliasError ||
-      !Array.isArray(staged.alias) || staged.alias.length !== 0 || assignment.deploymentId === staged.id) {
+      !Array.isArray(staged.alias) || staged.alias.length !== 0 ||
+      assignments.some(assignment => assignment.deploymentId === staged.id)) {
     throw Error('Rental deployment must stay staged until the cutoff check passes');
   }
 }
 
-async function readResponse(url, { headers } = {}) {
-  const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+async function readResponse(url, { headers, method, body } = {}) {
+  const response = await fetch(url, { headers, method, body, redirect: 'error', signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw Error(`Rental release could not verify ${new URL(url).hostname} (${response.status})`);
   return response;
 }
 
-async function run([mode, checkout, previous]) {
+export async function run([mode, checkout, previous]) {
   const root = resolve(checkout);
   const load = async (directory, path) => readFile(resolve(directory, path));
   const candidateManifest = await load(root, sourceManifest);
@@ -113,53 +115,66 @@ async function run([mode, checkout, previous]) {
   const team = process.env.EXPECTED_VERCEL_ORG_ID;
   const commit = process.env.GITHUB_SHA;
   const runId = process.env.GITHUB_RUN_ID;
-  const alias = approved ? businessAlias : demoAlias;
   const deploymentUrl = new URL(previous);
   if (!/^https:\/\/[a-z0-9-]+\.vercel\.app\/?$/.test(deploymentUrl.href) || !sha.test(commit) || !/^\d+$/.test(runId)) {
     throw Error('Invalid staged rental deployment reference');
   }
   const headers = { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` };
-  const vercel = async path => (await readResponse(`https://api.vercel.com/${path}?teamId=${team}`, { headers })).json();
-  const assignment = await vercel(`v4/aliases/${alias}`);
-  if (assignment.projectId !== project || assignment.alias !== alias || !/^dpl_[A-Za-z0-9]+$/.test(assignment.deploymentId)) {
-    throw Error('Vercel alias does not belong to the approved rental project');
-  }
+  const vercelUrl = path => `https://api.vercel.com/${path}?teamId=${team}`;
+  const vercel = async path => (await readResponse(vercelUrl(path), { headers })).json();
+  const readAssignments = () => Promise.all(productionAliases.map(async alias => {
+    const assignment = await vercel(`v4/aliases/${alias}`);
+    if (assignment.projectId !== project || assignment.alias !== alias || !/^dpl_[A-Za-z0-9]+$/.test(assignment.deploymentId)) {
+      throw Error('Vercel alias does not belong to the approved rental project');
+    }
+    return assignment;
+  }));
+  const assignments = await readAssignments();
   const staged = await vercel(`v13/deployments/${deploymentUrl.hostname}`);
   if (staged.projectId !== project || staged.ownerId !== team || staged.target !== 'production' ||
       staged.readyState !== 'READY' || staged.source !== 'cli' || staged.meta?.githubCommitSha !== commit ||
       staged.meta?.rentacarDeployRun !== runId || !/^dpl_[A-Za-z0-9]+$/.test(staged.id) || staged.url !== deploymentUrl.hostname) {
     throw Error('Staged rental deployment does not match the exact checkout and project');
   }
-  const live = async path => Buffer.from(await (await readResponse(`https://${alias}/${path}`, {
+  const liveManifest = async alias => Buffer.from(await (await readResponse(`https://${alias}/${sourceManifest}`, {
     headers: { 'Cache-Control': 'no-cache' },
   })).arrayBuffer());
   if (mode === 'confirm') {
-    if (staged.aliasAssigned !== true || staged.aliasError || staged.readySubstate !== 'PROMOTED' || assignment.deploymentId !== staged.id ||
-        !(await live(sourceManifest)).equals(candidateManifest)) throw Error('Rental alias does not serve the promoted snapshot');
+    if (staged.aliasAssigned !== true || staged.aliasError || staged.readySubstate !== 'PROMOTED' ||
+        assignments.some(assignment => assignment.deploymentId !== staged.id) ||
+        (await Promise.all(productionAliases.map(liveManifest))).some(manifest => !manifest.equals(candidateManifest))) {
+      throw Error('Rental aliases do not serve the promoted snapshot');
+    }
     if (!['true', 'false'].includes(process.env.RENTACAR_BLOG_CHANGED)) throw Error('Missing rental promotion check result');
     if (process.env.RENTACAR_BLOG_CHANGED === 'true') {
-      const promotedAt = Math.max(staged.aliasAssignedAt, assignment.updatedAt);
+      const promotedAt = Math.max(staged.aliasAssignedAt, ...assignments.map(assignment => assignment.updatedAt));
       if (!Number.isSafeInteger(promotedAt) || promotedAt <= 0) throw Error('Missing authoritative rental alias timestamp');
       promotionAllowed({ changed: true, approved, period, now: promotedAt });
     }
-    console.log(`Rental deploy run ${runId} confirmed ${staged.id} for ${commit} on ${alias}`);
+    console.log(`Rental deploy run ${runId} confirmed ${staged.id} for ${commit} on both rental aliases`);
     return;
   }
-  assertStagedDeployment(staged, assignment);
-  const liveFiles = manifestFiles(JSON.parse(await live(sourceManifest)));
-  const changed = await blogBytesChanged(candidate, liveFiles, readCandidate);
+  assertStagedDeployment(staged, assignments);
+  const changes = await Promise.all(productionAliases.map(async alias => {
+    const liveFiles = manifestFiles(JSON.parse(await liveManifest(alias)));
+    return blogBytesChanged(candidate, liveFiles, readCandidate);
+  }));
+  const changed = changes.includes(true);
   const githubHeaders = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
   const head = await (await readResponse('https://api.github.com/repos/lamingsrb/public-rent-a-car-site/git/ref/heads/main', {
     headers: githubHeaders,
   })).json();
   if (head.object?.sha !== commit) throw Error('Public main advanced before rental promotion');
-  const latest = await vercel(`v4/aliases/${alias}`);
-  if (latest.deploymentId !== assignment.deploymentId || latest.updatedAt !== assignment.updatedAt) {
+  const latest = await readAssignments();
+  if (latest.some((assignment, index) => assignment.deploymentId !== assignments[index].deploymentId ||
+      assignment.updatedAt !== assignments[index].updatedAt)) {
     throw Error('Rental alias changed during the promotion check');
   }
-  // The CI command is bounded to 75 seconds. Keep a two-minute reserve for
-  // provider work and propagation, and time this check after all network reads.
+  // Time this check after all network reads and reserve time for Vercel and propagation.
   promotionAllowed({ changed, approved, period, reserveMs: 120_000 });
+  await readResponse(vercelUrl(`v10/projects/${project}/promote/${staged.id}`), {
+    method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: '{}',
+  });
   console.log(changed ? 'true' : 'false');
 }
 
