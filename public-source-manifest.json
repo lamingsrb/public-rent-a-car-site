@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "019ddd03c2186d8eacff6e8cfeedb036f0533252",
+  "sourceRevision": "08dbf49082e647de13eef1ae67589286d5063a19",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "1b5cd5e41c1226a8e126ce5b63d4f70ba27fcbc1c6ef82f154e8ba870a7f7806",
+  "contentSHA256": "57ed5b95636a08a40118fbbeb083ff1f40121139404e2f620dca88443605745a",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -105,8 +105,8 @@
     },
     {
       "path": "css/fleet.css",
-      "bytes": 26764,
-      "sha256": "d2db3baa1c62bc9f4005590315987de51a852f0a204be31149c4132a268ae4f8",
+      "bytes": 26767,
+      "sha256": "d44e0c19084b3ac11f36c688766a4f34b431dda648da804ef685282702ec4753",
       "kind": "copied"
     },
     {
@@ -303,14 +303,14 @@
     },
     {
       "path": "js/cover.js",
-      "bytes": 8604,
-      "sha256": "eeaf73077094f0ed369a15eaa32d71311bb314a8d831f45073a66d5836e2c28f",
+      "bytes": 8646,
+      "sha256": "f305c1317e4b62d67f425e551f82842cefec9881adbfda3523261962e3ff375a",
       "kind": "copied"
     },
     {
       "path": "js/fleet.js",
-      "bytes": 63049,
-      "sha256": "fe3ea960611788bc8d508ceae1518a91453181015d2deb279faa0a7fd63c7669",
+      "bytes": 63783,
+      "sha256": "499c4710db146049c0a0d877dfa417b67e1d929cf7dadc11319d2284c84528d5",
       "kind": "copied"
     },
     {
@@ -1713,8 +1713,8 @@
     },
     {
       "path": "sections/cover.html",
-      "bytes": 9120,
-      "sha256": "2ee6e1cbe26914d4a5febf8cbadd4dd6af66f3a4abe095910313ee6870692e41",
+      "bytes": 9135,
+      "sha256": "cf5dc131749def584306bca09245256acc5cb9667a1c4e36241fe23219e84709",
       "kind": "copied"
     },
     {
@@ -1785,8 +1785,8 @@
     },
     {
       "path": "vite.config.js",
-      "bytes": 6025,
-      "sha256": "ea42f5bcaa0bd4edc64640007994b0e85ba7bcdbb5b94febcc64e006a41eb792",
+      "bytes": 4965,
+      "sha256": "9b782a72c6bc5f048c7d833bf5af3042aa972d3d41cd73abe1ad256acc479831",
       "kind": "copied"
     }
   ],

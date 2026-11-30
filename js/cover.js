@@ -51,6 +51,7 @@ export function init() {
   const stage = root.querySelector('[data-drive-stage]')
   const host = root.querySelector('[data-drive-scene]')
   const poster = host.querySelector('[data-drive-poster]')
+  const posterImage = poster.querySelector('img')
   const caption = root.querySelector('[data-scene-caption]')
   const acts = [...root.querySelectorAll('[data-drive-act]')]
   const stops = [0, .34, .67, 1]
@@ -66,6 +67,7 @@ export function init() {
     if (fallbackReason) stage.dataset.fallbackReason = host.dataset.fallbackReason = fallbackReason
     else { delete stage.dataset.fallbackReason; delete host.dataset.fallbackReason }
     poster.hidden = next !== 'fallback'
+    if (next === 'fallback') posterImage.loading = 'eager'
     host.classList.toggle('is-live', next === 'ready')
   }
   setSceneState('loading')
@@ -143,8 +145,7 @@ export function init() {
       })
     } catch (error) {if(sceneState!=='fallback')fallback('scene-load-failed');console.warn('[drive] Actual fleet photo fallback:',error.message)}
   }
-  const defer = async () => {
-    try {await host.querySelector('img')?.decode()} catch {}
+  const defer = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if ('requestIdleCallback' in window) requestIdleCallback(load,{timeout:1200})
       else setTimeout(load,0)

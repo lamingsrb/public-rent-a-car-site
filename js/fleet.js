@@ -917,6 +917,23 @@ function startLoopingGallery() {
     // Keep native touch momentum and manual smooth scrolling undisturbed.
     interactionTimer = setTimeout(() => hold('interaction', false), 1600)
   }
+  const onWheel = event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey) return
+    interact()
+    const { deltaMode, deltaX, deltaY } = event
+    if (!event.cancelable || event.shiftKey || Math.abs(deltaX) >= Math.abs(deltaY)) return
+
+    const left = track.scrollLeft
+    const remaining = deltaY > 0 ? max - left : left
+    // At either edge, leave vertical scrolling to the page.
+    if (remaining < 1) return
+
+    const unit = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+      : deltaMode === WheelEvent.DOM_DELTA_PAGE ? track.clientWidth : 1
+    const distance = Math.max(1, Math.abs(deltaY) * unit)
+    event.preventDefault()
+    track.scrollLeft = clamp(left + Math.sign(deltaY) * distance, 0, max)
+  }
   const rebind = ({ reset = false } = {}) => {
     updating = false
     if (reset) {
@@ -994,7 +1011,7 @@ function startLoopingGallery() {
     e.stopImmediatePropagation()
   }, true)
   on(track, 'dragstart', e => e.preventDefault())
-  on(track, 'wheel', interact, { passive: true })
+  on(track, 'wheel', onWheel, { passive: false })
   on(track, 'keydown', e => {
     if (e.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()

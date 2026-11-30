@@ -338,7 +338,7 @@ html:has(.fleet__dialog[open]) { scrollbar-gutter: stable; }
   overflow-x:auto; overflow-y:hidden;
   scroll-snap-type:none;
   scroll-behavior:auto;
-  overscroll-behavior-x:contain;
+  overscroll-behavior:contain auto;
   overflow-anchor:none;
   scrollbar-width:thin;
   scrollbar-color:var(--showroom-muted) transparent;

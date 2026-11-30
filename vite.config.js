@@ -1,7 +1,7 @@
 // Vite config — Public Rent a Car
 // - htmlPartials(): lets index.html pull section partials with
 //   `<!-- @include sections/hero.html -->` so parallel authors own separate files.
-// - manualChunks: three / gsap / lenis get their own long-cacheable chunks.
+// - manualChunks: Three, GSAP and Lenis have cacheable chunks. Fleet loads Flip when needed.
 // - {{DOBRACINA_NO}}: the Dobracina street number is not confirmed (brief 11.2). The token may appear in any HTML partial, JS
 //   module or i18n JSON; it renders as process.env.DOBRACINA_NO ?? '' (empty), so setting the env var at build time fills every
 //   occurrence at once. HTML via the partials step, JS/JSON via transform (dev + build), final chunks via renderChunk.
@@ -61,8 +61,7 @@ function htmlPartials() {
   }
 }
 
-// Build-only HTML post-processing: strip authoring comments (CLIENT-CONFIRM notes, partial begin/end markers) from the served
-// document and add a hero image preload derived from the cover <img> (same srcset/sizes, so no double download).
+// Build-only HTML post-processing: apply the configured origin and strip authoring comments.
 function htmlShip() {
   let isBuild = false
   return {
@@ -72,23 +71,7 @@ function htmlShip() {
       order: 'post',
       handler(html) {
         if (!isBuild) return html
-        let out = html
-        const m = out.match(/<img[^>]*class="cover__img"[^>]*>/)
-        if (m) {
-          const srcset = (m[0].match(/\ssrcset="([^"]+)"/) || [])[1]
-          const sizes = (m[0].match(/\ssizes="([^"]+)"/) || [])[1]
-          if (srcset) {
-            const mobileSource = out.match(/<source[^>]*data-hero-mobile[^>]*>/)
-            const mobileSrc = mobileSource && (mobileSource[0].match(/\ssrcset="([^"]+)"/) || [])[1]
-            const tag = `<link rel="preload" as="image"${mobileSrc ? ' media="(min-width:701px)"' : ''} imagesrcset="${srcset}"${sizes ? ` imagesizes="${sizes}"` : ''} fetchpriority="high">` +
-              (mobileSrc ? `\n<link rel="preload" as="image" media="(max-width:700px)" href="${mobileSrc}" fetchpriority="high">` : '')
-            out = out.replace('</head>', `  ${tag}
-</head>`)
-          }
-        }
-        out = out.replaceAll('https://publicrentacar.rs', launch.origin)
-        // keep conditional comments (none today) and strip everything else
-        return out.replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
+        return html.replaceAll('https://publicrentacar.rs', launch.origin).replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
       },
     },
   }
@@ -129,7 +112,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/three')) return 'three'
-          if (id.includes('node_modules/gsap')) return 'gsap'
+          if (id.includes('node_modules/gsap')) return id.endsWith('/Flip.js') ? 'flip' : 'gsap'
           if (id.includes('node_modules/lenis')) return 'lenis'
         },
       },
