@@ -24,9 +24,7 @@ jobs:
     env:
       EXPECTED_VERCEL_ORG_ID: team_q4RaIK40c2Iesb8YrpHNowFG
       EXPECTED_VERCEL_PROJECT_ID: prj_BTZu2FmoDnUBRzMeJBb92L8KMwg6
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -36,19 +34,58 @@ jobs:
           node-version: "24"
       - name: Validate rental client target
         shell: bash
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           set -euo pipefail
-          test -n "$VERCEL_TOKEN"
-          [[ "$EXPECTED_VERCEL_PROJECT_ID" == prj_* ]]
           test "$VERCEL_ORG_ID" = "$EXPECTED_VERCEL_ORG_ID"
           test "$VERCEL_PROJECT_ID" = "$EXPECTED_VERCEL_PROJECT_ID"
+      - name: Build production on GitHub Actions
+        shell: bash
+        env:
+          SITE_URL: https://publicrentacar.rs
+          SITE_INDEXABLE: 'true'
+          VERCEL_ENV: production
+          PRC_GA4_ID: ${{ vars.PRC_GA4_ID }}
+          PRC_ADS_SEND_TO: ${{ vars.PRC_ADS_SEND_TO }}
+        run: |
+          set -euo pipefail
+          test -z "${VERCEL_TOKEN:-}"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import { mkdirSync, writeFileSync } from 'node:fs';
+          // The reviewed linking metadata is public. App runtime values stay on Vercel.
+          mkdirSync('.vercel');
+          writeFileSync('.vercel/project.json', JSON.stringify({
+            projectId: process.env.EXPECTED_VERCEL_PROJECT_ID,
+            orgId: process.env.EXPECTED_VERCEL_ORG_ID,
+            projectName: 'public-rent-a-car',
+            settings: {
+              framework: 'vite', nodeVersion: '24.x', rootDirectory: null,
+              installCommand: 'npm ci', buildCommand: 'npm run build',
+              devCommand: null, outputDirectory: 'dist', directoryListing: false,
+            },
+          }));
+          JS
+          npx --yes vercel@65.9.0 build --prod --yes
+          test -f .vercel/output/config.json
+          cmp public-source-manifest.json .vercel/output/static/public-source-manifest.json
+          test -f .vercel/output/functions/api/inquiry.func/.vc-config.json
       - name: Stage this public checkout
         id: stage
         shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           set -euo pipefail
-          deployment=$(npx --yes vercel@65.9.0 deploy --prod --skip-domain --yes \
-            --meta "rentacarDeployRun=$GITHUB_RUN_ID")
+          test -n "$VERCEL_TOKEN"
+          test "$VERCEL_ORG_ID" = "$EXPECTED_VERCEL_ORG_ID"
+          test "$VERCEL_PROJECT_ID" = "$EXPECTED_VERCEL_PROJECT_ID"
+          deployment=$(npx --yes vercel@65.9.0 deploy --prebuilt --prod --skip-domain --yes \
+            --meta "rentacarDeployRun=$GITHUB_RUN_ID" --meta 'releaseBuild=github-prebuilt')
           [[ "$deployment" =~ ^https://[a-z0-9-]+\.vercel\.app/?$ ]]
           printf 'url=%s\n' "$deployment" >> "$GITHUB_OUTPUT"
       - name: Promote approved public revision
@@ -57,6 +94,7 @@ jobs:
         env:
           STAGED_URL: ${{ steps.stage.outputs.url }}
           GITHUB_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
           VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED }}
         run: |
@@ -68,6 +106,7 @@ jobs:
         env:
           STAGED_URL: ${{ steps.stage.outputs.url }}
           RENTACAR_BLOG_CHANGED: ${{ steps.promote.outputs.blog_changed }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
           VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED }}
         run: |
