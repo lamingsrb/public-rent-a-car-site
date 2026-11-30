@@ -80,6 +80,13 @@ export function promotionAllowed({ changed, approved, period, now = Date.now(), 
   if (now + reserveMs >= end) throw Error('Rental blog publication has insufficient time to finish promotion');
 }
 
+export function assertStagedDeployment(staged, assignment) {
+  if (staged.readySubstate !== 'STAGED' || staged.aliasError ||
+      !Array.isArray(staged.alias) || staged.alias.length !== 0 || assignment.deploymentId === staged.id) {
+    throw Error('Rental deployment must stay staged until the cutoff check passes');
+  }
+}
+
 async function readResponse(url, { headers } = {}) {
   const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw Error(`Rental release could not verify ${new URL(url).hostname} (${response.status})`);
@@ -138,9 +145,7 @@ async function run([mode, checkout, previous]) {
     console.log(`Rental deploy run ${runId} confirmed ${staged.id} for ${commit} on ${alias}`);
     return;
   }
-  if (staged.aliasAssigned || staged.readySubstate !== 'STAGED' || assignment.deploymentId === staged.id) {
-    throw Error('Rental deployment must stay staged until the cutoff check passes');
-  }
+  assertStagedDeployment(staged, assignment);
   const liveFiles = manifestFiles(JSON.parse(await live(sourceManifest)));
   const changed = await blogBytesChanged(candidate, liveFiles, readCandidate);
   const githubHeaders = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
