@@ -39,8 +39,9 @@ export function manifestFiles(manifest) {
   return entries;
 }
 
-export async function blogBytesChanged(next, current, readCandidateFile) {
+export async function blogBytesChanged(next, current, readCandidateFile, { personal = false } = {}) {
   const checked = new Set([...next.keys(), ...current.keys()].filter(path => blogJSON.test(path) || blogImage.test(path)));
+  const approvedContentPaths = new Set();
   for (const [path, file] of next) {
     if (!blogJSON.test(path)) continue;
     const bytes = await readCandidateFile(path);
@@ -51,6 +52,8 @@ export async function blogBytesChanged(next, current, readCandidateFile) {
       throw Error('Rental post image is outside the reviewed snapshot');
     }
     checked.add(image);
+    approvedContentPaths.add(path);
+    if (blogImage.test(image)) approvedContentPaths.add(image);
   }
   for (const path of checked) {
     const file = next.get(path);
@@ -58,12 +61,21 @@ export async function blogBytesChanged(next, current, readCandidateFile) {
     const bytes = await readCandidateFile(path);
     if (bytes.length !== file.bytes || hash(bytes) !== file.sha256) throw Error('Rental image does not match its manifest');
   }
-  return [...checked].some(path => next.get(path)?.sha256 !== current.get(path)?.sha256);
+  const changed = [...checked].some(path => next.get(path)?.sha256 !== current.get(path)?.sha256);
+  if (changed && personal) {
+    const paths = new Set([...next.keys(), ...current.keys()]);
+    for (const path of paths) {
+      if (next.get(path)?.sha256 !== current.get(path)?.sha256 && !approvedContentPaths.has(path)) {
+        throw Error('Personal rental blog approval only permits posts and their referenced blog images');
+      }
+    }
+  }
+  return changed;
 }
 
 export function promotionAllowed({ changed, approved, period, now = Date.now(), reserveMs = 0 }) {
   if (!changed) return;
-  if (!approved) throw Error('Business blog publication has not been approved');
+  if (!approved) throw Error('Rental blog publication has not been approved');
   if (period?.site !== businessAlias || period.timezone !== 'Europe/Belgrade') throw Error('Invalid rental blog period');
   const local = new Intl.DateTimeFormat('en-CA', clockOptions);
   const dateInZone = value => {
@@ -101,11 +113,14 @@ export async function run([mode, checkout, previous]) {
   const candidateManifest = await load(root, sourceManifest);
   const candidate = manifestFiles(JSON.parse(candidateManifest));
   const period = JSON.parse(await load(root, 'scripts/rental-blog-period.json'));
-  const approved = process.env.VERCEL_RENTACAR_BLOG_ENABLED === 'true';
+  const business = process.env.VERCEL_RENTACAR_BLOG_ENABLED === 'true';
+  const personal = process.env.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED === 'true';
+  if (business && personal) throw Error('Choose a single rental blog publication approval');
+  const approved = business || personal;
   const readCandidate = path => load(root, path);
   if (mode === 'export') {
     const mirrored = previous === 'empty' ? new Map() : manifestFiles(JSON.parse(await readFile(previous)));
-    const changed = await blogBytesChanged(candidate, mirrored, readCandidate);
+    const changed = await blogBytesChanged(candidate, mirrored, readCandidate, { personal });
     promotionAllowed({ changed, approved, period });
     return;
   }
@@ -157,7 +172,7 @@ export async function run([mode, checkout, previous]) {
   assertStagedDeployment(staged, assignments);
   const changes = await Promise.all(productionAliases.map(async alias => {
     const liveFiles = manifestFiles(JSON.parse(await liveManifest(alias)));
-    return blogBytesChanged(candidate, liveFiles, readCandidate);
+    return blogBytesChanged(candidate, liveFiles, readCandidate, { personal });
   }));
   const changed = changes.includes(true);
   const githubHeaders = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };

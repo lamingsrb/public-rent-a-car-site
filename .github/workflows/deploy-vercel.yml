@@ -58,6 +58,7 @@ jobs:
           STAGED_URL: ${{ steps.stage.outputs.url }}
           GITHUB_TOKEN: ${{ github.token }}
           VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
+          VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED }}
         run: |
           set -euo pipefail
           blog_changed=$(node scripts/check-blog-promotion.mjs promote . "$STAGED_URL")
@@ -68,6 +69,7 @@ jobs:
           STAGED_URL: ${{ steps.stage.outputs.url }}
           RENTACAR_BLOG_CHANGED: ${{ steps.promote.outputs.blog_changed }}
           VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
+          VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED }}
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5 6; do
