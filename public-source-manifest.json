@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "31302801237b7bb4a3d4d687797d189cbeec43a1",
+  "sourceRevision": "13bc000b52425bb2862fd9a07aef18aab43a2389",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "7df864ce8ae7e05f8b2adaf5bc54dfe9782fa4a0b23c103dce955d2bf358573b",
+  "contentSHA256": "c00904989a7bd7d2b1e957aeaefbcffdad29cd248931be5ab0735cf9f06f4fbf",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -99,8 +99,8 @@
     },
     {
       "path": "css/fleet-showroom.css",
-      "bytes": 14476,
-      "sha256": "7e7772018280542c0ef2bbfb6eaad96014e433c3875f5f825a821dc2629ce609",
+      "bytes": 14617,
+      "sha256": "07ad26c6120ed6f38d20c219f9ab43bad929384e1e70070b8e52db9295ed0c3a",
       "kind": "copied"
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "path": "css/redesign.css",
-      "bytes": 8510,
-      "sha256": "1d1a1cc99d3fb32b8460c3b49abaa171a11e041d3d8d9a2fead1fdb90c758491",
+      "bytes": 9620,
+      "sha256": "8b9068846f2b9be4a2099a1d4839cf63af8e694e906a6a43cccc084423abd889",
       "kind": "copied"
     },
     {
@@ -393,8 +393,8 @@
     },
     {
       "path": "js/lib/motion-mode.js",
-      "bytes": 2100,
-      "sha256": "66f818dd361881eb9f1a73684554297c39e3f64b96d132998e47923696a953fe",
+      "bytes": 2238,
+      "sha256": "a9b787f648f9b1b3896e068f302396ed5c5065c055bb5b6da902402044ac79be",
       "kind": "copied"
     },
     {

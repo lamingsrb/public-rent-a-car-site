@@ -5,7 +5,7 @@
 // Side effect on import: sets the html classes. The inline <head> script in index.html mirrors the static branch so the
 // first paint is already static; this module is the source of truth (it also adds mode-lite / mode-full).
 // static: prefers-reduced-motion OR localStorage prc.motion === "off"
-// lite  : navigator.connection.saveData, deviceMemory <= 2, hardwareConcurrency <= 2, or sessionStorage['prc.lite'] === '1'
+// lite  : save-data, a very slow touch connection, low memory/CPU, or sessionStorage['prc.lite'] === '1'
 // full  : everything else
 // Debug override (QA only, not persisted): ?mode=full|lite|static
 const root = document.documentElement
@@ -41,9 +41,11 @@ function detect() {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduced || storedMotionOff()) return 'static'
   const c = navigator.connection
+  const slowTouchNetwork = (c?.effectiveType === '2g' || c?.effectiveType === 'slow-2g')
+    && window.matchMedia('(pointer: coarse)').matches
   const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2
   const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2
-  if ((c && c.saveData) || lowMem || lowCpu || sessionLite()) return 'lite'
+  if (c?.saveData || slowTouchNetwork || lowMem || lowCpu || sessionLite()) return 'lite'
   return 'full'
 }
 
