@@ -21,6 +21,7 @@ const COPY = {
     sources: 'Sources', quote: 'Ask for a quote', contact: 'Contact',
     compareFleet: 'Compare rental cars', terms: 'Read the rental terms',
     rentalLinks: 'Rental information', related: 'More rental guides',
+    contents: 'In this guide', updated: 'Updated',
   },
   sr: {
     skip: 'Pređite na sadržaj', nav: 'Glavna navigacija', language: 'Jezik', home: 'Početna', fleet: 'Vozila', blog: 'Blog',
@@ -29,6 +30,7 @@ const COPY = {
     sources: 'Izvori', quote: 'Zatražite ponudu', contact: 'Kontakt',
     compareFleet: 'Uporedite vozila za najam', terms: 'Pročitajte uslove najma',
     rentalLinks: 'Informacije o najmu', related: 'Još vodiča za iznajmljivanje',
+    contents: 'U ovom vodiču', updated: 'Ažurirano',
   },
 }
 
@@ -140,8 +142,8 @@ function photo(post, lang, priority) {
   return `<img src="${escape(post.image)}" alt="${escape(post[lang].imageAlt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
 }
 
-function time(post, lang) {
-  return `<time datetime="${post.publishedAt}">${displayDate(post.publishedAt, lang)}</time>`
+function time(date, lang) {
+  return `<time datetime="${date}">${displayDate(date, lang)}</time>`
 }
 
 const aboutAirport = post => /(?:^|-)airport(?:-|$)/.test(post.slug)
@@ -160,17 +162,17 @@ function rentalLinks(lang, post) {
 function listing(posts, lang) {
   const copy = COPY[lang]
   return `<div class="blog-list wrap">
-    <header class="blog-list__intro"><h1>${copy.listingTitle}</h1><p class="lead">${copy.listingDescription}</p>${rentalLinks(lang)}</header>
+    <header class="blog-list__intro"><div><h1>${copy.listingTitle}</h1><p class="lead">${copy.listingDescription}</p></div>${rentalLinks(lang)}</header>
     ${posts.length ? `<div class="blog-list__posts">${posts.map((post, index) => {
       const article = post[lang]
       return `<article class="blog-card${index === 0 ? ' blog-card--lead' : ''}">
         <a class="blog-card__link" href="${pagePath(lang, post.slug)}" aria-labelledby="blog-item-${index}">
           <div class="blog-card__image">${photo(post, lang, index === 0)}</div>
           <div class="blog-card__content">
-            ${time(post, lang)}
+            ${time(post.publishedAt, lang)}
             <h2 id="blog-item-${index}">${escape(article.title)}</h2>
             <p>${escape(article.description)}</p>
-            <span class="blog-card__more" aria-hidden="true">${copy.read} <span>↗</span></span>
+            <span class="blog-card__more" aria-hidden="true">${copy.read} <span>→</span></span>
           </div>
         </a>
       </article>`
@@ -181,21 +183,33 @@ function listing(posts, lang) {
 function articleBody(post, posts, lang) {
   const copy = COPY[lang]
   const article = post[lang]
+  const sections = article.sections.map((section, index) => ({ ...section, id: `guide-section-${index + 1}` }))
+  const headings = sections.filter(section => section.heading)
   const sources = article.sources?.map(source => `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')
   const airportGuide = pagePath(lang, post.slug) === AIRPORT[lang].guide
   const related = posts.filter(entry => entry.slug !== post.slug)
     .sort((a, b) => Number(aboutAirport(b) === aboutAirport(post)) - Number(aboutAirport(a) === aboutAirport(post)))
     .slice(0, 3)
   return `<article class="blog-article wrap">
-    <header class="blog-article__intro">
-      <a class="blog-back" href="${pagePath(lang)}"><span aria-hidden="true">←</span> ${copy.back}</a>
-      ${time(post, lang)}
-      <h1>${escape(article.title)}</h1>
-      <p class="lead">${escape(article.description)}</p>
+    <a class="blog-back" href="${pagePath(lang)}"><span aria-hidden="true">←</span> ${copy.back}</a>
+    <header class="blog-article__hero">
+      <div class="blog-article__intro">
+        <div class="blog-article__dates">
+          ${time(post.publishedAt, lang)}
+          ${post.updatedAt && post.updatedAt !== post.publishedAt ? `<span>${copy.updated} ${time(post.updatedAt, lang)}</span>` : ''}
+        </div>
+        <h1>${escape(article.title)}</h1>
+        <p class="lead">${escape(article.description)}</p>
+      </div>
+      <div class="blog-article__image">${photo(post, lang, true)}</div>
     </header>
-    <div class="blog-article__image">${photo(post, lang, true)}</div>
-    <div class="blog-article__content">
-      ${article.sections.map(section => `<div>${section.heading ? `<h2>${escape(section.heading)}</h2>` : ''}${section.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>`).join('')}
+    <div class="blog-article__layout${headings.length > 1 ? ' blog-article__layout--indexed' : ''}">
+      ${headings.length > 1 ? `<nav class="blog-toc" aria-labelledby="blog-toc-title">
+        <p id="blog-toc-title">${copy.contents}</p>
+        <ul>${headings.map(section => `<li><a href="#${section.id}">${escape(section.heading)}</a></li>`).join('')}</ul>
+      </nav>` : ''}
+      <div class="blog-article__content">
+      ${sections.map(section => `<div class="blog-article__section"${section.heading ? ` id="${section.id}"` : ''}>${section.heading ? `<h2>${escape(section.heading)}</h2>` : ''}${section.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>`).join('')}
       ${sources ? `<section class="blog-article__sources"><h2>${copy.sources}</h2><ul>${sources}</ul></section>` : ''}
       <div class="blog-article__actions">
         <a class="btn btn--ink" href="/?lang=${lang}${airportGuide ? '&amp;pickup=airport' : ''}#contact">${copy.quote} <span aria-hidden="true">↗</span></a>
@@ -203,6 +217,7 @@ function articleBody(post, posts, lang) {
       </div>
       ${related.length ? `<section class="blog-article__sources"><h2>${copy.related}</h2><ul>${related.map(entry =>
         `<li><a href="${pagePath(lang, entry.slug)}">${escape(entry[lang].title)}</a></li>`).join('')}</ul></section>` : ''}
+      </div>
     </div>
   </article>`
 }
@@ -216,7 +231,7 @@ function body({ lang, post, posts }) {
     <div class="blog-header__inner wrap">
       ${brand}
       <nav class="blog-header__links" aria-label="${copy.nav}">
-        <a href="${home}">${copy.home}</a><a href="${localePath(lang, 'cars/')}">${copy.fleet}</a><a href="${pagePath(lang)}"${post ? '' : ' aria-current="page"'}>${copy.blog}</a>
+        <a href="${home}">${copy.home}</a><a href="${localePath(lang, 'cars/')}">${copy.fleet}</a><a href="${pagePath(lang)}" aria-current="${post ? 'location' : 'page'}">${copy.blog}</a>
       </nav>
       <div class="blog-header__langs" role="group" aria-label="${copy.language}">
         ${LANGS.map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${TAGS[code]}" lang="${TAGS[code]}" aria-label="${code === 'en' ? 'English' : 'Srpski'}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
