@@ -1,0 +1,248 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { AIRPORT } from '../legacy/copy.mjs'
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url))
+const LANGS = ['en', 'sr']
+const TAGS = { en: 'en', sr: 'sr-Latn' }
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const IMAGE = /^\/assets\/img\/(?:fleet\/[a-z0-9-]+\/(?:\d{2}|card|cut)-\d+|blog\/[a-z0-9]+(?:-[a-z0-9]+)*)\.webp$/
+const HEAD = '<template data-blog-head></template>'
+const BODY = '<template data-blog-body></template>'
+
+const COPY = {
+  en: {
+    skip: 'Skip to content', nav: 'Main navigation', language: 'Language', home: 'Home', fleet: 'Fleet', blog: 'Blog',
+    listingTitle: 'Car rental in Belgrade', listingDescription: 'Guides to renting a car, picking it up and planning your time in Belgrade.',
+    noPosts: 'There are no published articles yet.', read: 'Read the guide', back: 'All articles',
+    sources: 'Sources', quote: 'Ask for a quote', contact: 'Contact',
+  },
+  sr: {
+    skip: 'Pređite na sadržaj', nav: 'Glavna navigacija', language: 'Jezik', home: 'Početna', fleet: 'Vozila', blog: 'Blog',
+    listingTitle: 'Iznajmljivanje vozila u Beogradu', listingDescription: 'Vodiči za iznajmljivanje i preuzimanje vozila i planiranje boravka u Beogradu.',
+    noPosts: 'Još nema objavljenih članaka.', read: 'Pročitajte vodič', back: 'Svi članci',
+    sources: 'Izvori', quote: 'Zatražite ponudu', contact: 'Kontakt',
+  },
+}
+
+const text = value => typeof value === 'string' && value.trim().length > 0
+const escape = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
+
+function isDate(value) {
+  if (typeof value !== 'string' || !DATE.test(value)) return false
+  const date = new Date(value)
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value
+}
+
+function isSource(source) {
+  if (!text(source?.label) || !text(source?.url)) return false
+  try {
+    const url = new URL(source.url)
+    return url.protocol === 'https:' && !url.username && !url.password
+  } catch {
+    return false
+  }
+}
+
+function isArticle(article) {
+  return text(article?.title) && text(article.description) && text(article.imageAlt) &&
+    Array.isArray(article.sections) && article.sections.length > 0 && article.sections.every(section =>
+      section && (section.heading === undefined || text(section.heading)) &&
+      Array.isArray(section.paragraphs) && section.paragraphs.length > 0 && section.paragraphs.every(text)) &&
+    (article.sources === undefined || (Array.isArray(article.sources) && article.sources.every(isSource)))
+}
+
+export function readBlogPosts(root = ROOT) {
+  const directory = resolve(root, 'blog/posts')
+  if (!existsSync(directory)) return []
+  return readdirSync(directory, { withFileTypes: true })
+    .filter(file => file.isFile() && file.name.endsWith('.json'))
+    .map(file => {
+      const slug = file.name.slice(0, -5)
+      const path = resolve(directory, file.name)
+      const post = JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''))
+      if (!post || !SLUG.test(slug) || (post.slug !== undefined && post.slug !== slug) ||
+          !isDate(post.publishedAt) || (post.updatedAt !== undefined && (!isDate(post.updatedAt) || post.updatedAt < post.publishedAt)) ||
+          typeof post.image !== 'string' || !IMAGE.test(post.image) || !existsSync(resolve(root, `public${post.image}`)) ||
+          !LANGS.every(lang => isArticle(post[lang]))) {
+        throw new Error(`Invalid blog post at blog/posts/${file.name}. See blog/README.md.`)
+      }
+      return { ...post, slug }
+    })
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug))
+}
+
+function pagePath(lang, slug) {
+  const listing = lang === 'sr' ? '/sr/blog/' : '/blog/'
+  return slug ? `${listing}${slug}/` : listing
+}
+
+export function blogPaths(posts = readBlogPosts()) {
+  return LANGS.flatMap(lang => [pagePath(lang), ...posts.map(post => pagePath(lang, post.slug))])
+}
+
+function displayDate(date, lang) {
+  return new Intl.DateTimeFormat(lang === 'sr' ? 'sr-Latn-RS' : 'en-GB', {
+    dateStyle: 'long', timeZone: 'UTC',
+  }).format(new Date(date))
+}
+
+function head({ lang, post, posts, origin, indexable }) {
+  const copy = COPY[lang]
+  const article = post?.[lang]
+  const page = origin + pagePath(lang, post?.slug)
+  const title = `${article?.title || copy.blog} | Public Rent a Car`
+  const description = article?.description || copy.listingDescription
+  const image = origin + (post?.image || '/assets/img/og-image.jpg')
+  const organization = { '@type': 'Organization', name: 'Public Rent a Car', url: origin }
+  const structuredData = post ? {
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description, image,
+    datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt, inLanguage: TAGS[lang],
+    mainEntityOfPage: page, author: organization, publisher: organization,
+  } : {
+    '@context': 'https://schema.org', '@type': 'Blog', name: title, description, url: page,
+    inLanguage: TAGS[lang], publisher: organization,
+    blogPost: posts.map(entry => ({ '@type': 'BlogPosting', headline: entry[lang].title, url: origin + pagePath(lang, entry.slug) })),
+  }
+  const alternate = code => escape(origin + pagePath(code, post?.slug))
+  return `
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(description)}">
+  ${indexable ? '' : '<meta name="robots" content="noindex, nofollow">'}
+  <link rel="canonical" href="${escape(page)}">
+  ${LANGS.map(code => `<link rel="alternate" hreflang="${TAGS[code]}" href="${alternate(code)}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${alternate('en')}">
+  <meta property="og:type" content="${post ? 'article' : 'website'}">
+  <meta property="og:site_name" content="Public Rent a Car">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${escape(page)}">
+  <meta property="og:image" content="${escape(image)}">
+  ${article ? `<meta property="og:image:alt" content="${escape(article.imageAlt)}">` : ''}
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`
+}
+
+function photo(post, lang, priority) {
+  return `<img src="${escape(post.image)}" alt="${escape(post[lang].imageAlt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+}
+
+function time(post, lang) {
+  return `<time datetime="${post.publishedAt}">${displayDate(post.publishedAt, lang)}</time>`
+}
+
+function listing(posts, lang) {
+  const copy = COPY[lang]
+  return `<div class="blog-list wrap">
+    <header class="blog-list__intro"><h1>${copy.listingTitle}</h1><p class="lead">${copy.listingDescription}</p></header>
+    ${posts.length ? `<div class="blog-list__posts">${posts.map((post, index) => {
+      const article = post[lang]
+      return `<article class="blog-card${index === 0 ? ' blog-card--lead' : ''}">
+        <a class="blog-card__link" href="${pagePath(lang, post.slug)}" aria-labelledby="blog-item-${index}">
+          <div class="blog-card__image">${photo(post, lang, index === 0)}</div>
+          <div class="blog-card__content">
+            ${time(post, lang)}
+            <h2 id="blog-item-${index}">${escape(article.title)}</h2>
+            <p>${escape(article.description)}</p>
+            <span class="blog-card__more" aria-hidden="true">${copy.read} <span>↗</span></span>
+          </div>
+        </a>
+      </article>`
+    }).join('')}</div>` : `<p class="blog-list__empty">${copy.noPosts}</p>`}
+  </div>`
+}
+
+function articleBody(post, lang, home) {
+  const copy = COPY[lang]
+  const article = post[lang]
+  const sources = article.sources?.map(source => `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')
+  const airport = pagePath(lang, post.slug) === AIRPORT[lang].guide ? AIRPORT[lang] : undefined
+  return `<article class="blog-article wrap">
+    <header class="blog-article__intro">
+      <a class="blog-back" href="${pagePath(lang)}"><span aria-hidden="true">←</span> ${copy.back}</a>
+      ${time(post, lang)}
+      <h1>${escape(article.title)}</h1>
+      <p class="lead">${escape(article.description)}</p>
+    </header>
+    <div class="blog-article__image">${photo(post, lang, true)}</div>
+    <div class="blog-article__content">
+      ${article.sections.map(section => `<div>${section.heading ? `<h2>${escape(section.heading)}</h2>` : ''}${section.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>`).join('')}
+      ${sources ? `<section class="blog-article__sources"><h2>${copy.sources}</h2><ul>${sources}</ul></section>` : ''}
+      <div class="blog-article__actions">
+        <a class="btn btn--ink" href="${home}${airport ? '&amp;pickup=airport' : ''}#contact">${copy.quote} <span aria-hidden="true">↗</span></a>
+        ${airport ? `<p><a href="${airport.path}">${escape(airport.title)} <span aria-hidden="true">↗</span></a></p>` : ''}
+      </div>
+    </div>
+  </article>`
+}
+
+function body({ lang, post, posts }) {
+  const copy = COPY[lang]
+  const home = `/?lang=${lang}`
+  const brand = `<a class="blog-brand" href="${home}"><img src="/favicon.svg" width="22" height="22" alt="">Public Rent a Car</a>`
+  return `<a class="skip" href="#blog-main">${copy.skip}</a>
+  <header class="blog-header">
+    <div class="blog-header__inner wrap">
+      ${brand}
+      <nav class="blog-header__links" aria-label="${copy.nav}">
+        <a href="${home}">${copy.home}</a><a href="${home}#fleet">${copy.fleet}</a><a href="${pagePath(lang)}"${post ? '' : ' aria-current="page"'}>${copy.blog}</a>
+      </nav>
+      <div class="blog-header__langs" role="group" aria-label="${copy.language}">
+        ${LANGS.map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${TAGS[code]}" lang="${TAGS[code]}" aria-label="${code === 'en' ? 'English' : 'Srpski'}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
+      </div>
+    </div>
+  </header>
+  <main id="blog-main" tabindex="-1">${post ? articleBody(post, lang, home) : listing(posts, lang)}</main>
+  <footer class="blog-footer"><div class="blog-footer__inner wrap">${brand}<a href="${home}#contact">${copy.contact} <span aria-hidden="true">↗</span></a></div></footer>`
+}
+
+function render(template, options) {
+  if (!template.includes(HEAD) || !template.includes(BODY)) throw new Error('Missing blog HTML template markers.')
+  return template.replace('<html lang="en">', `<html lang="${TAGS[options.lang]}">`)
+    .replace(HEAD, () => head(options)).replace(BODY, () => body(options))
+}
+
+export function blogPagePlugin({ origin = 'https://publicrentacar.rs', indexable = false } = {}) {
+  const entry = 'blog/index.html'
+  return {
+    name: 'prc-blog-pages',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const path = new URL(req.url, 'http://localhost').pathname.replace(/\/index\.html$/, '/')
+        const match = /^(\/sr)?\/blog(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(path)
+        if (!match || !['GET', 'HEAD'].includes(req.method)) return next()
+        try {
+          const lang = match[1] ? 'sr' : 'en'
+          const posts = readBlogPosts()
+          const post = posts.find(item => item.slug === match[2])
+          if (match[2] && !post) return next()
+          const html = render(readFileSync(resolve(ROOT, entry), 'utf8'), { lang, post, posts, origin, indexable: false })
+          const transformed = await server.transformIndexHtml(`/${entry}`, html, req.url)
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(req.method === 'HEAD' ? undefined : transformed)
+        } catch (error) {
+          next(error)
+        }
+      })
+    },
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        const builtEntry = bundle[entry]
+        if (builtEntry?.type !== 'asset') this.error(`Missing Vite blog HTML entry: ${entry}`)
+        const template = builtEntry.source.toString()
+        const posts = readBlogPosts()
+        for (const lang of LANGS) {
+          for (const post of [undefined, ...posts]) {
+            const fileName = `${pagePath(lang, post?.slug).slice(1)}index.html`
+            const source = render(template, { lang, post, posts, origin, indexable })
+            if (fileName === entry) builtEntry.source = source
+            else this.emitFile({ type: 'asset', fileName, source })
+          }
+        }
+      },
+    },
+  }
+}

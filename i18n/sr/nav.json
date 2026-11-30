@@ -1,6 +1,8 @@
 {
  "nav.fleet": "Vozila",
  "nav.terms": "Uslovi",
+ "nav.blog": "Blog",
+ "nav.blogUrl": "/sr/blog/",
  "nav.contact": "Kontakt",
  "nav.locations": "Lokacije",
  "nav.cta": "Pišite nam",

@@ -91,6 +91,7 @@ function variant(v) {
   return toks.join(' ')
 }
 const subLine = (v) => [variant(v), v.year].filter(Boolean).join(' · ')
+const searchText = (value) => String(value).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const carsLabel = (n) => T(n === 1 ? 'fleet.cars.one' : 'fleet.cars.other', { n })
 const money = (n) => (L() === 'sr' ? `${n} €` : `€${n}`)
 function cardAlt(v) {
@@ -351,15 +352,20 @@ function filterGrid({ animate = true } = {}) {
   finishGridMotion()
   const transmission = root.querySelector('[data-fleet-transmission]')?.value || 'all'
   const sort = root.querySelector('[data-fleet-sort]')?.value || 'recommended'
+  const query = searchText(root.querySelector('[data-fleet-search]').value)
+  const terms = query ? query.split(' ') : []
   const requestedCategory = category
-  const signature = `${requestedCategory}|${transmission}|${sort}`
+  const signature = `${requestedCategory}|${transmission}|${sort}|${query}`
   const ordered = entries.slice().sort((a, b) => sort === 'price'
     ? getVehicle(a.dataset.id).price_from_eur - getVehicle(b.dataset.id).price_from_eur || Number(a.dataset.n) - Number(b.dataset.n)
     : Number(a.dataset.n) - Number(b.dataset.n))
   const visible = new Set(ordered.filter((el) => {
     const v = getVehicle(el.dataset.id)
     const gear = (v.transmission?.en || '').toLowerCase()
-    return (requestedCategory === 'all' || v.category.key === requestedCategory) && (transmission === 'all' || gear === transmission)
+    const model = searchText([displayName(v), v.brand, v.model, v.year].join(' '))
+    return (requestedCategory === 'all' || v.category.key === requestedCategory)
+      && (transmission === 'all' || gear === transmission)
+      && terms.every((term) => model.includes(term))
   }))
   chipsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chip === requestedCategory)))
   const commit = (F) => {
@@ -567,7 +573,12 @@ function goToEntry(el, { immediate = false } = {}) {
   // Commit/cancel any pending filter before a hero/deep-link request measures
   // its destination. A late first Flip import must never hide that destination.
   filterGrid({animate:false})
-  if(el.hidden || el.dataset.fleetVisible === 'false'){category='all';root.querySelector('[data-fleet-transmission]').value='all';filterGrid({animate:false})}
+  if (el.hidden || el.dataset.fleetVisible === 'false') {
+    category = 'all'
+    root.querySelector('[data-fleet-transmission]').value = 'all'
+    root.querySelector('[data-fleet-search]').value = ''
+    filterGrid({ animate: false })
+  }
   active?.reveal?.(el, { cooldown: true })
   scrollTo(el,{duration:immediate?0:.6})
   return el.getBoundingClientRect().top+window.scrollY
@@ -1486,6 +1497,8 @@ export function init() {
     dlg = root.querySelector('.fleet__dialog')
     if (!track || !pinEl || !ladderEl || !chipsEl || !counterEl || !progressEl || !arrowsEl) return
 
+    const requestedGroup = new URLSearchParams(location.search).get('category')
+    if (GROUP_ORDER.includes(requestedGroup)) category = requestedGroup
     renderAll()
     root.classList.add('is-grid')
     wire()
@@ -1512,6 +1525,7 @@ export function init() {
     prewarmFlip()
     root.querySelector('[data-fleet-transmission]').addEventListener('change',filterGrid)
     root.querySelector('[data-fleet-sort]').addEventListener('change',filterGrid)
+    root.querySelector('[data-fleet-search]').addEventListener('input', () => filterGrid({ animate: false }))
 
     document.addEventListener('prc:showcar', (e) => onShowCar(e.detail))
     window.__prcFleetReady = true

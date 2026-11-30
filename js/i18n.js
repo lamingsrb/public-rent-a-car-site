@@ -41,6 +41,7 @@ function snapshot() {
 }
 
 export function detectLang() {
+  if (/^\/sr\/?$/.test(location.pathname)) return 'sr'
   try {
     const q = new URLSearchParams(location.search).get('lang')
     if (SUPPORTED.includes(q)) return q
@@ -131,6 +132,13 @@ export function initI18n() {
     if (!b) return
     e.preventDefault()
     const next = b.dataset.langSwitch
+    if (next === 'en' && /^\/sr\/?$/.test(location.pathname)) {
+      const url = new URL(location.href)
+      url.pathname = '/'
+      url.searchParams.set('lang', 'en')
+      location.assign(url)
+      return
+    }
     if (SUPPORTED.includes(next) && next !== currentLang()) applyLang(next)
   })
   return lang

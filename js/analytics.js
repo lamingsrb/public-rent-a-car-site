@@ -1,0 +1,226 @@
+import { currentLang } from './i18n.js'
+
+const STORAGE_KEY = 'prc.measurement-consent.v1'
+const GA4_ID = typeof __PRC_GA4_ID__ === 'string' ? __PRC_GA4_ID__.trim() : ''
+const ADS_SEND_TO = typeof __PRC_ADS_SEND_TO__ === 'string' ? __PRC_ADS_SEND_TO__.trim() : ''
+const analyticsId = /^G-[A-Z0-9]+$/.test(GA4_ID) ? GA4_ID : ''
+const advertisingId = /^AW-[0-9]+\/[A-Za-z0-9_-]+$/.test(ADS_SEND_TO) ? ADS_SEND_TO.split('/')[0] : ''
+const purposes = [analyticsId && 'analytics', advertisingId && 'advertising'].filter(Boolean)
+const denied = {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+}
+
+const copy = {
+  en: {
+    title: 'Privacy choices',
+    both: 'With your permission, we use Google to measure site usage and how ads lead to inquiries.',
+    analyticsIntro: 'With your permission, we use Google Analytics to measure site usage.',
+    advertisingIntro: 'With your permission, we use Google to measure how ads lead to inquiries.',
+    allow: 'Allow optional',
+    reject: 'Reject optional',
+    settings: 'Privacy settings',
+    policy: 'Privacy policy',
+    analytics: 'Site analytics',
+    analyticsDetail: 'Measure page visits and successful inquiries.',
+    advertising: 'Advertising measurement',
+    advertisingDetail: 'Measure successful inquiries from Google Ads.',
+    save: 'Save choices',
+    cancel: 'Cancel',
+  },
+  sr: {
+    title: 'Izbor privatnosti',
+    both: 'Uz vašu saglasnost koristimo Google za merenje poseta sajtu i upita pristiglih preko oglasa.',
+    analyticsIntro: 'Uz vašu saglasnost koristimo Google Analytics za merenje poseta sajtu.',
+    advertisingIntro: 'Uz vašu saglasnost koristimo Google za merenje upita pristiglih preko oglasa.',
+    allow: 'Dozvoli opcionalno',
+    reject: 'Odbij opcionalno',
+    settings: 'Podešavanja privatnosti',
+    policy: 'Politika privatnosti',
+    analytics: 'Analitika sajta',
+    analyticsDetail: 'Merenje poseta stranicama i uspešno poslatih upita.',
+    advertising: 'Merenje oglasa',
+    advertisingDetail: 'Merenje uspešno poslatih upita preko Google oglasa.',
+    save: 'Sačuvaj izbor',
+    cancel: 'Otkaži',
+  },
+}
+
+let initialized = false
+
+function readChoices() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Object.fromEntries(purposes.map((purpose) => [purpose, typeof saved?.[purpose] === 'boolean' ? saved[purpose] : undefined]))
+  } catch {
+    return {}
+  }
+}
+
+function tag() {
+  window.dataLayer.push(arguments)
+}
+
+function readPage() {
+  let referrer = ''
+  try {
+    const url = new URL(document.referrer)
+    if (url.protocol === 'https:' || url.protocol === 'http:') referrer = url.origin
+  } catch {}
+  return { page_location: `${location.origin}${location.pathname}`, page_referrer: referrer }
+}
+
+function startMeasurement() {
+  let activeTag = false
+  let analyticsConfigured = false
+  let advertisingConfigured = false
+  const page = readPage()
+
+  return (choices) => {
+    const analytics = Boolean(analyticsId && choices.analytics === true)
+    const advertising = Boolean(advertisingId && choices.advertising === true)
+    if (!activeTag && !analytics && !advertising) return
+
+    if (!activeTag) {
+      window.dataLayer ||= []
+      tag('consent', 'default', denied)
+      tag('set', 'ads_data_redaction', true)
+      tag('set', page)
+      tag('js', new Date())
+    }
+
+    const adState = advertising ? 'granted' : 'denied'
+    if (analyticsId) window[`ga-disable-${analyticsId}`] = !analytics
+    tag('consent', 'update', {
+      analytics_storage: analytics ? 'granted' : 'denied',
+      ad_storage: adState,
+      // Standard conversion events only. Do not let account settings enable enhanced conversions.
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    })
+
+    if (analytics && !analyticsConfigured) {
+      analyticsConfigured = true
+      tag('config', analyticsId, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      })
+      tag('event', 'page_view', { send_to: analyticsId, ...page })
+    }
+
+    if (advertising && !advertisingConfigured) {
+      advertisingConfigured = true
+      tag('config', advertisingId, { allow_ad_personalization_signals: false })
+    }
+
+    if (!activeTag) {
+      activeTag = true
+      const script = document.createElement('script')
+      script.async = true
+      script.referrerPolicy = 'no-referrer'
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${analytics ? analyticsId : advertisingId}`
+      document.head.append(script)
+    }
+  }
+}
+
+const panel = `
+  <section class="prc-consent__banner" aria-labelledby="prc-consent-title" hidden>
+    <h2 id="prc-consent-title" data-copy="title"></h2>
+    <p data-intro></p>
+    <a class="prc-consent__policy" data-policy data-copy="policy" href="/privacy-policy/"></a>
+    <div class="prc-consent__actions">
+      <button type="button" data-action="reject" data-copy="reject"></button>
+      <button type="button" data-action="allow" data-copy="allow"></button>
+      <button type="button" data-action="settings" data-copy="settings"></button>
+    </div>
+  </section>
+  <dialog class="prc-consent__dialog" aria-labelledby="prc-consent-settings-title">
+    <h2 id="prc-consent-settings-title" data-copy="settings"></h2>
+    <label class="prc-consent__option" data-purpose="analytics">
+      <input type="checkbox" name="analytics">
+      <span><strong data-copy="analytics"></strong><small data-copy="analyticsDetail"></small></span>
+    </label>
+    <label class="prc-consent__option" data-purpose="advertising">
+      <input type="checkbox" name="advertising">
+      <span><strong data-copy="advertising"></strong><small data-copy="advertisingDetail"></small></span>
+    </label>
+    <div class="prc-consent__actions">
+      <button type="button" data-action="cancel" data-copy="cancel"></button>
+      <button type="button" data-action="save" data-copy="save"></button>
+    </div>
+  </dialog>`
+
+export function initAnalytics() {
+  if (initialized || purposes.length === 0) return
+  initialized = true
+
+  let choices = readChoices()
+  const applyMeasurement = startMeasurement()
+  const root = document.createElement('div')
+  root.className = 'prc-consent'
+  root.innerHTML = panel
+  const banner = root.querySelector('.prc-consent__banner')
+  const dialog = root.querySelector('dialog')
+  for (const row of dialog.querySelectorAll('[data-purpose]')) {
+    row.hidden = !purposes.includes(row.dataset.purpose)
+  }
+
+  const settingsButton = document.createElement('button')
+  settingsButton.type = 'button'
+  settingsButton.className = 'prc-consent-settings'
+  const footer = document.querySelector('.footer__settings') || document.querySelector('footer')
+  if (footer) footer.append(settingsButton)
+  else root.append(settingsButton)
+
+  const settingsInputs = Object.fromEntries(purposes.map((purpose) => [purpose, dialog.querySelector(`[name="${purpose}"]`)]))
+  function openSettings() {
+    for (const purpose of purposes) settingsInputs[purpose].checked = choices[purpose] === true
+    dialog.showModal()
+  }
+
+  function localize() {
+    const lang = currentLang()
+    const strings = copy[lang]
+    for (const element of root.querySelectorAll('[data-copy]')) element.textContent = strings[element.dataset.copy]
+    root.querySelector('[data-intro]').textContent = purposes.length === 2 ? strings.both : strings[`${purposes[0]}Intro`]
+    root.querySelector('[data-policy]').href = lang === 'sr' ? '/sr/privacy-policy/' : '/privacy-policy/'
+    settingsButton.textContent = strings.settings
+  }
+
+  function saveChoices(getChoice) {
+    choices = Object.fromEntries(purposes.map((purpose) => [purpose, getChoice(purpose)]))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(choices))
+    } catch {}
+    if (dialog.open) dialog.close()
+    banner.hidden = true
+    applyMeasurement(choices)
+  }
+
+  root.addEventListener('click', (event) => {
+    switch (event.target.closest('button')?.dataset.action) {
+      case 'settings': return openSettings()
+      case 'cancel': return dialog.close()
+      case 'allow': return saveChoices(() => true)
+      case 'reject': return saveChoices(() => false)
+      case 'save': return saveChoices((purpose) => settingsInputs[purpose].checked)
+    }
+  })
+  settingsButton.addEventListener('click', openSettings)
+  document.addEventListener('prc:langchange', localize)
+  document.addEventListener('prc:lead', ({ detail }) => {
+    const kind = detail?.kind
+    if (kind !== 'rental' && kind !== 'contact') return
+    if (choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
+    if (choices.advertising === true) tag('event', 'conversion', { send_to: ADS_SEND_TO })
+  })
+
+  localize()
+  banner.hidden = purposes.every((purpose) => typeof choices[purpose] === 'boolean')
+  document.body.append(root)
+  applyMeasurement(choices)
+}

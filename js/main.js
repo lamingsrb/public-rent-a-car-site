@@ -16,6 +16,7 @@ import '../css/base.css'
 import './lib/motion-mode.js'
 import { MODE } from './lib/motion-mode.js'
 import { initI18n } from './i18n.js'
+import { initAnalytics } from './analytics.js'
 import { initMotion, gsap, ScrollTrigger } from './motion.js'
 import { fillContactLinks, fillContactTexts } from './lib/contact.js'
 import { initNavTheme } from './lib/nav-theme.js'
@@ -32,6 +33,7 @@ import { init as initRentalInfo } from './rental-info.js'
 import '../css/redesign.css'
 import '../css/compact-content.css'
 import '../css/fleet-showroom.css'
+import '../css/analytics.css'
 
 const params = new URLSearchParams(location.search)
 const root = document.documentElement
@@ -103,6 +105,7 @@ async function bootStageTest(preset) {
 }
 
 initI18n()
+initAnalytics()
 
 if (params.has('poster')) {
   const preset = params.get('poster') === 'dusk' ? 'dusk' : 'day'

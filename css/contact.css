@@ -106,6 +106,23 @@
 .contact__status { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line-ui); color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .contact__error { margin: 0; color: #A72C20; font-size: 14px; line-height: 1.45; }
 .contact__terms { color: var(--ink); font-size: 14px; line-height: 1.45; text-underline-offset: 4px; }
+.contact__delivery { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.contact__privacy { color: #3d5149; font-size: 12px; text-underline-offset: 3px; }
+.contact__delivery-status { margin: 0; color: #344940; font-size: 13px; }
+.contact__delivery-status:is([data-state="unavailable"], [data-state="rateLimited"], [data-state="invalid"], [data-state="failed"]) { color: #a72c20; }
+.contact__message-form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 5px;
+  background: #f5f7ef;
+  color: #17212c;
+}
+.contact__message-form h3 { margin: 0; color: inherit; font-size: 17px; }
+.compact-contact .contact__message-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact__message-wide { grid-column: 1 / -1; }
+.contact__message-form .contact__text { padding: 8px; resize: vertical; }
 @media (hover: hover) and (pointer: fine) {
   .contact__field select:hover, .contact__field input:hover, .contact__text:hover { border-color: var(--ink); }
 }

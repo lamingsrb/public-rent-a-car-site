@@ -8,6 +8,11 @@
 import { defineConfig } from 'vite'
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve, dirname, relative } from 'node:path'
+import { blogPagePlugin, blogPaths } from './blog/build.mjs'
+import { legacyPagePlugin, legacyPaths } from './legacy/build.mjs'
+import { siteLaunch, siteSeoPlugin } from './site-seo.mjs'
+
+const launch = siteLaunch()
 
 const INCLUDE_RE = /<!--\s*@include\s+([^\s]+)\s*-->/g
 
@@ -81,9 +86,7 @@ function htmlShip() {
 </head>`)
           }
         }
-        // SITE_URL: the public origin is not decided (docs/DECISIONS.md D-3); the stand-in origin is swapped at build time when it is set.
-        const siteUrl = (process.env.SITE_URL || '').replace(/\/+$/, '')
-        if (/^https?:\/\/[^\s"<>]+$/.test(siteUrl)) out = out.replaceAll('https://publicrentacar.rs', siteUrl)
+        out = out.replaceAll('https://publicrentacar.rs', launch.origin)
         // keep conditional comments (none today) and strip everything else
         return out.replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
       },
@@ -106,9 +109,13 @@ function publicSourceManifest() {
 }
 
 export default defineConfig({
-  plugins: [htmlPartials(), htmlShip(), publicSourceManifest()],
+  appType: 'mpa',
+  plugins: [htmlPartials(), htmlShip(), publicSourceManifest(), blogPagePlugin(launch), legacyPagePlugin(launch),
+    siteSeoPlugin({ ...launch, paths: () => [...blogPaths(), ...legacyPaths()] })],
   define: {
     __TERMS_PDF_URL__: JSON.stringify(process.env.TERMS_PDF_URL || ''),
+    __PRC_GA4_ID__: JSON.stringify(process.env.PRC_GA4_ID || ''),
+    __PRC_ADS_SEND_TO__: JSON.stringify(process.env.PRC_ADS_SEND_TO || ''),
   },
   server: { port: 5177, host: '127.0.0.1' },
   preview: { port: 4177, host: '127.0.0.1', strictPort: true },
@@ -118,6 +125,7 @@ export default defineConfig({
     sourcemap: false,
     assetsInlineLimit: 2048,
     rollupOptions: {
+      input: { main: resolve('index.html'), blog: resolve('blog/index.html'), legacy: resolve('legacy/index.html') },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/three')) return 'three'

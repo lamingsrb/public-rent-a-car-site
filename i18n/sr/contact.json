@@ -39,5 +39,21 @@
   "contact.error.returnPast": "Datum vraćanja ne može biti u prošlosti.",
   "contact.error.dates": "Izaberite oba datuma ili obrišite datume i vreme za opšti upit.",
   "contact.error.times": "Izaberite vreme preuzimanja i vreme vraćanja.",
-  "contact.error.order": "Vraćanje mora biti posle preuzimanja. Proverite datume i vreme."
+  "contact.error.order": "Vraćanje mora biti posle preuzimanja. Proverite datume i vreme.",
+  "contact.form.rental": "Upit za najam",
+  "contact.form.contact": "Pošaljite nam poruku",
+  "contact.form.firstName": "Ime",
+  "contact.form.lastName": "Prezime",
+  "contact.form.phone": "Telefon",
+  "contact.form.email": "E-pošta",
+  "contact.form.message": "Poruka (opciono)",
+  "contact.form.privacy": "Politika privatnosti",
+  "contact.form.sendRental": "Pošaljite upit",
+  "contact.form.sendContact": "Pošaljite poruku",
+  "contact.form.pending": "Slanje…",
+  "contact.form.success": "Vaša poruka je poslata. Odgovorićemo na kontakt koji ste naveli.",
+  "contact.form.unavailable": "Slanje sa sajta trenutno nije dostupno. Pozovite nas ili nam pišite mejlom ili preko aplikacije za poruke.",
+  "contact.form.rateLimited": "Previše pokušaja. Pokušajte ponovo za nekoliko minuta ili nam se javite direktno.",
+  "contact.form.invalid": "Proverite kontakt podatke i detalje putovanja, pa pokušajte ponovo.",
+  "contact.form.failed": "Slanje poruke nije potvrđeno. Podaci su i dalje u obrascu, a možete nas kontaktirati i direktno."
 }

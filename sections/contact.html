@@ -1,4 +1,4 @@
-<!-- contact: back cover (brief 5.9). Dusk gradient, message composer (no form, no backend), direct channels. The dusk column moved to the footer brand block (2026-11-01, footer.html).
+<!-- contact: back cover (brief 5.9). Dusk gradient, rental enquiry, general message and direct channels. The dusk column lives in the footer.
      Phone / e-mail / messenger values are never typed here: data-contact fills hrefs (main.js), data-contact-text fills the printed text (lib/contact.js).
      Redesign 2026-10-31 (Feedback_Loop/2026-10-31 v2): compact two-column composer, channel icons (sprite below), the number printed once. -->
 <section id="contact" class="sec sec-contact compact-contact" data-nav-theme="dark" data-theme="night" data-contact-anchor aria-labelledby="contact-title">
@@ -22,18 +22,18 @@
     </header>
 
     <div class="contact__grid">
-      <div class="contact__composer" data-reveal role="group" aria-label="Message composer" data-i18n-attr="aria-label:contact.composer">
+      <form class="contact__composer" id="rental-enquiry" data-inquiry-form="rental" data-reveal aria-label="Rental enquiry" data-i18n-attr="aria-label:contact.form.rental" action="/api/inquiry" method="post">
         <div class="contact__console-status"><span class="contact__console-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4V5Z" stroke="currentColor" stroke-width="1.4"/><path d="M15 6v12" stroke="currentColor" stroke-dasharray="2 2"/></svg></span><p class="contact__status" data-i18n="contact.enquiryStatus">Enquiry only. Availability and the final price need confirmation.</p></div>
         <div class="contact__fields">
           <div class="contact__field contact__field--full">
             <label for="cf-car" data-i18n="contact.car">Car</label>
-            <span class="contact__select"><select id="cf-car" data-cf="car"><option value="" data-i18n="contact.carAny">Not chosen yet</option></select></span>
+            <span class="contact__select"><select id="cf-car" name="car" data-cf="car"><option value="" data-i18n="contact.carAny">Not chosen yet</option></select></span>
           </div>
 
           <div class="contact__field contact__field--wide">
             <label for="cf-pickup" data-i18n="contact.pickup">Pick-up</label>
             <span class="contact__select">
-              <select id="cf-pickup" data-cf="pickup">
+              <select id="cf-pickup" name="pickup" data-cf="pickup">
                 <option value="airport" data-i18n="contact.pickupAirport">Belgrade Nikola Tesla Airport</option>
                 <option value="milos" data-i18n="contact.pickupMilos">Kneza Miloša 14</option>
                 <option value="dobracina" data-i18n="contact.pickupDobracina">Dobračina</option>
@@ -45,7 +45,7 @@
           <div class="contact__field contact__field--wide">
             <label for="cf-dropoff" data-i18n="contact.dropoff">Return location</label>
             <span class="contact__select">
-              <select id="cf-dropoff" data-cf="dropoff">
+              <select id="cf-dropoff" name="dropoff" data-cf="dropoff">
                 <option value="same" data-i18n="contact.dropoffSame">Same as pick-up</option>
                 <option value="airport" data-i18n="contact.pickupAirport">Belgrade Nikola Tesla Airport</option>
                 <option value="milos" data-i18n="contact.pickupMilos">Kneza Miloša 14</option>
@@ -56,22 +56,41 @@
 
           <div class="contact__field">
             <label for="cf-from" data-i18n="contact.from">Pick-up date</label>
-            <input id="cf-from" type="date" data-cf="from" autocomplete="off">
+            <input id="cf-from" name="from" type="date" data-cf="from" autocomplete="off" required>
           </div>
           <div class="contact__field">
             <label for="cf-pickup-time" data-i18n="contact.pickupTime">Pick-up time</label>
-            <input id="cf-pickup-time" type="time" step="60" data-cf="pickupTime" autocomplete="off">
+            <input id="cf-pickup-time" name="pickupTime" type="time" step="60" data-cf="pickupTime" autocomplete="off" required>
           </div>
           <div class="contact__field">
             <label for="cf-to" data-i18n="contact.to">Return date</label>
-            <input id="cf-to" type="date" data-cf="to" autocomplete="off">
+            <input id="cf-to" name="to" type="date" data-cf="to" autocomplete="off" required>
           </div>
           <div class="contact__field">
             <label for="cf-dropoff-time" data-i18n="contact.dropoffTime">Return time</label>
-            <input id="cf-dropoff-time" type="time" step="60" data-cf="dropoffTime" autocomplete="off">
+            <input id="cf-dropoff-time" name="dropoffTime" type="time" step="60" data-cf="dropoffTime" autocomplete="off" required>
           </div>
         </div>
         <p id="cf-error" class="contact__error" role="alert" hidden></p>
+
+        <div class="contact__fields">
+          <div class="contact__field">
+            <label for="cf-first" data-i18n="contact.form.firstName">First name</label>
+            <input id="cf-first" name="firstName" data-inquiry-person autocomplete="given-name" maxlength="80" required>
+          </div>
+          <div class="contact__field">
+            <label for="cf-last" data-i18n="contact.form.lastName">Last name</label>
+            <input id="cf-last" name="lastName" data-inquiry-person autocomplete="family-name" maxlength="80" required>
+          </div>
+          <div class="contact__field">
+            <label for="cf-email" data-i18n="contact.form.email">E-mail</label>
+            <input id="cf-email" name="email" data-inquiry-person type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="contact__field">
+            <label for="cf-phone" data-i18n="contact.form.phone">Phone</label>
+            <input id="cf-phone" name="phone" data-inquiry-person type="tel" autocomplete="tel" maxlength="40" required>
+          </div>
+        </div>
 
         <details class="contact__preview">
           <summary id="cf-preview-label" data-i18n="contact.preview">Review or edit the message</summary>
@@ -82,10 +101,17 @@
             </span>
           </div>
           <p class="contact__msg" id="cf-msg" role="status" aria-live="polite" aria-atomic="true" aria-labelledby="cf-preview-label"></p>
-          <textarea class="contact__text" id="cf-text" rows="3" hidden aria-label="Message" data-i18n-attr="aria-label:contact.editLabel"></textarea>
+          <textarea class="contact__text" id="cf-text" rows="3" maxlength="1200" hidden aria-label="Message" data-i18n-attr="aria-label:contact.editLabel"></textarea>
         </details>
 
         <a class="contact__terms" href="#terms" data-i18n="contact.reviewTerms">Review the rental conditions before sending</a>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+        <div class="contact__delivery">
+          <button type="submit" class="btn btn--ink" data-i18n="contact.form.sendRental" disabled>Send enquiry</button>
+          <a class="contact__privacy" href="/privacy-policy/" data-i18n="contact.form.privacy">Privacy policy</a>
+        </div>
+        <p class="contact__delivery-status" data-inquiry-status role="status" hidden></p>
+
         <div class="contact__send">
           <button type="button" class="btn btn--accent contact__wa" data-send="wa"><svg class="contact__ic" aria-hidden="true" focusable="false"><use href="#ic-wa"/></svg><span data-i18n="contact.sendWa">Send on WhatsApp</span></button>
           <div class="contact__send-more">
@@ -96,7 +122,7 @@
           </div>
         </div>
         <p class="contact__note small" data-i18n="contact.channelNote">Viber and Telegram open the chat; you paste the copied message.</p>
-      </div>
+      </form>
 
       <aside class="contact__direct" data-reveal aria-labelledby="contact-direct-title">
         <p class="folio contact__direct-title" id="contact-direct-title" data-i18n="contact.direct">Or reach us directly</p>
@@ -130,6 +156,38 @@
             <svg class="contact__ic contact__arrow" aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg>
           </a></li>
         </ul>
+
+        <form class="contact__message-form" id="contact-message" data-inquiry-form="contact" aria-labelledby="contact-message-title" action="/api/inquiry" method="post">
+          <h3 id="contact-message-title" data-i18n="contact.form.contact">Send us a message</h3>
+          <div class="contact__fields contact__message-fields">
+            <div class="contact__field">
+              <label for="cm-first" data-i18n="contact.form.firstName">First name</label>
+              <input id="cm-first" name="firstName" autocomplete="given-name" maxlength="80" required>
+            </div>
+            <div class="contact__field">
+              <label for="cm-last" data-i18n="contact.form.lastName">Last name</label>
+              <input id="cm-last" name="lastName" autocomplete="family-name" maxlength="80" required>
+            </div>
+            <div class="contact__field contact__message-wide">
+              <label for="cm-email" data-i18n="contact.form.email">E-mail</label>
+              <input id="cm-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="contact__field contact__message-wide">
+              <label for="cm-phone" data-i18n="contact.form.phone">Phone</label>
+              <input id="cm-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+            </div>
+            <div class="contact__field contact__message-wide">
+              <label for="cm-message" data-i18n="contact.form.message">Message (optional)</label>
+              <textarea id="cm-message" name="message" class="contact__text" rows="4" maxlength="1200"></textarea>
+            </div>
+          </div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+          <div class="contact__delivery">
+            <button type="submit" class="btn btn--ink" data-i18n="contact.form.sendContact" disabled>Send message</button>
+            <a class="contact__privacy" href="/privacy-policy/" data-i18n="contact.form.privacy">Privacy policy</a>
+          </div>
+          <p class="contact__delivery-status" data-inquiry-status role="status" hidden></p>
+        </form>
       </aside>
     </div>
   </div>

@@ -46,10 +46,12 @@
 .fleet-showroom .fleet__chip[aria-pressed="true"] .fleet__chip-n {color:#243943;background:#18293412}
 .fleet-showroom.compact-fleet .fleet__filters {gap:12px;margin-left:auto}
 .fleet-showroom.compact-fleet .fleet__filters label>span {font-size:9px;letter-spacing:.05em;color:#c4d3da}
-.fleet-showroom.compact-fleet .fleet__filters select {
+.fleet-showroom.compact-fleet .fleet__filters :is(select, input) {
   min-height:44px;max-width:190px;border:1px solid #b4c9d340;border-radius:7px;
   padding:8px 30px 8px 11px;background:#192b37;color:#edf1f0;font-size:12px;color-scheme:dark;
 }
+.fleet-showroom.compact-fleet .fleet__filters input {width:10rem;min-width:0;padding-inline:11px;font:500 12px var(--font-ui)}
+.fleet-showroom .fleet__filters input::placeholder {color:#b5c8d2}
 .fleet-showroom.compact-fleet .fleet__result {gap:14px;padding-block:16px;font:500 9px var(--font-mono);letter-spacing:.1em;color:#bacbd4}
 .fleet-showroom.compact-fleet .fleet__result-rule {background:linear-gradient(90deg,#8aa6b040,transparent)}
 .fleet-showroom .fleet__counter {color:#c5d6dd}
@@ -134,7 +136,7 @@
 @media(min-width:701px) and (max-width:1099px) {
   .fleet-showroom.compact-fleet .fleet__intro {gap:20px}.fleet-showroom.compact-fleet .fleet__intro>div:last-child {max-width:45%;padding-left:18px}
   .fleet-showroom.compact-fleet .fleet__track {gap:14px}
-  .fleet-showroom.compact-fleet .fleet__filters select {font-size:16px}
+  .fleet-showroom.compact-fleet .fleet__filters :is(select, input) {font-size:16px}
 }
 @media(max-width:700px) {
   .sec.fleet-showroom {padding-block:28px 26px}
@@ -149,8 +151,9 @@
   .fleet-showroom.compact-fleet .fleet__chips {gap:5px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding-bottom:1px}
   .fleet-showroom.compact-fleet .fleet__chip {padding:8px 9px;font-size:11px;gap:5px}
   .fleet-showroom.compact-fleet .fleet__chip-n {display:none}
-  .fleet-showroom.compact-fleet .fleet__filters {margin:0;gap:10px}
-  .fleet-showroom.compact-fleet .fleet__filters select {font-size:16px;max-width:none;width:100%;padding:8px}
+  .fleet-showroom.compact-fleet .fleet__filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:10px}
+  .fleet-showroom.compact-fleet .fleet__search {grid-column:1 / -1}
+  .fleet-showroom.compact-fleet .fleet__filters :is(select, input) {font-size:16px;max-width:none;width:100%;padding:8px}
   .fleet-showroom.compact-fleet .fleet__result {padding-block:12px;font-size:8px}
   .fleet-showroom.compact-fleet .fleet__counter {display:block;font-size:8px}
   .fleet-showroom.compact-fleet .fleet__track {gap:11px}

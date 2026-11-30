@@ -1,7 +1,7 @@
 // ====================================
 // contact.js — back cover: message composer + dusk finish (brief 5.9). The dusk column moved to footer.js on 2026-11-01.
 // ====================================
-// The composer only builds text and hands it to a channel (contact.js openChannel). No <form>, no network request.
+// Website submissions use the inquiry endpoint. Existing channel handoffs remain available.
 // Phone / e-mail / messenger values come from CONTACT: hrefs through data-contact (main.js fillContactLinks),
 // printed text through data-contact-text (lib/contact.js fillContactTexts, called here so the section is complete before main.js runs).
 // Events listened to: prc:showcar { id, fill?, source? } and prc:askcar { id } (preselect the car), prc:langchange (relabel).
@@ -14,6 +14,7 @@ import { getVehicles, getVehicle, vehicleLabel } from './lib/vehicles.js'
 import { toast, showCopyDialog } from './lib/toast.js'
 import { tr, trf } from './lib/tr.js'
 import { currentLang } from './i18n.js'
+import { bindInquiryForm } from './lib/inquiry.js'
 
 // The customer may be in any time zone. Rental dates use Belgrade's civil day,
 // including its daylight-saving changes; UTC's day and the device's day can differ.
@@ -235,6 +236,22 @@ function initComposer(root) {
     })
   })
 
+  bindInquiryForm($('#rental-enquiry'), {
+    beforeSend() {
+      attempted = true
+      updateLimits()
+      const issue = validate(true)
+      issue?.fields[0]?.focus()
+      return !issue
+    },
+    additionalFields: () => ({ message: currentText() }),
+    afterSend() {
+      root.querySelectorAll('[data-inquiry-person]').forEach((field) => { field.value = '' })
+      dirty = false
+      render()
+    },
+  })
+
   // ---- preselect from the fleet ("Ask about this car") ----
   const setCar = (id) => {
     if (!id || !getVehicle(id)) return
@@ -254,8 +271,7 @@ function initComposer(root) {
 
   // Shared with the first-screen trip controls. Applying a trip never sends a
   // message or replaces the selected car; undefined properties keep their value.
-  document.addEventListener('prc:tripchange', (e) => {
-    const trip = e.detail || {}
+  const applyTrip = (trip) => {
     const setLocation = (select, value) => {
       if (value == null) return
       const normalized = value === 'milosa' ? 'milos' : value
@@ -267,7 +283,8 @@ function initComposer(root) {
       if (trip[key] != null) field.value = String(trip[key])
     }
     render()
-  })
+  }
+  document.addEventListener('prc:tripchange', (e) => applyTrip(e.detail || {}))
 
   // ---- language swap: relabel the vehicles and the preview ----
   document.addEventListener('prc:langchange', () => {
@@ -276,7 +293,9 @@ function initComposer(root) {
     render()
   })
 
-  render()
+  const params = new URLSearchParams(location.search)
+  setCar(params.get('car'))
+  applyTrip({ pickup: params.get('pickup') })
 }
 
 function showStaticState(root) {
@@ -289,8 +308,15 @@ export function init() {
   const root = document.getElementById('contact')
   if (!root) return
   fillContactTexts(root)
+  const localizePrivacy = () => {
+    const path = currentLang() === 'sr' ? '/sr/privacy-policy/' : '/privacy-policy/'
+    root.querySelectorAll('.contact__privacy').forEach((link) => { link.href = path })
+  }
+  document.addEventListener('prc:langchange', localizePrivacy)
+  localizePrivacy()
   try {
     initComposer(root)
+    bindInquiryForm(root.querySelector('#contact-message'))
   } catch (e) {
     console.error('[contact] composer', e)
   }
