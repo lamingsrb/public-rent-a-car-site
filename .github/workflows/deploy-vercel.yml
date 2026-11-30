@@ -42,5 +42,38 @@ jobs:
           [[ "$EXPECTED_VERCEL_PROJECT_ID" == prj_* ]]
           test "$VERCEL_ORG_ID" = "$EXPECTED_VERCEL_ORG_ID"
           test "$VERCEL_PROJECT_ID" = "$EXPECTED_VERCEL_PROJECT_ID"
-      - name: Deploy this public checkout
-        run: npx --yes vercel@65.9.0 deploy --prod --yes
+      - name: Stage this public checkout
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          deployment=$(npx --yes vercel@65.9.0 deploy --prod --skip-domain --yes \
+            --meta "rentacarDeployRun=$GITHUB_RUN_ID")
+          [[ "$deployment" =~ ^https://[a-z0-9-]+\.vercel\.app/?$ ]]
+          printf 'url=%s\n' "$deployment" >> "$GITHUB_OUTPUT"
+      - name: Promote approved public revision
+        id: promote
+        shell: bash
+        env:
+          STAGED_URL: ${{ steps.stage.outputs.url }}
+          GITHUB_TOKEN: ${{ github.token }}
+          VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
+        run: |
+          set -euo pipefail
+          blog_changed=$(node scripts/check-blog-promotion.mjs promote . "$STAGED_URL")
+          timeout --kill-after=5s 70s npx --yes vercel@65.9.0 promote "$STAGED_URL" \
+            --scope public-hotel-rentacar --yes --timeout 60s
+          printf 'blog_changed=%s\n' "$blog_changed" >> "$GITHUB_OUTPUT"
+      - name: Confirm assigned rental alias
+        shell: bash
+        env:
+          STAGED_URL: ${{ steps.stage.outputs.url }}
+          RENTACAR_BLOG_CHANGED: ${{ steps.promote.outputs.blog_changed }}
+          VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            if node scripts/check-blog-promotion.mjs confirm . "$STAGED_URL"; then exit 0; fi
+            if [ "$attempt" -lt 6 ]; then sleep 5; fi
+          done
+          exit 1

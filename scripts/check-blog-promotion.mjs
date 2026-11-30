@@ -1,0 +1,166 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const sha = /^[0-9a-f]{40}$/;
+const digest = /^[0-9a-f]{64}$/;
+const blogJSON = /^blog\/posts\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
+const blogImage = /^public\/assets\/img\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+const fleetImage = /^public\/assets\/img\/fleet\/[a-z0-9-]+\/(?:\d{2}|card|cut)-\d+\.webp$/;
+const sourceManifest = 'public-source-manifest.json';
+const businessAlias = 'publicrentacar.rs';
+const demoAlias = 'public-rent-a-car.vercel.app';
+const clockOptions = { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function manifestFiles(manifest) {
+  if (manifest?.schemaVersion !== 1 || manifest.sourceRepository !== 'lamingsrb/public_rent_a_car' ||
+      !sha.test(manifest.sourceRevision) || manifest.sourceTreeClean !== true || manifest.localBootstrap !== false ||
+      manifest.hashAlgorithm !== 'sha256' || !Array.isArray(manifest.files) || !manifest.files.length) {
+    throw Error('Unknown rental snapshot provenance');
+  }
+  const entries = new Map();
+  for (const file of manifest.files) {
+    if (typeof file.path !== 'string' || /[\\:\x00-\x1f]/.test(file.path) ||
+        file.path.split('/').some(part => !part || part === '.' || part === '..' || part === '.git') ||
+        !digest.test(file.sha256) || !Number.isSafeInteger(file.bytes) || file.bytes < 0 || entries.has(file.path)) {
+      throw Error('Invalid rental snapshot manifest entry');
+    }
+    entries.set(file.path, file);
+  }
+  const inventory = [...entries.keys()].sort().map(path => {
+    const file = entries.get(path);
+    return `${path}\0${file.sha256}\0${file.bytes}\n`;
+  }).join('');
+  if (hash(inventory) !== manifest.contentSHA256) throw Error('Rental snapshot digest mismatch');
+  return entries;
+}
+
+export async function blogBytesChanged(next, current, readCandidateFile) {
+  const checked = new Set([...next.keys(), ...current.keys()].filter(path => blogJSON.test(path) || blogImage.test(path)));
+  for (const [path, file] of next) {
+    if (!blogJSON.test(path)) continue;
+    const bytes = await readCandidateFile(path);
+    if (bytes.length !== file.bytes || hash(bytes) !== file.sha256) throw Error('Rental post does not match its manifest');
+    const post = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+    const image = `public${post.image}`;
+    if (!next.has(image) || (!fleetImage.test(image) && image !== `public/assets/img/blog/${path.split('/').at(-1).replace(/\.json$/, '.webp')}`)) {
+      throw Error('Rental post image is outside the reviewed snapshot');
+    }
+    checked.add(image);
+  }
+  for (const path of checked) {
+    const file = next.get(path);
+    if (!file || blogJSON.test(path)) continue;
+    const bytes = await readCandidateFile(path);
+    if (bytes.length !== file.bytes || hash(bytes) !== file.sha256) throw Error('Rental image does not match its manifest');
+  }
+  return [...checked].some(path => next.get(path)?.sha256 !== current.get(path)?.sha256);
+}
+
+export function promotionAllowed({ changed, approved, period, now = Date.now(), reserveMs = 0 }) {
+  if (!changed) return;
+  if (!approved) throw Error('Business blog publication has not been approved');
+  if (period?.site !== businessAlias || period.timezone !== 'Europe/Belgrade') throw Error('Invalid rental blog period');
+  const local = new Intl.DateTimeFormat('en-CA', clockOptions);
+  const dateInZone = value => {
+    if (!/^\d{4}-\d{2}-\d{2}T00:00:00[+-]\d{2}:\d{2}$/.test(value)) throw Error('Rental period requires local midnight and offset');
+    const instant = Date.parse(value);
+    const parts = Object.fromEntries(local.formatToParts(instant).map(part => [part.type, part.value]));
+    if (`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}` !== value.slice(0, 19)) {
+      throw Error('Rental period offset differs from Europe/Belgrade');
+    }
+    return instant;
+  };
+  const start = dateInZone(period.startsAt);
+  const end = dateInZone(period.endsAt);
+  if (start >= end || now < start || now >= end) throw Error('Rental blog publication is outside the package period');
+  if (now + reserveMs >= end) throw Error('Rental blog publication has insufficient time to finish promotion');
+}
+
+async function readResponse(url, { headers } = {}) {
+  const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw Error(`Rental release could not verify ${new URL(url).hostname} (${response.status})`);
+  return response;
+}
+
+async function run([mode, checkout, previous]) {
+  const root = resolve(checkout);
+  const load = async (directory, path) => readFile(resolve(directory, path));
+  const candidateManifest = await load(root, sourceManifest);
+  const candidate = manifestFiles(JSON.parse(candidateManifest));
+  const period = JSON.parse(await load(root, 'scripts/rental-blog-period.json'));
+  const approved = process.env.VERCEL_RENTACAR_BLOG_ENABLED === 'true';
+  const readCandidate = path => load(root, path);
+  if (mode === 'export') {
+    const mirrored = previous === 'empty' ? new Map() : manifestFiles(JSON.parse(await readFile(previous)));
+    const changed = await blogBytesChanged(candidate, mirrored, readCandidate);
+    promotionAllowed({ changed, approved, period });
+    return;
+  }
+  if (!['promote', 'confirm'].includes(mode)) throw Error('Unknown rental release gate');
+
+  const project = process.env.EXPECTED_VERCEL_PROJECT_ID;
+  const team = process.env.EXPECTED_VERCEL_ORG_ID;
+  const commit = process.env.GITHUB_SHA;
+  const runId = process.env.GITHUB_RUN_ID;
+  const alias = approved ? businessAlias : demoAlias;
+  const deploymentUrl = new URL(previous);
+  if (!/^https:\/\/[a-z0-9-]+\.vercel\.app\/?$/.test(deploymentUrl.href) || !sha.test(commit) || !/^\d+$/.test(runId)) {
+    throw Error('Invalid staged rental deployment reference');
+  }
+  const headers = { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` };
+  const vercel = async path => (await readResponse(`https://api.vercel.com/${path}?teamId=${team}`, { headers })).json();
+  const assignment = await vercel(`v4/aliases/${alias}`);
+  if (assignment.projectId !== project || assignment.alias !== alias || !/^dpl_[A-Za-z0-9]+$/.test(assignment.deploymentId)) {
+    throw Error('Vercel alias does not belong to the approved rental project');
+  }
+  const staged = await vercel(`v13/deployments/${deploymentUrl.hostname}`);
+  if (staged.projectId !== project || staged.ownerId !== team || staged.target !== 'production' ||
+      staged.readyState !== 'READY' || staged.source !== 'cli' || staged.meta?.githubCommitSha !== commit ||
+      staged.meta?.rentacarDeployRun !== runId || !/^dpl_[A-Za-z0-9]+$/.test(staged.id) || staged.url !== deploymentUrl.hostname) {
+    throw Error('Staged rental deployment does not match the exact checkout and project');
+  }
+  const live = async path => Buffer.from(await (await readResponse(`https://${alias}/${path}`, {
+    headers: { 'Cache-Control': 'no-cache' },
+  })).arrayBuffer());
+  if (mode === 'confirm') {
+    if (staged.aliasAssigned !== true || staged.aliasError || staged.readySubstate !== 'PROMOTED' || assignment.deploymentId !== staged.id ||
+        !(await live(sourceManifest)).equals(candidateManifest)) throw Error('Rental alias does not serve the promoted snapshot');
+    if (!['true', 'false'].includes(process.env.RENTACAR_BLOG_CHANGED)) throw Error('Missing rental promotion check result');
+    if (process.env.RENTACAR_BLOG_CHANGED === 'true') {
+      const promotedAt = Math.max(staged.aliasAssignedAt, assignment.updatedAt);
+      if (!Number.isSafeInteger(promotedAt) || promotedAt <= 0) throw Error('Missing authoritative rental alias timestamp');
+      promotionAllowed({ changed: true, approved, period, now: promotedAt });
+    }
+    console.log(`Rental deploy run ${runId} confirmed ${staged.id} for ${commit} on ${alias}`);
+    return;
+  }
+  if (staged.aliasAssigned || staged.readySubstate !== 'STAGED' || assignment.deploymentId === staged.id) {
+    throw Error('Rental deployment must stay staged until the cutoff check passes');
+  }
+  const liveFiles = manifestFiles(JSON.parse(await live(sourceManifest)));
+  const changed = await blogBytesChanged(candidate, liveFiles, readCandidate);
+  const githubHeaders = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
+  const head = await (await readResponse('https://api.github.com/repos/lamingsrb/public-rent-a-car-site/git/ref/heads/main', {
+    headers: githubHeaders,
+  })).json();
+  if (head.object?.sha !== commit) throw Error('Public main advanced before rental promotion');
+  const latest = await vercel(`v4/aliases/${alias}`);
+  if (latest.deploymentId !== assignment.deploymentId || latest.updatedAt !== assignment.updatedAt) {
+    throw Error('Rental alias changed during the promotion check');
+  }
+  // The CI command is bounded to 75 seconds. Keep a two-minute reserve for
+  // provider work and propagation, and time this check after all network reads.
+  promotionAllowed({ changed, approved, period, reserveMs: 120_000 });
+  console.log(changed ? 'true' : 'false');
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+  run(process.argv.slice(2)).catch(error => {
+    console.error(`Rental publication held: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
