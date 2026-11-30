@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { renderFooterDetails } from '../footer-details.mjs'
 import { AIRPORT } from '../legacy/copy.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
@@ -195,7 +196,10 @@ function body({ lang, post, posts }) {
     </div>
   </header>
   <main id="blog-main" tabindex="-1">${post ? articleBody(post, lang, home) : listing(posts, lang)}</main>
-  <footer class="blog-footer"><div class="blog-footer__inner wrap">${brand}<a href="${home}#contact">${copy.contact} <span aria-hidden="true">↗</span></a></div></footer>`
+  <footer class="blog-footer">
+    <div class="blog-footer__inner wrap">${brand}<a href="${home}#contact">${copy.contact} <span aria-hidden="true">↗</span></a></div>
+    <div class="site-footer-extra wrap">${renderFooterDetails(lang)}</div>
+  </footer>`
 }
 
 function render(template, options) {

@@ -8,7 +8,7 @@
 //   • `window.__lenis` and `window.ScrollTrigger` are exposed for the QA script (scripts/qa_shots.py).
 //   • Call `refresh()` after injecting content (fleet cards, language swap) instead of ScrollTrigger.refresh() directly.
 // Extended for PRC (brief §5.0.1, §7.4): SplitText / DrawSVGPlugin / MotionPathPlugin / CustomEase are registered here and
-// re-exported (Flip is NOT: fleet.js registers it lazily); REDUCED also honours the Motion toggle (localStorage prc.motion=off);
+// re-exported (Flip is registered lazily in fleet.js). REDUCED also honors legacy saved preferences.
 // `MODE` ('full'|'lite'|'static') mirrors the html class set by lib/motion-mode.js; `registerLangRebuild(fn)` re-runs measured
 // layout after a language swap. Every existing export is kept.
 import './lib/motion-mode.js' // sets html.mode-* before anything below reads it (idempotent)

@@ -8,8 +8,6 @@
 import '../css/nav.css'
 import { gsap, ScrollTrigger, mm, REDUCED, MODE, lockScroll, scrollTo } from './motion.js'
 import { EASE } from './lib/motion-tokens.js'
-import { setMotionPref, storedMotionOff } from './lib/motion-mode.js'
-import { tr } from './lib/tr.js'
 
 const root = document.documentElement
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -23,22 +21,6 @@ let menuTween = null
 let activeId = null
 
 const animated = () => !REDUCED && MODE !== 'static'
-const motionOn = () => !(storedMotionOff() || MODE === 'static')
-
-/* ---------- Motion toggle ---------- */
-function syncMotion() {
-  const on = motionOn()
-  const label = on ? tr('nav.motionOn', 'Motion: on') : tr('nav.motionOff', 'Motion: off')
-  document.querySelectorAll('[data-motion-toggle]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(on))
-    const txt = b.querySelector('.js-motion-text')
-    if (txt) txt.textContent = label
-    else {
-      b.setAttribute('aria-label', label)
-      b.setAttribute('title', label)
-    }
-  })
-}
 
 /* ---------- Active link ---------- */
 function setActive(id) {
@@ -233,10 +215,6 @@ export function init() {
   if (!nav) return
   burger = nav.querySelector('.nav__burger')
   closeBtn = menu && menu.querySelector('.menu__close')
-
-  syncMotion()
-  document.addEventListener('prc:langchange', syncMotion)
-  document.querySelectorAll('[data-motion-toggle]').forEach((b) => b.addEventListener('click', () => setMotionPref(!motionOn())))
 
   watchSections()
   initScrollState()

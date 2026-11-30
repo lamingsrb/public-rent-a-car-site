@@ -1,0 +1,37 @@
+{
+  "brand_name": "Public Rent a Car",
+  "legal_entity_confirmed": true,
+  "legal_entity": {
+    "name": "IMPERIAL RESIDENCE DOO",
+    "branch": "Public Rent a Car",
+    "address": "Kneza Miloša 14, Beograd, Srbija",
+    "tax_id": "110100779",
+    "registration_number": "21297631"
+  },
+  "contacts_and_socials": [
+    {
+      "url": "tel:+38169693051",
+      "label": "Phone"
+    },
+    {
+      "url": "mailto:booking@publicrentacar.rs",
+      "label": "E-mail"
+    },
+    {
+      "url": "https://wa.me/+38169693051",
+      "label": "WhatsApp"
+    },
+    {
+      "url": "viber://chat?number=+38169693051",
+      "label": "Viber"
+    },
+    {
+      "url": "https://t.me/+38169693051",
+      "label": "Telegram"
+    },
+    {
+      "url": "https://www.instagram.com/publicrentacar/",
+      "label": "Instagram"
+    }
+  ]
+}

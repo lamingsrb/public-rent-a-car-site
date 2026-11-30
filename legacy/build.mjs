@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { renderFooterDetails } from '../footer-details.mjs'
 import { AIRPORT, LOCALES } from './copy.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
@@ -157,13 +158,16 @@ function pageHeader(page) {
 function pageFooter(lang) {
   const copy = LOCALES[lang]
   const blog = lang === 'sr' ? '/sr/blog/' : '/blog/'
-  return `<footer class="catalog-footer"><div class="catalog-footer__inner wrap">
-    <a class="catalog-brand" href="${withLang(lang)}">Public Rent a Car</a>
-    <nav class="catalog-nav" aria-label="${copy.nav}">
-      <a href="${link(lang, 'privacy')}">${copy.privacy}</a><a href="${link(lang, 'terms')}">${copy.terms}</a><a href="${blog}">Blog</a>
-    </nav>
-    <a class="catalog-phone" href="tel:${PHONE}">${PHONE_DISPLAY}</a>
-  </div></footer>`
+  return `<footer class="catalog-footer">
+    <div class="catalog-footer__inner wrap">
+      <a class="catalog-brand" href="${withLang(lang)}">Public Rent a Car</a>
+      <nav class="catalog-nav" aria-label="${copy.nav}">
+        <a href="${link(lang, 'privacy')}">${copy.privacy}</a><a href="${link(lang, 'terms')}">${copy.terms}</a><a href="${blog}">Blog</a>
+      </nav>
+      <a class="catalog-phone" href="tel:${PHONE}">${PHONE_DISPLAY}</a>
+    </div>
+    <div class="site-footer-extra wrap">${renderFooterDetails(lang)}</div>
+  </footer>`
 }
 
 function lead(title, description) {

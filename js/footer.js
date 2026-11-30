@@ -2,11 +2,10 @@
 // footer.js — colophon (brief 5.10)
 // ====================================
 // Fills the printed contact values from CONTACT (never typed in markup), the © year line (runtime: footer.legal carries {year}),
-// the Reduce-motion switch (persisted through setMotionPref, which reloads) and Back to top (Lenis scroll, instant in static).
+// and Back to top (Lenis scroll, instant in static).
 // The dusk column (moved from contact.js on 2026-11-01): initStage attaches the shared column stage to [data-footer-stage].
 import '../css/footer.css'
 import { scrollTo, REDUCED } from './motion.js'
-import { setMotionPref, storedMotionOff } from './lib/motion-mode.js'
 import { initReveals } from './lib/reveal.js'
 import { getColumnStage } from './lib/column-stage.js'
 import { CONTACT } from './lib/contact.js'
@@ -40,27 +39,6 @@ function fillTexts(root) {
 function renderLegal(root) {
   const el = root.querySelector('[data-footer-legal]')
   if (el) el.textContent = fmt(tr('footer.legal', '© {year} Public Rent a Car'), { year: new Date().getFullYear() })
-}
-
-function initMotionSwitch(root) {
-  const btn = root.querySelector('#footer-motion')
-  if (!btn) return
-  const osReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const stored = storedMotionOff()
-  const reduced = osReduced || stored || REDUCED
-  const state = btn.querySelector('[data-state]')
-  const paint = () => {
-    btn.setAttribute('aria-checked', String(reduced))
-    if (state) state.textContent = reduced ? tr('common.yes') : tr('common.no')
-  }
-  paint()
-  document.addEventListener('prc:langchange', paint)
-  if (osReduced && !stored) {
-    // the operating system already asks for reduced motion; the site follows it and the switch cannot override that
-    btn.setAttribute('aria-disabled', 'true')
-    return
-  }
-  btn.addEventListener('click', () => setMotionPref(stored)) // stored off -> turn motion on; otherwise -> turn it off
 }
 
 function initTop(root) {
@@ -104,7 +82,6 @@ export function init() {
   fillTexts(root)
   renderLegal(root)
   document.addEventListener('prc:langchange', () => renderLegal(root))
-  initMotionSwitch(root)
   initTop(root)
   // The car studio is the single WebGL scene; footer keeps its static brand mark.
   initReveals(root)

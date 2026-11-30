@@ -1,7 +1,7 @@
 // ====================================
 // motion-mode.js — decides html.mode-full | mode-lite | mode-static (+ is-static) BEFORE anything animates (brief §5.0.2)
 // ====================================
-// Exports: MODE ('full'|'lite'|'static'), storedMotionOff(), setMotionPref(on)  (writes prc.motion and reloads)
+// Exports MODE ('full'|'lite'|'static'). Keep honoring preferences saved by earlier site versions.
 // Side effect on import: sets the html classes. The inline <head> script in index.html mirrors the static branch so the
 // first paint is already static; this module is the source of truth (it also adds mode-lite / mode-full).
 // static: prefers-reduced-motion OR localStorage prc.motion === "off"
@@ -10,7 +10,7 @@
 // Debug override (QA only, not persisted): ?mode=full|lite|static
 const root = document.documentElement
 
-export function storedMotionOff() {
+function storedMotionOff() {
   try {
     return localStorage.getItem('prc.motion') === 'off'
   } catch {
@@ -52,12 +52,3 @@ export const MODE = detect()
 root.classList.remove('mode-full', 'mode-lite', 'mode-static', 'is-static')
 root.classList.add('mode-' + MODE)
 if (MODE === 'static') root.classList.add('is-static')
-
-/** Motion toggle: persists the preference and reloads (documented trade-off, brief §5.0.2). */
-export function setMotionPref(on) {
-  try {
-    if (on) localStorage.removeItem('prc.motion')
-    else localStorage.setItem('prc.motion', 'off')
-  } catch {}
-  location.reload()
-}

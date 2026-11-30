@@ -129,11 +129,6 @@
 .compact-footer .footer__reach { display:flex; flex-wrap:wrap; align-items:center; grid-column:1; grid-row:2; gap:20px; order:initial; }
 .compact-footer .footer__settings { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; grid-column:2; grid-row:2; gap:8px; order:initial; }
 .compact-footer .footer__langbtn { min-width:44px; min-height:44px; padding-inline:8px; font-size:11px; }
-.compact-footer .footer__k { font-size:10px; }
-.compact-footer .footer__switch { min-width:64px; min-height:44px; gap:5px; }
-.compact-footer .footer__switch-track { width:42px; height:26px; }
-.compact-footer .footer__switch-thumb { width:20px; height:20px; }
-.compact-footer .footer__switch[aria-checked="true"] .footer__switch-thumb { transform:translateX(16px); }
 .compact-footer .footer__legal { margin-top:6px; padding-top:8px; gap:6px 18px; }
 .compact-footer .footer__copy,.compact-footer .footer__note { font-size:10px; }
 .compact-footer .footer__top { min-height:44px; font-size:11px; gap:7px; }

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "08dbf49082e647de13eef1ae67589286d5063a19",
+  "sourceRevision": "200b527b85265c26265799f785a679d8bfb7ed97",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "57ed5b95636a08a40118fbbeb083ff1f40121139404e2f620dca88443605745a",
+  "contentSHA256": "ba0bb719c12363fdb03f1a4cd61585222a657a8b515d9fb780ba56ea6007cd20",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -33,8 +33,8 @@
     },
     {
       "path": "blog/build.mjs",
-      "bytes": 12768,
-      "sha256": "e9e83b8eaab7b5101b0d7b46020f7d516fe5f0c7366d25bd89a763dbe4ebb7c2",
+      "bytes": 12911,
+      "sha256": "b673af42179f3bc3b1fcb9013b0fe52d8ba09331ebfa1f6ff961cf2b92ab7e84",
       "kind": "copied"
     },
     {
@@ -75,8 +75,8 @@
     },
     {
       "path": "css/compact-content.css",
-      "bytes": 29471,
-      "sha256": "7523aabcfda158f6bbf42d8dc8aa0617d152c4963ba367718b33e50473d8ce66",
+      "bytes": 29105,
+      "sha256": "555ce621d8778af6b920d02a4815747ca977c6c38fa8c928383c2e6a6c0e1238",
       "kind": "copied"
     },
     {
@@ -117,8 +117,8 @@
     },
     {
       "path": "css/footer.css",
-      "bytes": 9017,
-      "sha256": "9ea118959346cda483839b98287e37a4d15d3d2a7ae7f0a5317399486f4dbce5",
+      "bytes": 8463,
+      "sha256": "1168ca5860abf4d64a0cb34d5dbb23aebe75ed69fd70970a80f6265a74cdc178",
       "kind": "copied"
     },
     {
@@ -129,8 +129,8 @@
     },
     {
       "path": "css/nav.css",
-      "bytes": 8411,
-      "sha256": "4c5e946d50cb1fedecab91e3097ce30224e94e43738c625797313cf2308f8a5b",
+      "bytes": 7929,
+      "sha256": "36c88482a60766f6a5e565f535907b7614770d34fc60df439e4f130d3b08f6c8",
       "kind": "copied"
     },
     {
@@ -182,9 +182,21 @@
       "kind": "copied"
     },
     {
+      "path": "data/business.json",
+      "bytes": 859,
+      "sha256": "6eda1834d9a0c113eb4fa2a294799619baff7283f705e658c48722790074a658",
+      "kind": "copied"
+    },
+    {
       "path": "data/fleet.json",
       "bytes": 44281,
       "sha256": "3ca8b647a5c1516de9b6f5f367966a76a916ae6938a6ed82cb05dd0caa3c520c",
+      "kind": "copied"
+    },
+    {
+      "path": "footer-details.mjs",
+      "bytes": 1613,
+      "sha256": "66f46eda1ccaf6a02dc2eedf338aafae0c8168f0508609c4235ea6bebb82fb83",
       "kind": "copied"
     },
     {
@@ -219,14 +231,14 @@
     },
     {
       "path": "i18n/sr/footer.json",
-      "bytes": 526,
-      "sha256": "49e3acdede296b62a5942e67ec225392b2b975fc8cf51befee4e4f051c4b0cca",
+      "bytes": 572,
+      "sha256": "58a859b975f242a29d80e2e5cff4c0e27969bd94d0a747adcfb706ef3dcece70",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/nav.json",
-      "bytes": 451,
-      "sha256": "5e6132b95b65435079bed50f91726e126258b596823096ac0db096a0d2f035d7",
+      "bytes": 373,
+      "sha256": "0d73b3e68bdbff905c88c668efd3923adcb63f59424f214e26a1b196a3218885",
       "kind": "copied"
     },
     {
@@ -315,8 +327,8 @@
     },
     {
       "path": "js/footer.js",
-      "bytes": 4033,
-      "sha256": "f04817adc40a35f880367fa6c34878cdd12f68e02409e89730ba10e7c90a9e0b",
+      "bytes": 2989,
+      "sha256": "a8cbd795da34b6d75588918443f5eaf8b2b28eb636ef6d6a064dd24f66d30cae",
       "kind": "copied"
     },
     {
@@ -381,8 +393,8 @@
     },
     {
       "path": "js/lib/motion-mode.js",
-      "bytes": 2398,
-      "sha256": "7a7fd4d453a999098e87f716c2e10f9a32291df9d4b54199512e19bce6e96655",
+      "bytes": 2100,
+      "sha256": "66f818dd361881eb9f1a73684554297c39e3f64b96d132998e47923696a953fe",
       "kind": "copied"
     },
     {
@@ -435,14 +447,14 @@
     },
     {
       "path": "js/motion.js",
-      "bytes": 5026,
-      "sha256": "2c88a11b98e28a59eb55f8855c40426313a56ac22406d6b24801bf9fe10684eb",
+      "bytes": 4998,
+      "sha256": "47c24a88ee4ca3444752f981c69d30a4a150421e2c5c83228b2360c415c1706c",
       "kind": "copied"
     },
     {
       "path": "js/nav.js",
-      "bytes": 9065,
-      "sha256": "e2332a3f9d68005b518043f0f382e7dd8e5e01c4351344afabf22481e13a28a8",
+      "bytes": 8182,
+      "sha256": "de1bcd050cd6f8b0a1581a4d3547d657996b4f6750e8bdf5a50ede9adc458867",
       "kind": "copied"
     },
     {
@@ -489,8 +501,8 @@
     },
     {
       "path": "legacy/build.mjs",
-      "bytes": 17942,
-      "sha256": "b62476aaa655722dbd4c14769527404b2e5eeb22b12bbee368190a9dad576d22",
+      "bytes": 18097,
+      "sha256": "bfb495a1aacfe8b89346ece2217637535a57584091a279f6185a5e9118dc370f",
       "kind": "copied"
     },
     {
@@ -1725,14 +1737,14 @@
     },
     {
       "path": "sections/footer.html",
-      "bytes": 3229,
-      "sha256": "f9cef5ec8511659fcd8250b269fe84bb23ea0c4cfd4c66d1c086c05c122c2ead",
+      "bytes": 2887,
+      "sha256": "c2568252bc29017c1dec3a7a750acaee569429455c2ffd63528cc379ab28a5b5",
       "kind": "copied"
     },
     {
       "path": "sections/nav.html",
-      "bytes": 6351,
-      "sha256": "fefcc992a02a01317fd9b0460563c3e94c5dec492daaf8be926a5d9c2831d42e",
+      "bytes": 5445,
+      "sha256": "d37b61576ed8c47e4ea996ee346219613a6de9e235db126e915987f17710c2df",
       "kind": "copied"
     },
     {
@@ -1785,8 +1797,8 @@
     },
     {
       "path": "vite.config.js",
-      "bytes": 4965,
-      "sha256": "9b782a72c6bc5f048c7d833bf5af3042aa972d3d41cd73abe1ad256acc479831",
+      "bytes": 5123,
+      "sha256": "630360d9dbe1f3220fb81f58c6e38bd041f34be79420ea2d8f5f0eb0b5837a50",
       "kind": "copied"
     }
   ],

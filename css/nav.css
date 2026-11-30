@@ -81,9 +81,6 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
 .nav__langbtn[aria-pressed="true"]::after { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) { .nav__langbtn:hover { color: var(--nav-fg, var(--text)); } }
 
-.nav__motion { display: none; color: var(--nav-fg); }
-.nav__slash { opacity: 0; }
-[data-motion-toggle][aria-pressed="false"] .nav__slash { opacity: 1; }
 .nav__cta { display: none; min-height: 44px; padding: .55em 1.3em; font-size: 14px; }
 
 /* Burger (< 1024) */
@@ -120,7 +117,6 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
   .nav__logo { font-size: 16px; }
   .nav__mark { width: 20px; height: 28px; }
   .nav__links { display: flex; flex: 1 1 auto; justify-content: center; gap: 22px; min-width: 0; }
-  .nav__motion { display: inline-flex; }
   .nav__cta { display: inline-flex; margin-left: 4px; }
   .nav__burger { display: none; }
 }
@@ -156,11 +152,6 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
 }
 .menu__foot { flex: none; display: grid; gap: 14px; padding-top: 14px; }
 .menu__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.menu__motion {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px;
-  border: 1.5px solid var(--line-dark-ui); border-radius: var(--r-pill);
-  color: var(--fg); font: 500 13px/1 var(--font-mono); letter-spacing: .04em; white-space: nowrap;
-}
 .menu .nav__lang { margin-left: -8px; }
 .menu .nav__langbtn { color: var(--fg-2); }
 .menu .nav__langbtn[aria-pressed="true"] { color: var(--fg); }

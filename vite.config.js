@@ -11,6 +11,7 @@ import { resolve, dirname, relative } from 'node:path'
 import { blogPagePlugin, blogPaths } from './blog/build.mjs'
 import { legacyPagePlugin, legacyPaths } from './legacy/build.mjs'
 import { siteLaunch, siteSeoPlugin } from './site-seo.mjs'
+import { renderFooterDetails } from './footer-details.mjs'
 
 const launch = siteLaunch()
 
@@ -39,6 +40,7 @@ function htmlPartials() {
       order: 'pre',
       handler(html) {
         const full = inlinePartials(html, root, root)
+          .replace('<template data-footer-details></template>', () => renderFooterDetails('en'))
         return fillNo(full) ?? full
       },
     },
