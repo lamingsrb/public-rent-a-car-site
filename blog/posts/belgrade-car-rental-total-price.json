@@ -1,0 +1,78 @@
+{
+  "en": {
+    "description": "Compare like-for-like rental quotes in Belgrade, with a separate check for deposit, excess, mileage and fuel.",
+    "imageAlt": "A white Škoda Fabia from the Public Rent a Car fleet",
+    "sections": [
+      {
+        "paragraphs": [
+          "Ask for the total price for your exact pickup and return times and locations. A daily rate is a starting point. The total depends on the rental period, vehicle class and which services or extras the quote includes."
+        ]
+      },
+      {
+        "heading": "Compare the same set of costs",
+        "paragraphs": [
+          "Use the same dates and vehicle class when requesting quotes. If you collect the car at Belgrade Airport and drop it off in the city, name both locations and ask if both handovers are included.",
+          "Check tax, the mileage allowance and the cost of any extra kilometres, the fuel policy, and fees for an additional driver or child seat. Ask how the provider charges for a late return."
+        ]
+      },
+      {
+        "heading": "Check the deposit and excess separately",
+        "paragraphs": [
+          "The deposit is money a provider may require as security. The excess describes how much you may have to pay under the rental terms if damage occurs. Check how the deposit is taken and released, what payment methods are accepted and which situations are excluded from cover. Ask for both amounts separately in writing."
+        ]
+      },
+      {
+        "heading": "Request a quote for the trip you are taking",
+        "paragraphs": [
+          "Share your dates, times, pickup and return locations, passenger count and luggage. Mention a longer route, higher mileage or any equipment early so the quote can cover the trip you have planned."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ireland’s Competition and Consumer Protection Commission – car rental cost checklist",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "What changes the total price of a Belgrade car rental"
+  },
+  "image": "/assets/img/fleet/skoda-fabia/card-410.webp",
+  "publishedAt": "2026-12-01",
+  "sr": {
+    "description": "Uporedite ukupnu cenu najma za iste datume i proverite depozit, učešće u šteti, gorivo i kilometražu pre potvrde ponude.",
+    "imageAlt": "Bela Škoda Fabia iz flote Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Tražite jednu ukupnu cenu za tačno vreme i mesto preuzimanja i vraćanja. Dnevna cifra je početak poređenja. Konačna ponuda zavisi od trajanja najma, klase vozila i stavki koje su uključene ili se doplaćuju."
+        ]
+      },
+      {
+        "heading": "Uporedite iste stavke",
+        "paragraphs": [
+          "Pošaljite iste datume i klasu za svaku ponudu. Ako preuzimate na Aerodromu Nikola Tesla, a vraćate u gradu, navedite obe lokacije i pitajte da li cena obuhvata obe primopredaje.",
+          "U ponudi proverite porez, dozvoljenu kilometražu i cenu dodatnog kilometra, pravilo za gorivo i naknade za dodatnog vozača ili dečje sedište. Pitajte kako se obračunava vreme posle ugovorenog povratka."
+        ]
+      },
+      {
+        "heading": "Depozit i učešće u šteti",
+        "paragraphs": [
+          "Depozit je iznos koji agencija može da traži kao garanciju, a učešće u šteti opisuje koliko možete da snosite prema uslovima ugovora. Pitajte kako se depozit obračunava i oslobađa, koji način plaćanja se prihvata i koje situacije nisu pokrivene. Tražite da obe stavke budu odvojeno navedene u pisanoj ponudi."
+        ]
+      },
+      {
+        "heading": "Pošaljite podatke za ponudu",
+        "paragraphs": [
+          "Navedite datume, vreme i lokacije, broj putnika i prtljag. Ako planirate dužu rutu, veći broj kilometara ili dodatnu opremu, navedite to odmah. Tako će ponuda obuhvatiti ono što vam je zaista potrebno."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Irska komisija za zaštitu potrošača (CCPC) – vodič za proveru troškova najma",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "Koliko stvarno košta rent a car u Beogradu"
+  }
+}

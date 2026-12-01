@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "bc90da0030674f2eca6421d1adaacf7da43dfc15",
+  "sourceRevision": "00133fb4deba042243eea50a2df22ae81982521b",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "6ccdd8af8104e4efdb4854915dc55c67bbe5cd8a9abb03ccfe8004d6e86df470",
+  "contentSHA256": "27e7e10ed31725b57df8bcef3ed51751b90ed8d882cf374aa1616434754ae3e3",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -47,6 +47,12 @@
       "path": "blog/posts/belgrade-airport-car-rental-pickup.json",
       "bytes": 4908,
       "sha256": "13e1976494384fc14b5052c45d81bb2195d4446ac0868d3244e517325270a013",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/belgrade-car-rental-total-price.json",
+      "bytes": 4244,
+      "sha256": "baf3f258633423d3b83a76923293d35925346da7e8cee022477d1e8d72594afc",
       "kind": "copied"
     },
     {
