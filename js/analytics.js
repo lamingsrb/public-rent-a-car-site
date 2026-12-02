@@ -1,5 +1,3 @@
-import { currentLang } from './i18n.js'
-
 const STORAGE_KEY = 'prc.measurement-consent.v1'
 const GA4_ID = typeof __PRC_GA4_ID__ === 'string' ? __PRC_GA4_ID__.trim() : ''
 const ADS_SEND_TO = typeof __PRC_ADS_SEND_TO__ === 'string' ? __PRC_ADS_SEND_TO__.trim() : ''
@@ -45,6 +43,46 @@ const copy = {
     advertisingDetail: 'Merenje uspešno poslatih upita preko Google oglasa.',
     save: 'Sačuvaj izbor',
     cancel: 'Otkaži',
+  },
+  de: {
+    title: 'Datenschutzauswahl',
+    both: 'Mit Ihrer Einwilligung nutzen wir Google, um Besuche auf der Website und Anfragen über Anzeigen zu messen.',
+    analyticsIntro: 'Mit Ihrer Einwilligung nutzen wir Google Analytics, um Besuche auf der Website zu messen.',
+    advertisingIntro: 'Mit Ihrer Einwilligung nutzen wir Google, um Anfragen über Anzeigen zu messen.',
+    allow: 'Optionale erlauben', reject: 'Optionale ablehnen', settings: 'Datenschutzeinstellungen', policy: 'Datenschutzerklärung',
+    analytics: 'Website-Analyse', analyticsDetail: 'Seitenbesuche und erfolgreich gesendete Anfragen messen.',
+    advertising: 'Werbemessung', advertisingDetail: 'Erfolgreich gesendete Anfragen über Google Ads messen.',
+    save: 'Auswahl speichern', cancel: 'Abbrechen',
+  },
+  it: {
+    title: 'Scelte sulla privacy',
+    both: 'Con il tuo consenso, usiamo Google per misurare le visite al sito e le richieste ricevute tramite gli annunci.',
+    analyticsIntro: 'Con il tuo consenso, usiamo Google Analytics per misurare le visite al sito.',
+    advertisingIntro: 'Con il tuo consenso, usiamo Google per misurare le richieste ricevute tramite gli annunci.',
+    allow: 'Consenti le opzioni', reject: 'Rifiuta le opzioni', settings: 'Impostazioni sulla privacy', policy: 'Informativa sulla privacy',
+    analytics: 'Analisi del sito', analyticsDetail: 'Misura le visite alle pagine e le richieste inviate con successo.',
+    advertising: 'Misurazione degli annunci', advertisingDetail: 'Misura le richieste inviate con successo tramite Google Ads.',
+    save: 'Salva le scelte', cancel: 'Annulla',
+  },
+  ru: {
+    title: 'Выбор настроек конфиденциальности',
+    both: 'С вашего согласия мы используем Google для подсчёта посещений сайта и заявок, поступивших через рекламу.',
+    analyticsIntro: 'С вашего согласия мы используем Google Analytics для подсчёта посещений сайта.',
+    advertisingIntro: 'С вашего согласия мы используем Google для подсчёта заявок, поступивших через рекламу.',
+    allow: 'Разрешить необязательные', reject: 'Отклонить необязательные', settings: 'Настройки конфиденциальности', policy: 'Политика конфиденциальности',
+    analytics: 'Аналитика сайта', analyticsDetail: 'Подсчёт просмотров страниц и успешно отправленных заявок.',
+    advertising: 'Статистика рекламы', advertisingDetail: 'Подсчёт успешно отправленных заявок через Google Ads.',
+    save: 'Сохранить выбор', cancel: 'Отмена',
+  },
+  tr: {
+    title: 'Gizlilik tercihleri',
+    both: 'Onayınızla site ziyaretlerini ve reklamlardan gelen talepleri ölçmek için Google’ı kullanırız.',
+    analyticsIntro: 'Onayınızla site ziyaretlerini ölçmek için Google Analytics’i kullanırız.',
+    advertisingIntro: 'Onayınızla reklamlardan gelen talepleri ölçmek için Google’ı kullanırız.',
+    allow: 'İsteğe bağlı olanlara izin ver', reject: 'İsteğe bağlı olanları reddet', settings: 'Gizlilik ayarları', policy: 'Gizlilik politikası',
+    analytics: 'Site analizi', analyticsDetail: 'Sayfa ziyaretlerini ve başarıyla gönderilen talepleri ölçer.',
+    advertising: 'Reklam ölçümü', advertisingDetail: 'Google Ads üzerinden başarıyla gönderilen talepleri ölçer.',
+    save: 'Tercihleri kaydet', cancel: 'İptal',
   },
 }
 
@@ -183,11 +221,12 @@ export function initAnalytics() {
   }
 
   function localize() {
-    const lang = currentLang()
+    const tag = document.documentElement.lang.toLowerCase().split('-')[0]
+    const lang = Object.hasOwn(copy, tag) ? tag : 'en'
     const strings = copy[lang]
     for (const element of root.querySelectorAll('[data-copy]')) element.textContent = strings[element.dataset.copy]
     root.querySelector('[data-intro]').textContent = purposes.length === 2 ? strings.both : strings[`${purposes[0]}Intro`]
-    root.querySelector('[data-policy]').href = lang === 'sr' ? '/sr/privacy-policy/' : '/privacy-policy/'
+    root.querySelector('[data-policy]').href = `/${lang === 'en' ? '' : `${lang}/`}privacy-policy/`
     settingsButton.textContent = strings.settings
   }
 

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "f2c4d09f6746fc80869d9e90ce82989620199726",
+  "sourceRevision": "6ed5f266657ff3c4a71535e405b69eee80ce77b1",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "fcb2d33ae052770484bb824d6b2ffab6b57f8eacd64f59cea85e1def087b7a82",
+  "contentSHA256": "3ff1214dc4ae1e5217ac1793e90e5a697edc00411c8bff41762fc0b97294ba8a",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -33,8 +33,8 @@
     },
     {
       "path": "blog/build.mjs",
-      "bytes": 15410,
-      "sha256": "d7a5cd39260fdc4fb10a060434d73250c3c0625d15ba1a4582b0505708400d46",
+      "bytes": 18734,
+      "sha256": "3a6bee205da0a43dd7a3fd1a15608e4cee794d9b1ae7bba49e656bb266980b68",
       "kind": "copied"
     },
     {
@@ -75,8 +75,8 @@
     },
     {
       "path": "css/blog.css",
-      "bytes": 9050,
-      "sha256": "908365c4027fb997a471bdf2e9c50d8d937421fdb3de97910e4f9b6ef625788b",
+      "bytes": 9305,
+      "sha256": "8c55a7b1c903d92e8861c727d262f9338a5314980f964a146b562b66d98b0ddb",
       "kind": "copied"
     },
     {
@@ -297,8 +297,8 @@
     },
     {
       "path": "js/analytics.js",
-      "bytes": 8944,
-      "sha256": "3e93a893016f373913994623f1d426c97645e03c27c4104d9bd848bf57a05378",
+      "bytes": 12734,
+      "sha256": "039569b6c1705f36c8290dac41ccce6c5a7208b988969ba3d4e20a534ae9c643",
       "kind": "copied"
     },
     {
@@ -309,8 +309,8 @@
     },
     {
       "path": "js/blog.js",
-      "bytes": 241,
-      "sha256": "29110c374a7031657927a3147dc46eb553f22bac24e3d9b5b83f59fbd3629687",
+      "bytes": 269,
+      "sha256": "881559f1ecf310aa657af4e7ab693f05332a396d4292f36d87ec8eccd03d62f0",
       "kind": "copied"
     },
     {
@@ -507,14 +507,14 @@
     },
     {
       "path": "legacy/build.mjs",
-      "bytes": 18097,
-      "sha256": "bfb495a1aacfe8b89346ece2217637535a57584091a279f6185a5e9118dc370f",
+      "bytes": 18122,
+      "sha256": "b86d472081404b022ad6c53df74c90ff6268de30e183e70123943b7f0ffc63e1",
       "kind": "copied"
     },
     {
       "path": "legacy/copy.mjs",
-      "bytes": 21801,
-      "sha256": "debb4b5748a964cabe75cb60e683d4487e5cc8a9eb070efd77860f6a749526e0",
+      "bytes": 21889,
+      "sha256": "32f981fbe9194c669b3a62215fe75722347cf9dbfb1ba36dd14d7fa451719ed8",
       "kind": "copied"
     },
     {
@@ -1725,8 +1725,8 @@
     },
     {
       "path": "scripts/check-blog-promotion.mjs",
-      "bytes": 13383,
-      "sha256": "24bf1889f49bfcdde97ca75c0e4824e6903dd740aaf01c40ce892013dbe7f4aa",
+      "bytes": 15152,
+      "sha256": "7fb9fe85c629eb02869e44172fae046868386ae0e6135eb528d175920d93a2b6",
       "kind": "generated"
     },
     {

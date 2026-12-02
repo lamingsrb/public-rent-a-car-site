@@ -2,11 +2,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderFooterDetails } from '../footer-details.mjs'
-import { AIRPORT } from '../legacy/copy.mjs'
+import { AIRPORT, LOCALES } from '../legacy/copy.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
-const LANGS = ['en', 'sr']
-const TAGS = { en: 'en', sr: 'sr-Latn' }
+const LANGS = Object.keys(LOCALES)
+const REQUIRED_LANGS = ['en', 'sr']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const IMAGE = /^\/assets\/img\/(?:fleet\/[a-z0-9-]+\/(?:\d{2}|card|cut)-\d+|blog\/[a-z0-9]+(?:-[a-z0-9]+)*)\.webp$/
@@ -15,7 +15,6 @@ const BODY = '<template data-blog-body></template>'
 
 const COPY = {
   en: {
-    skip: 'Skip to content', nav: 'Main navigation', language: 'Language', home: 'Home', fleet: 'Fleet', blog: 'Blog',
     listingTitle: 'Car rental in Belgrade', listingDescription: 'Guides to renting a car, picking it up and planning your time in Belgrade.',
     noPosts: 'There are no published articles yet.', read: 'Read the guide', back: 'All articles',
     sources: 'Sources', quote: 'Ask for a quote', contact: 'Contact',
@@ -24,7 +23,6 @@ const COPY = {
     contents: 'In this guide', updated: 'Updated',
   },
   sr: {
-    skip: 'Pređite na sadržaj', nav: 'Glavna navigacija', language: 'Jezik', home: 'Početna', fleet: 'Vozila', blog: 'Blog',
     listingTitle: 'Iznajmljivanje vozila u Beogradu', listingDescription: 'Vodiči za iznajmljivanje i preuzimanje vozila i planiranje boravka u Beogradu.',
     noPosts: 'Još nema objavljenih članaka.', read: 'Pročitajte vodič', back: 'Svi članci',
     sources: 'Izvori', quote: 'Zatražite ponudu', contact: 'Kontakt',
@@ -32,7 +30,39 @@ const COPY = {
     rentalLinks: 'Informacije o najmu', related: 'Još vodiča za iznajmljivanje',
     contents: 'U ovom vodiču', updated: 'Ažurirano',
   },
+  de: {
+    listingTitle: 'Mietwagen in Belgrad', listingDescription: 'Ratgeber zur Mietwagenbuchung, zur Abholung und zur Reiseplanung in Belgrad.',
+    noPosts: 'Bisher wurden keine Artikel veröffentlicht.', read: 'Ratgeber lesen', back: 'Alle Artikel',
+    sources: 'Quellen', contact: 'Kontakt', compareFleet: 'Mietwagen vergleichen', terms: 'Mietbedingungen lesen',
+    rentalLinks: 'Informationen zur Anmietung', related: 'Weitere Mietwagenratgeber',
+    contents: 'In diesem Ratgeber', updated: 'Aktualisiert',
+  },
+  it: {
+    listingTitle: 'Noleggio auto a Belgrado', listingDescription: 'Guide per noleggiare e ritirare un’auto e pianificare il soggiorno a Belgrado.',
+    noPosts: 'Non ci sono ancora articoli pubblicati.', read: 'Leggi la guida', back: 'Tutti gli articoli',
+    sources: 'Fonti', contact: 'Contatti', compareFleet: 'Confronta le auto a noleggio', terms: 'Leggi le condizioni di noleggio',
+    rentalLinks: 'Informazioni sul noleggio', related: 'Altre guide sul noleggio',
+    contents: 'In questa guida', updated: 'Aggiornato',
+  },
+  ru: {
+    listingTitle: 'Аренда авто в Белграде', listingDescription: 'Советы по бронированию и получению автомобиля, а также по планированию поездки в Белград.',
+    noPosts: 'Статьи пока не опубликованы.', read: 'Читать статью', back: 'Все статьи',
+    sources: 'Источники', contact: 'Контакты', compareFleet: 'Сравнить автомобили', terms: 'Читать условия аренды',
+    rentalLinks: 'Информация об аренде', related: 'Другие статьи об аренде',
+    contents: 'В этой статье', updated: 'Обновлено',
+  },
+  tr: {
+    listingTitle: 'Belgrad’da araç kiralama', listingDescription: 'Belgrad’da araç kiralama, aracı teslim alma ve seyahat planlama rehberleri.',
+    noPosts: 'Henüz yayımlanmış yazı yok.', read: 'Rehberi okuyun', back: 'Tüm yazılar',
+    sources: 'Kaynaklar', contact: 'İletişim', compareFleet: 'Kiralık araçları karşılaştırın', terms: 'Kiralama koşullarını okuyun',
+    rentalLinks: 'Kiralama bilgileri', related: 'Diğer araç kiralama rehberleri',
+    contents: 'Bu rehberde', updated: 'Güncellendi',
+  },
 }
+
+const blogCopy = lang => ({ ...LOCALES[lang], ...COPY[lang] })
+const postLanguages = post => post ? LANGS.filter(lang => Object.hasOwn(post, lang)) : LANGS
+const listingLanguages = posts => LANGS.filter(lang => posts.some(post => Object.hasOwn(post, lang)))
 
 const text = value => typeof value === 'string' && value.trim().length > 0
 const escape = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -73,7 +103,8 @@ export function readBlogPosts(root = ROOT) {
       if (!post || !SLUG.test(slug) || (post.slug !== undefined && post.slug !== slug) ||
           !isDate(post.publishedAt) || (post.updatedAt !== undefined && (!isDate(post.updatedAt) || post.updatedAt < post.publishedAt)) ||
           typeof post.image !== 'string' || !IMAGE.test(post.image) || !existsSync(resolve(root, `public${post.image}`)) ||
-          !LANGS.every(lang => isArticle(post[lang]))) {
+          !REQUIRED_LANGS.every(lang => Object.hasOwn(post, lang)) ||
+          !postLanguages(post).every(lang => isArticle(post[lang]))) {
         throw new Error(`Invalid blog post at blog/posts/${file.name}. See blog/README.md.`)
       }
       return { ...post, slug }
@@ -82,7 +113,7 @@ export function readBlogPosts(root = ROOT) {
 }
 
 function localePath(lang, route = '') {
-  return `${lang === 'sr' ? '/sr/' : '/'}${route}`
+  return `/${lang === 'en' ? '' : `${lang}/`}${route}`
 }
 
 function pagePath(lang, slug) {
@@ -91,17 +122,18 @@ function pagePath(lang, slug) {
 }
 
 export function blogPaths(posts = readBlogPosts()) {
-  return LANGS.flatMap(lang => [pagePath(lang), ...posts.map(post => pagePath(lang, post.slug))])
+  return [...listingLanguages(posts).map(lang => pagePath(lang)), ...posts.flatMap(post =>
+    postLanguages(post).map(lang => pagePath(lang, post.slug)))]
 }
 
 function displayDate(date, lang) {
-  return new Intl.DateTimeFormat(lang === 'sr' ? 'sr-Latn-RS' : 'en-GB', {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : LOCALES[lang].tag, {
     dateStyle: 'long', timeZone: 'UTC',
   }).format(new Date(date))
 }
 
-function head({ lang, post, posts, origin, indexable }) {
-  const copy = COPY[lang]
+function head({ lang, post, posts, populatedListings, origin, indexable }) {
+  const copy = blogCopy(lang)
   const article = post?.[lang]
   const page = origin + pagePath(lang, post?.slug)
   const title = `${article?.title || copy.blog} | Public Rent a Car`
@@ -112,21 +144,22 @@ function head({ lang, post, posts, origin, indexable }) {
   const structuredData = post ? {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description, image,
     '@id': `${page}#article`, url: page, isPartOf: { '@type': 'Blog', '@id': collection },
-    datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt, inLanguage: TAGS[lang],
+    datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt, inLanguage: LOCALES[lang].tag,
     mainEntityOfPage: page, author: organization, publisher: organization,
   } : {
     '@context': 'https://schema.org', '@type': 'Blog', '@id': collection, name: title, description, url: page,
-    inLanguage: TAGS[lang], publisher: organization,
+    inLanguage: LOCALES[lang].tag, publisher: organization,
     blogPost: posts.map(entry => ({ '@type': 'BlogPosting', headline: entry[lang].title, url: origin + pagePath(lang, entry.slug) })),
   }
+  const alternates = post ? postLanguages(post) : populatedListings.includes(lang) ? populatedListings : []
   const alternate = code => escape(origin + pagePath(code, post?.slug))
   return `
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
-  ${indexable ? '' : '<meta name="robots" content="noindex, nofollow">'}
+  ${indexable && alternates.length ? '' : '<meta name="robots" content="noindex, nofollow">'}
   <link rel="canonical" href="${escape(page)}">
-  ${LANGS.map(code => `<link rel="alternate" hreflang="${TAGS[code]}" href="${alternate(code)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${alternate('en')}">
+  ${alternates.map(code => `<link rel="alternate" hreflang="${LOCALES[code].tag}" href="${alternate(code)}">`).join('\n  ')}
+  ${alternates.length ? `<link rel="alternate" hreflang="x-default" href="${alternate('en')}">` : ''}
   <meta property="og:type" content="${post ? 'article' : 'website'}">
   <meta property="og:site_name" content="Public Rent a Car">
   <meta property="og:title" content="${escape(title)}">
@@ -149,9 +182,10 @@ function time(date, lang) {
 const aboutAirport = post => /(?:^|-)airport(?:-|$)/.test(post.slug)
 
 function rentalLinks(lang, post) {
-  const copy = COPY[lang]
-  const alternate = !post || aboutAirport(post)
-    ? [AIRPORT[lang].path, AIRPORT[lang].title]
+  const copy = blogCopy(lang)
+  const airport = AIRPORT[lang]
+  const alternate = airport && (!post || aboutAirport(post))
+    ? [airport.path, airport.title]
     : [localePath(lang, 'terms-and-conditions/'), copy.terms]
   return `<nav class="blog-rental-links" aria-label="${copy.rentalLinks}">
     <a href="${localePath(lang, 'cars/')}">${copy.compareFleet}</a>
@@ -160,7 +194,7 @@ function rentalLinks(lang, post) {
 }
 
 function listing(posts, lang) {
-  const copy = COPY[lang]
+  const copy = blogCopy(lang)
   return `<div class="blog-list wrap">
     <header class="blog-list__intro"><div><h1>${copy.listingTitle}</h1><p class="lead">${copy.listingDescription}</p></div>${rentalLinks(lang)}</header>
     ${posts.length ? `<div class="blog-list__posts">${posts.map((post, index) => {
@@ -181,12 +215,13 @@ function listing(posts, lang) {
 }
 
 function articleBody(post, posts, lang) {
-  const copy = COPY[lang]
+  const copy = blogCopy(lang)
   const article = post[lang]
   const sections = article.sections.map((section, index) => ({ ...section, id: `guide-section-${index + 1}` }))
   const headings = sections.filter(section => section.heading)
   const sources = article.sources?.map(source => `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')
-  const airportGuide = pagePath(lang, post.slug) === AIRPORT[lang].guide
+  const airportGuide = pagePath(lang, post.slug) === AIRPORT[lang]?.guide
+  const quoteUrl = REQUIRED_LANGS.includes(lang) ? `/?lang=${lang}${airportGuide ? '&amp;pickup=airport' : ''}#contact` : localePath(lang, 'contact-location/')
   const related = posts.filter(entry => entry.slug !== post.slug)
     .sort((a, b) => Number(aboutAirport(b) === aboutAirport(post)) - Number(aboutAirport(a) === aboutAirport(post)))
     .slice(0, 3)
@@ -212,7 +247,7 @@ function articleBody(post, posts, lang) {
       ${sections.map(section => `<div class="blog-article__section"${section.heading ? ` id="${section.id}"` : ''}>${section.heading ? `<h2>${escape(section.heading)}</h2>` : ''}${section.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>`).join('')}
       ${sources ? `<section class="blog-article__sources"><h2>${copy.sources}</h2><ul>${sources}</ul></section>` : ''}
       <div class="blog-article__actions">
-        <a class="btn btn--ink" href="/?lang=${lang}${airportGuide ? '&amp;pickup=airport' : ''}#contact">${copy.quote} <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ink" href="${quoteUrl}">${copy.quote} <span aria-hidden="true">↗</span></a>
         ${rentalLinks(lang, post)}
       </div>
       ${related.length ? `<section class="blog-article__sources"><h2>${copy.related}</h2><ul>${related.map(entry =>
@@ -223,7 +258,7 @@ function articleBody(post, posts, lang) {
 }
 
 function body({ lang, post, posts }) {
-  const copy = COPY[lang]
+  const copy = blogCopy(lang)
   const home = localePath(lang)
   const brand = `<a class="blog-brand" href="${home}"><img src="/favicon.svg" width="22" height="22" alt="">Public Rent a Car</a>`
   return `<a class="skip" href="#blog-main">${copy.skip}</a>
@@ -234,7 +269,7 @@ function body({ lang, post, posts }) {
         <a href="${home}">${copy.home}</a><a href="${localePath(lang, 'cars/')}">${copy.fleet}</a><a href="${pagePath(lang)}" aria-current="${post ? 'location' : 'page'}">${copy.blog}</a>
       </nav>
       <div class="blog-header__langs" role="group" aria-label="${copy.language}">
-        ${LANGS.map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${TAGS[code]}" lang="${TAGS[code]}" aria-label="${code === 'en' ? 'English' : 'Srpski'}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
+        ${postLanguages(post).map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${LOCALES[code].tag}" lang="${LOCALES[code].tag}" aria-label="${LOCALES[code].label}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
       </div>
     </div>
   </header>
@@ -247,7 +282,7 @@ function body({ lang, post, posts }) {
 
 function render(template, options) {
   if (!template.includes(HEAD) || !template.includes(BODY)) throw new Error('Missing blog HTML template markers.')
-  return template.replace('<html lang="en">', `<html lang="${TAGS[options.lang]}">`)
+  return template.replace('<html lang="en">', `<html lang="${LOCALES[options.lang].tag}">`)
     .replace(HEAD, () => head(options)).replace(BODY, () => body(options))
 }
 
@@ -258,14 +293,18 @@ export function blogPagePlugin({ origin = 'https://publicrentacar.rs', indexable
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const path = new URL(req.url, 'http://localhost').pathname.replace(/\/index\.html$/, '/')
-        const match = /^(\/sr)?\/blog(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(path)
+        const match = /^(?:\/([a-z]{2}))?\/blog(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(path)
         if (!match || !['GET', 'HEAD'].includes(req.method)) return next()
+        const lang = match[1] || 'en'
+        if (!LANGS.includes(lang) || match[1] === 'en') return next()
         try {
-          const lang = match[1] ? 'sr' : 'en'
-          const posts = readBlogPosts()
+          const allPosts = readBlogPosts()
+          const posts = allPosts.filter(post => Object.hasOwn(post, lang))
           const post = posts.find(item => item.slug === match[2])
           if (match[2] && !post) return next()
-          const html = render(readFileSync(resolve(ROOT, entry), 'utf8'), { lang, post, posts, origin, indexable: false })
+          const html = render(readFileSync(resolve(ROOT, entry), 'utf8'), {
+            lang, post, posts, populatedListings: listingLanguages(allPosts), origin, indexable: false,
+          })
           const transformed = await server.transformIndexHtml(`/${entry}`, html, req.url)
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
           res.end(req.method === 'HEAD' ? undefined : transformed)
@@ -281,10 +320,12 @@ export function blogPagePlugin({ origin = 'https://publicrentacar.rs', indexable
         if (builtEntry?.type !== 'asset') this.error(`Missing Vite blog HTML entry: ${entry}`)
         const template = builtEntry.source.toString()
         const posts = readBlogPosts()
+        const populatedListings = listingLanguages(posts)
         for (const lang of LANGS) {
-          for (const post of [undefined, ...posts]) {
+          const localizedPosts = posts.filter(post => Object.hasOwn(post, lang))
+          for (const post of [undefined, ...localizedPosts]) {
             const fileName = `${pagePath(lang, post?.slug).slice(1)}index.html`
-            const source = render(template, { lang, post, posts, origin, indexable })
+            const source = render(template, { lang, post, posts: localizedPosts, populatedListings, origin, indexable })
             if (fileName === entry) builtEntry.source = source
             else this.emitFile({ type: 'asset', fileName, source })
           }

@@ -12,6 +12,7 @@ const sourceManifest = 'public-source-manifest.json';
 const businessAlias = 'publicrentacar.rs';
 const demoAlias = 'public-rent-a-car.vercel.app';
 const productionAliases = [businessAlias, demoAlias];
+const languages = { en: 'en', sr: 'sr-Latn', de: 'de', it: 'it', ru: 'ru', tr: 'tr' };
 const clockOptions = { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -107,21 +108,37 @@ async function readResponse(url, { headers, method, body, signal = AbortSignal.t
   return response;
 }
 
-async function verifyStagedBlog(deployment, candidateManifest, candidate, readCandidateFile) {
-  const signal = AbortSignal.timeout(45000);
+async function verifyStagedBlog(deployment, candidateManifest, candidate, readCandidateFile, previousContentOnly) {
+  const signal = AbortSignal.timeout(90000);
   const fetchStaged = path => readResponse(new URL(path, deployment), { signal });
   const stagedManifest = await (await fetchStaged(`/${sourceManifest}`)).arrayBuffer();
   if (!Buffer.from(stagedManifest).equals(candidateManifest)) throw Error('Staged rental manifest does not match the checkout');
 
   const pages = [];
-  for (const path of candidate.keys()) {
+  const representatives = new Map();
+  for (const [path, file] of candidate) {
     if (!blogJSON.test(path)) continue;
     const slug = path.slice('blog/posts/'.length, -'.json'.length);
     const post = JSON.parse((await readCandidateFile(path)).toString('utf8').replace(/^\uFEFF/, ''));
-    pages.push({ path: `/blog/${slug}/`, language: 'en', headline: post.en.title });
-    pages.push({ path: `/sr/blog/${slug}/`, language: 'sr-Latn', headline: post.sr.title });
+    const image = `public${post.image}`;
+    const changed = !previousContentOnly || previousContentOnly.some(files =>
+      files.get(path)?.sha256 !== file.sha256 || files.get(image)?.sha256 !== candidate.get(image)?.sha256);
+    const variants = Object.entries(languages).filter(([lang]) => Object.hasOwn(post, lang)).map(([lang, language]) => ({
+      path: `/${lang === 'en' ? '' : `${lang}/`}blog/${slug}/`, language, headline: post[lang]?.title,
+    }));
+    if (!post.en?.title || !post.sr?.title || variants.some(variant => typeof variant.headline !== 'string' || !variant.headline.trim())) {
+      throw Error(`Invalid rental article languages at ${path}`);
+    }
+    const alternates = [...variants, { path: `/blog/${slug}/`, language: 'x-default' }];
+    for (const variant of variants) {
+      const page = { ...variant, alternates };
+      if (changed) pages.push(page);
+      else if (!representatives.has(page.language)) representatives.set(page.language, page);
+    }
   }
-  const maxParallel = 6;
+  // Unchanged articles have the same source and renderer proven on both live aliases.
+  pages.push(...representatives.values());
+  const maxParallel = 12;
   for (let offset = 0; offset < pages.length; offset += maxParallel) {
     await Promise.all(pages.slice(offset, offset + maxParallel).map(async page => {
       const canonical = `https://${businessAlias}${page.path}`;
@@ -134,8 +151,14 @@ async function verifyStagedBlog(deployment, candidateManifest, candidate, readCa
           entry.inLanguage === page.language && entry.headline === page.headline;
       });
       if (!response.headers.get('content-type')?.toLowerCase().startsWith('text/html') ||
-          !html.includes(`<link rel="canonical" href="${canonical}">`) || !article) {
+          !html.includes(`<html lang="${page.language}">`) || !html.includes(`<link rel="canonical" href="${canonical}">`) || !article) {
         throw Error(`Staged rental article does not match the checkout at ${page.path}`);
+      }
+      const expected = page.alternates.map(({ path, language }) => `${language} https://${businessAlias}${path}`).sort();
+      const actual = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)]
+        .map(([, language, href]) => `${language} ${href}`).sort();
+      if (actual.length !== expected.length || actual.some((link, index) => link !== expected[index])) {
+        throw Error(`Staged rental article alternates do not match the checkout at ${page.path}`);
       }
     }));
   }
@@ -204,12 +227,11 @@ export async function run([mode, checkout, previous]) {
     return;
   }
   assertStagedDeployment(staged, assignments);
-  await verifyStagedBlog(deploymentUrl, candidateManifest, candidate, readCandidate);
-  const changes = await Promise.all(productionAliases.map(async alias => {
-    const liveFiles = manifestFiles(JSON.parse(await liveManifest(alias)));
-    return blogBytesChanged(candidate, liveFiles, readCandidate, { personal });
-  }));
+  const liveFiles = await Promise.all(productionAliases.map(async alias => manifestFiles(JSON.parse(await liveManifest(alias)))));
+  const changes = await Promise.all(liveFiles.map(files => blogBytesChanged(candidate, files, readCandidate, { personal })));
   const changed = changes.includes(true);
+  const previousContentOnly = personal && changes.every(Boolean) ? liveFiles : undefined;
+  await verifyStagedBlog(deploymentUrl, candidateManifest, candidate, readCandidate, previousContentOnly);
   const githubHeaders = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' };
   const head = await (await readResponse('https://api.github.com/repos/lamingsrb/public-rent-a-car-site/git/ref/heads/main', {
     headers: githubHeaders,

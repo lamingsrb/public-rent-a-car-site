@@ -27,7 +27,7 @@ export const AIRPORT = {
 
 export const LOCALES = {
   en: {
-    label: 'English', tag: 'en', home: 'Home', fleet: 'Fleet', contact: 'Contact and locations', terms: 'Rental terms', privacy: 'Privacy',
+    label: 'English', tag: 'en', home: 'Home', fleet: 'Fleet', blog: 'Blog', contact: 'Contact and locations', terms: 'Rental terms', privacy: 'Privacy',
     nav: 'Main navigation', language: 'Language', skip: 'Skip to content', all: 'All vehicles', quote: 'Request a quote', details: 'Vehicle details', message: 'Send a message',
     homeTitle: 'Car rental in Belgrade', homeDescription: 'Browse the Public Rent a Car fleet and arrange a pick-up at Belgrade Airport or in the city.',
     listTitle: 'Cars for rent in Belgrade', listDescription: 'Explore the vehicles in the fleet, compare specifications and request a quote for your dates.',
@@ -53,7 +53,7 @@ export const LOCALES = {
     fuel: { diesel: 'Diesel', petrol: 'Petrol', lpg: 'Petrol / LPG', hybrid: 'Hybrid' },
   },
   sr: {
-    label: 'Srpski', tag: 'sr-Latn', home: 'Početna', fleet: 'Vozila', contact: 'Kontakt i lokacije', terms: 'Uslovi najma', privacy: 'Privatnost',
+    label: 'Srpski', tag: 'sr-Latn', home: 'Početna', fleet: 'Vozila', blog: 'Blog', contact: 'Kontakt i lokacije', terms: 'Uslovi najma', privacy: 'Privatnost',
     nav: 'Glavna navigacija', language: 'Jezik', skip: 'Pređite na sadržaj', all: 'Sva vozila', quote: 'Zatražite ponudu', details: 'Detalji vozila', message: 'Pošaljite poruku',
     homeTitle: 'Iznajmljivanje vozila u Beogradu', homeDescription: 'Pogledajte vozila Public Rent a Car i dogovorite preuzimanje na beogradskom aerodromu ili u gradu.',
     listTitle: 'Vozila za iznajmljivanje u Beogradu', listDescription: 'Pogledajte ponudu, uporedite specifikacije vozila i zatražite ponudu za svoj termin.',
@@ -79,7 +79,7 @@ export const LOCALES = {
     fuel: { diesel: 'Dizel', petrol: 'Benzin', lpg: 'Benzin / TNG', hybrid: 'Hibrid' },
   },
   de: {
-    label: 'Deutsch', tag: 'de', home: 'Startseite', fleet: 'Fahrzeuge', contact: 'Kontakt und Standorte', terms: 'Mietbedingungen', privacy: 'Datenschutz',
+    label: 'Deutsch', tag: 'de', home: 'Startseite', fleet: 'Fahrzeuge', blog: 'Blog', contact: 'Kontakt und Standorte', terms: 'Mietbedingungen', privacy: 'Datenschutz',
     nav: 'Hauptnavigation', language: 'Sprache', skip: 'Zum Inhalt', all: 'Alle Fahrzeuge', quote: 'Angebot anfragen', details: 'Fahrzeugdetails', message: 'Nachricht senden',
     homeTitle: 'Autovermietung in Belgrad', homeDescription: 'Entdecken Sie die Flotte von Public Rent a Car und vereinbaren Sie eine Abholung am Flughafen Belgrad oder in der Stadt.',
     listTitle: 'Mietwagen in Belgrad', listDescription: 'Vergleichen Sie Fahrzeuge und fragen Sie ein Angebot für Ihren Mietzeitraum an.',
@@ -105,7 +105,7 @@ export const LOCALES = {
     fuel: { diesel: 'Diesel', petrol: 'Benzin', lpg: 'Benzin / LPG', hybrid: 'Hybrid' },
   },
   it: {
-    label: 'Italiano', tag: 'it', home: 'Home', fleet: 'Auto', contact: 'Contatti e sedi', terms: 'Condizioni di noleggio', privacy: 'Privacy',
+    label: 'Italiano', tag: 'it', home: 'Home', fleet: 'Auto', blog: 'Blog', contact: 'Contatti e sedi', terms: 'Condizioni di noleggio', privacy: 'Privacy',
     nav: 'Navigazione principale', language: 'Lingua', skip: 'Vai al contenuto', all: 'Tutte le auto', quote: 'Richiedi un preventivo', details: 'Dettagli del veicolo', message: 'Invia un messaggio',
     homeTitle: 'Noleggio auto a Belgrado', homeDescription: 'Scopri la flotta di Public Rent a Car e concorda il ritiro all’aeroporto di Belgrado o in città.',
     listTitle: 'Auto a noleggio a Belgrado', listDescription: 'Confronta i veicoli e richiedi un preventivo per le tue date.',
@@ -131,7 +131,7 @@ export const LOCALES = {
     fuel: { diesel: 'Diesel', petrol: 'Benzina', lpg: 'Benzina / GPL', hybrid: 'Ibrido' },
   },
   ru: {
-    label: 'Русский', tag: 'ru', home: 'Главная', fleet: 'Автопарк', contact: 'Контакты и адреса', terms: 'Условия аренды', privacy: 'Конфиденциальность',
+    label: 'Русский', tag: 'ru', home: 'Главная', fleet: 'Автопарк', blog: 'Блог', contact: 'Контакты и адреса', terms: 'Условия аренды', privacy: 'Конфиденциальность',
     nav: 'Главное меню', language: 'Язык', skip: 'Перейти к содержанию', all: 'Все автомобили', quote: 'Запросить стоимость', details: 'Об автомобиле', message: 'Отправить сообщение',
     homeTitle: 'Прокат автомобилей в Белграде', homeDescription: 'Посмотрите автопарк Public Rent a Car и договоритесь о получении машины в аэропорту Белграда или в городе.',
     listTitle: 'Аренда автомобилей в Белграде', listDescription: 'Сравните характеристики автомобилей и запросите стоимость аренды на нужные даты.',
@@ -157,7 +157,7 @@ export const LOCALES = {
     fuel: { diesel: 'Дизель', petrol: 'Бензин', lpg: 'Бензин / газ', hybrid: 'Гибрид' },
   },
   tr: {
-    label: 'Türkçe', tag: 'tr', home: 'Ana sayfa', fleet: 'Araçlar', contact: 'İletişim ve konumlar', terms: 'Kiralama koşulları', privacy: 'Gizlilik',
+    label: 'Türkçe', tag: 'tr', home: 'Ana sayfa', fleet: 'Araçlar', blog: 'Blog', contact: 'İletişim ve konumlar', terms: 'Kiralama koşulları', privacy: 'Gizlilik',
     nav: 'Ana menü', language: 'Dil', skip: 'İçeriğe geç', all: 'Tüm araçlar', quote: 'Teklif isteyin', details: 'Araç ayrıntıları', message: 'Mesaj gönderin',
     homeTitle: 'Belgrad’da araç kiralama', homeDescription: 'Public Rent a Car araçlarını inceleyin ve aracınızı Belgrad Havalimanı’ndan veya şehirden teslim almayı planlayın.',
     listTitle: 'Belgrad’da kiralık araçlar', listDescription: 'Araçların özelliklerini karşılaştırın ve tarihleriniz için teklif isteyin.',
