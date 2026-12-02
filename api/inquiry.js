@@ -28,8 +28,7 @@ function smtpConfig(env) {
   const user = env.PRC_SMTP_USER?.trim()
   const pass = env.PRC_SMTP_PASSWORD
   const to = env.PRC_INQUIRY_TO?.trim() || 'booking@publicrentacar.rs'
-  if (env.PRC_INQUIRY_ENABLED !== 'true' || !host || ![465, 587].includes(port)
-    || !user || !email.test(user) || !pass || !email.test(to)) return null
+  if (!host || ![465, 587].includes(port) || !user || !email.test(user) || !pass || !email.test(to)) return null
   return { host, port, user, pass, to }
 }
 
@@ -128,8 +127,8 @@ async function parseJson(request) {
   }
 }
 
-async function sendMail(config, inquiry) {
-  const transport = nodemailer.createTransport({
+function createSmtpTransport(config) {
+  return nodemailer.createTransport({
     host: config.host,
     port: config.port,
     secure: config.port === 465,
@@ -141,6 +140,21 @@ async function sendMail(config, inquiry) {
     disableFileAccess: true,
     disableUrlAccess: true,
   })
+}
+
+export async function verifyInquirySmtp(env = process.env) {
+  const config = smtpConfig(env)
+  if (!config) throw Object.assign(new Error('Valid SMTP settings are required.'), { code: 'ECONFIG' })
+  const transport = createSmtpTransport(config)
+  try {
+    await transport.verify()
+  } finally {
+    transport.close()
+  }
+}
+
+async function sendMail(config, inquiry) {
+  const transport = createSmtpTransport(config)
   const result = await transport.sendMail({
     from: { name: 'Public Rent a Car website', address: config.user },
     to: config.to,
@@ -176,7 +190,7 @@ export function createInquiryHandler({ env = process.env, send = sendMail, clock
   }
 
   return async function handle(request) {
-    const config = smtpConfig(env)
+    const config = env.PRC_INQUIRY_ENABLED === 'true' ? smtpConfig(env) : null
     if (request.method === 'GET') return response(200, { available: Boolean(config) })
     if (request.method !== 'POST') return response(405, { sent: false }, { Allow: 'GET, POST' })
     if (request.headers.get('origin') !== new URL(request.url).origin) return response(403, { sent: false })
