@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   --blog-rule: var(--line);
+  --action-bg: var(--ink); --action-fg: var(--paper);
   --blog-night: var(--night-deep);
   --blog-radius: clamp(1rem, 2vw, 1.625rem);
   --maxw: 1180px;
@@ -13,6 +14,7 @@
 .blog-footer {
   color: var(--fg);
   background: var(--blog-night);
+  --action-bg: var(--paper); --action-fg: var(--blog-night);
   --focus: var(--fg);
   --focus-halo: var(--blog-night);
 }
@@ -68,7 +70,7 @@
 .blog-footer__inner > a:last-child:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--accent-hover);
+  text-decoration-color: currentColor;
   text-underline-offset: .4em;
 }
 

@@ -142,7 +142,7 @@
 }
 .fleet__counter { flex: none; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; margin: 0; }
 .fleet__arrows { display: none; flex: none; gap: 8px; }
-.fleet__arrow[disabled] { opacity: .35; pointer-events: none; }
+.fleet__arrow[disabled] { opacity: 1; color: var(--ink-3); background: var(--paper-3); pointer-events: none; }
 .fleet__progress { position: absolute; left: var(--fleet-pad); right: var(--fleet-pad); bottom: 0; height: 2px; background: var(--line); overflow: hidden; }
 .fleet__progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
 @media (min-width: 1024px) {
@@ -238,6 +238,9 @@
 
 /* ---------- Detail dialog ---------- */
 .fleet__dialog {
+  --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--ink-3);
+  --border-ui: var(--line-ui); --focus: var(--ink); --focus-halo: var(--paper);
+  --action-bg: var(--ink); --action-fg: var(--paper);
   padding: 0; border: 0; border-radius: var(--r-lg); background: var(--paper); color: var(--ink);
   width: min(1040px, 92vw); max-width: none; max-height: min(92vh, 880px); overflow-y: auto; overscroll-behavior: contain; box-shadow: var(--shadow-2);
 }
@@ -365,8 +368,8 @@ html:has(.fleet__dialog[open]) { scrollbar-gutter: stable; }
 }
 .sec-fleet.is-grid.is-looping .fleet__loop-controls .fleet__loop-toggle { gap:7px; padding-inline:12px; }
 .sec-fleet.is-grid.is-looping .fleet__loop-controls button:focus-visible { outline:2px solid var(--showroom-ink); outline-offset:3px; }
-.sec-fleet.is-grid.is-looping .fleet__loop-controls button[disabled] { opacity:.35; cursor:default; }
-.sec-fleet.is-grid.is-looping .fleet__loop-controls button[aria-pressed="true"] { background:var(--showroom-ink); color:var(--night-deep); }
+.sec-fleet.is-grid.is-looping .fleet__loop-controls button[disabled] { opacity:1; color:var(--showroom-muted); background:var(--paper-3); cursor:default; }
+.sec-fleet.is-grid.is-looping .fleet__loop-controls button[aria-pressed="true"] { background:var(--showroom-ink); color:var(--paper); }
 .sec-fleet.is-grid.is-looping .fleet__loop-arrow[data-dir="-1"] svg { transform:rotate(180deg); }
 .sec-fleet.is-grid.is-looping [data-fleet-toggle-icon] { display:flex; }
 .sec-fleet.is-grid.is-looping .fleet__loop-hint { margin-top:7px; color:var(--showroom-muted); font:400 10px/1.5 var(--font-ui); }

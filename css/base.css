@@ -102,7 +102,7 @@ em.acc { font-style: italic; color: var(--signal-text); }
 .sec[data-theme="night"]::before { display: none; }
 
 .folio { display: inline-flex; align-items: center; gap: .7em; }
-.folio__tick { flex: none; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--accent); background: transparent; }
+.folio__tick { display: none; }
 
 /* ---------- Buttons (brief §5.0.6) ---------- */
 .btn {
@@ -116,27 +116,31 @@ em.acc { font-style: italic; color: var(--signal-text); }
   transition: background-color var(--dur-2) var(--ease-press), color var(--dur-2) var(--ease-press), transform var(--dur-1) var(--ease-press), border-color var(--dur-2) var(--ease-press);
 }
 @media (min-width: 768px) { .btn { font-size: 15px; } }
-.btn:active { transform: scale(.98); }
+.btn:not(:disabled):not([aria-disabled="true"]):active { transform: scale(.98); }
 .btn--accent { --btn-bg: var(--accent); --btn-fg: var(--on-accent); }
-.btn--accent:active { background: var(--accent-press); }
-.btn--ink { --btn-bg: var(--ink); --btn-fg: var(--paper); }
-[data-theme="night"] .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--night); }
+.btn--accent:active { --btn-bg: var(--accent-press); }
+/* The surface owns this pair; light panels inside dark sections reset it locally. */
+.btn--ink { --btn-bg: var(--action-bg); --btn-fg: var(--action-fg); }
+.btn > :where(span, svg) { color: inherit; }
 .btn--outline { --btn-bd: var(--border-ui); --btn-fg: var(--text); }
 .btn--icon {
   width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
   --btn-bd: var(--border-ui); --btn-fg: var(--text);
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn--accent:hover { background: var(--accent-hover); }
+  .btn--accent:hover { --btn-bg: var(--accent-hover); }
   .btn--ink:hover { opacity: .92; }
   .btn--outline:hover { --btn-bd: var(--text); }
   .btn--icon:hover { --btn-bg: var(--accent); --btn-fg: var(--on-accent); --btn-bd: var(--accent); }
 }
 .btn--icon:focus-visible { --btn-bg: var(--accent); --btn-fg: var(--on-accent); --btn-bd: var(--accent); }
 /* Orange budget (§5.0.9): while the sticky bar shows, only the bar's own primary stays orange. */
-html.has-bar .btn--accent:not(.in-bar) { --btn-bg: var(--ink); --btn-fg: var(--paper); }
-html.has-bar [data-theme="night"] .btn--accent:not(.in-bar) { --btn-bg: var(--fg); --btn-fg: var(--night); }
+html.has-bar .btn--accent:not(.in-bar) { --btn-bg: var(--action-bg); --btn-fg: var(--action-fg); }
 html.has-bar .btn--accent:not(.in-bar):hover { opacity: .92; }
+.btn:is(:disabled, [aria-disabled="true"]) {
+  --btn-bg: var(--paper-3); --btn-fg: var(--ink-2); --btn-bd: var(--line-ui);
+  cursor: not-allowed; opacity: 1; transform: none;
+}
 
 /* ---------- Components ---------- */
 .chip {
@@ -146,8 +150,7 @@ html.has-bar .btn--accent:not(.in-bar):hover { opacity: .92; }
 }
 @media (min-width: 768px) { .chip { font-size: 13px; } }
 button.chip, a.chip { cursor: pointer; transition: background-color var(--dur-2) var(--ease-press), border-color var(--dur-2) var(--ease-press); }
-.chip[aria-pressed="true"], .chip.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-[data-theme="night"] .chip[aria-pressed="true"], [data-theme="night"] .chip.is-active { background: var(--fg); color: var(--night); border-color: var(--fg); }
+.chip[aria-pressed="true"], .chip.is-active { background: var(--action-bg); color: var(--action-fg); border-color: var(--action-bg); }
 
 .card { background: var(--surface); color: var(--text); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
 .arch { border-radius: var(--arch); overflow: hidden; }

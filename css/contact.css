@@ -58,6 +58,7 @@
 /* ---------- composer: the one light card in this chapter ---------- */
 .contact__composer {
   --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--ink-3);
+  --action-bg: var(--ink); --action-fg: var(--paper);
   --border-ui: var(--line-ui); --border-soft: var(--line);
   --focus: var(--ink); --focus-halo: var(--paper);
   display: grid;
@@ -111,6 +112,7 @@
 .contact__delivery-status { margin: 0; color: #344940; font-size: 13px; }
 .contact__delivery-status:is([data-state="unavailable"], [data-state="rateLimited"], [data-state="invalid"], [data-state="failed"]) { color: #a72c20; }
 .contact__message-form {
+  --action-bg: var(--ink); --action-fg: var(--paper);
   display: grid;
   gap: 10px;
   min-width: 0;

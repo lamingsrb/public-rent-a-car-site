@@ -109,11 +109,13 @@
 }
 
 /* Semantic aliases: sections use these, never the raw palette names, so a palette swap is one file. */
-:root {
+:root,
+[data-theme="day"] {
   --bg: var(--paper); --bg-alt: var(--paper-2); --bg-deep: var(--paper-3); --surface: var(--card);
   --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--ink-3);
   --signal: var(--accent); --signal-text: var(--accent-ink);
   --border-ui: var(--line-ui); --border-soft: var(--line);
+  --action-bg: var(--ink); --action-fg: var(--paper);
 }
 
 /* Dark scope: any element with data-theme="night" (dusk back cover, arrival plate overlay, mobile menu) */
@@ -123,6 +125,7 @@
   --signal: var(--accent); --signal-text: var(--accent);   /* orange text on dark: only on night/night-deep, >=24px */
   --focus: var(--fg); --focus-halo: var(--night);
   --border-ui: var(--line-dark-ui); --border-soft: var(--line-dark);
+  --action-bg: var(--paper); --action-fg: var(--night);
   color: var(--text); background: var(--bg);
 }
 

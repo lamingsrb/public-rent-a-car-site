@@ -140,8 +140,8 @@
 /* Back face = plain list directly beneath the pass (CORE). The flip variant (.pass--flip) turns it into a card. */
 .pass__back { color: var(--text); --text: var(--fg); --text-2: var(--fg-2); }
 .pass__terms { display: grid; gap: 8px; }
-.pass__terms li { position: relative; padding-left: 22px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--fg); }
-.pass__terms li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1.5px; background: var(--peach); }
+.pass__terms li { position: relative; padding-left: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--fg); }
+.pass__terms li::before { content: none; }
 
 .pass--flip { perspective: 1400px; }
 .pass--flip .pass__back { --text: var(--ink); }
@@ -154,7 +154,6 @@
   mask: radial-gradient(circle 10px at 58% 0, transparent 9.5px, black 10px) top / 100% 51% no-repeat, radial-gradient(circle 10px at 58% 100%, transparent 9.5px, black 10px) bottom / 100% 51% no-repeat;
 }
 .pass--flip .pass__terms li { color: var(--ink); }
-.pass--flip .pass__terms li::before { background: var(--accent-ink); }
 .pass--flip.is-flipped .pass__flipper { transform: rotateY(180deg); }
 
 .cover__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 460px; }

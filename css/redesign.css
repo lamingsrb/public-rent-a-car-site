@@ -8,7 +8,7 @@ h2{font-size:clamp(32px,3.7vw,56px);line-height:1.12;letter-spacing:-.055em;font
 .is-grid .fleet__chips{flex-wrap:wrap;gap:7px;overflow:visible;mask-image:none;-webkit-mask-image:none}
 .is-grid .fleet__chip{border:1px solid #c9cdc7;border-radius:5px;min-height:44px;padding:10px 13px;font:600 12px var(--font-ui);text-transform:none;letter-spacing:0;gap:9px;background:transparent}.is-grid .fleet__chip:before,.is-grid .fleet__chip:after{display:none}.is-grid .fleet__chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.is-grid .fleet__chip[aria-pressed=true] .fleet__chip-n{color:#c8d2d7}.is-grid .fleet__chip-n{font-size:10px}
 .fleet__filters{display:flex;gap:12px}.fleet__filters label{display:grid;gap:5px}.fleet__filters label>span{font-size:10px;color:var(--ink-2)}.fleet__filters select{min-height:44px;max-width:210px;font:500 12px var(--font-ui);border:1px solid #c9cdc7;background:transparent;border-radius:5px;padding:9px;color:var(--ink)}
-.fleet__result{display:flex;justify-content:space-between;align-items:center;padding-block:23px 18px;font:500 10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}.is-grid .fleet__counter{display:block;font:inherit}.fleet__trip{border-left:3px solid var(--accent);padding:12px 15px;background:#fff;margin-bottom:20px;font-size:13px}
+.fleet__result{display:flex;justify-content:space-between;align-items:center;padding-block:23px 18px;font:500 10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}.is-grid .fleet__counter{display:block;font:inherit}.fleet__trip{padding:12px 15px;background:#fff;margin-bottom:20px;font-size:13px}
 .is-grid .fleet__track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:0;overflow:visible;scroll-snap-type:none;transform:none!important;width:auto}
 .is-grid .fleet__item{display:flex;width:auto;min-width:0;flex:initial;scroll-snap-align:none}.is-grid .fleet__item[hidden],.fleet__empty[hidden],.fleet__trip[hidden]{display:none}
 .is-grid .fleet__card{border-radius:9px;border:1px solid #17212c15;box-shadow:none}.is-grid .fleet__tile{height:auto;aspect-ratio:1.48;background:#e5e9e4}
@@ -27,10 +27,9 @@ h2{font-size:clamp(32px,3.7vw,56px);line-height:1.12;letter-spacing:-.055em;font
 
 /* Client feedback 2026-12-03: white content, with a black header and footer. */
 .nav,html[data-nav="dark"] .nav {
-  --nav-fg:#ffffff;--nav-fg-2:#c6cbd1;--text:#ffffff;--border-ui:#ffffff8c;--focus:#ffffff;--focus-halo:#111318;
+  --nav-fg:#ffffff;--nav-fg-2:#c6cbd1;--action-bg:#ffffff;--action-fg:#111318;--text:#ffffff;--border-ui:#ffffff8c;--focus:#ffffff;--focus-halo:#111318;
   background:#111318;color:#ffffff;border-bottom-color:#ffffff1f;
 }
-.nav .btn--ink,html[data-nav="dark"] .nav .btn--ink { --btn-bg:#ffffff;--btn-fg:#111318; }
 .sec-cover { --focus:var(--ink);--focus-halo:#ffffff;--signal-text:var(--accent-ink); }
 .sec-cover .drive-topcall { color:var(--ink); }
 .footer.compact-footer { background:#111318; }

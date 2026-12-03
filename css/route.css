@@ -17,7 +17,7 @@
 
 .route__body { display: grid; gap: var(--s-3); align-content: start; }
 .route__num { display: block; color: var(--ink); transition: color var(--dur-3) var(--ease-out); }
-.route__dot { color: var(--accent-ink); }
+.route__dot { display: none; }
 .route__t { margin: 0; font-size: var(--fs-h3); }
 .route__b { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
 

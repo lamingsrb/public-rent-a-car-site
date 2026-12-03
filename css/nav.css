@@ -24,6 +24,7 @@
 /* Dark flip: night glass, light text, light focus ring (same token remap the [data-theme="night"] scope uses). */
 html[data-nav="dark"] .nav {
   --nav-fg: var(--fg); --nav-fg-2: var(--fg-2);
+  --action-bg: var(--paper); --action-fg: var(--night);
   --text: var(--fg); --border-ui: var(--line-dark-ui); --focus: var(--fg); --focus-halo: var(--night);
   background: var(--night);
 }
@@ -31,7 +32,6 @@ html[data-nav="dark"] .nav {
   html[data-nav="dark"] .nav { background: color-mix(in srgb, var(--night) 72%, transparent); }
 }
 html[data-nav="dark"] .nav.is-scrolled { border-bottom-color: var(--line-dark); }
-html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--night); }
 
 .nav__sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .nav__bar {
@@ -56,7 +56,7 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
 }
 .nav__links a::after {
   content: ""; position: absolute; left: 0; right: 0; top: calc(50% + 7px + 6px); height: 2px;
-  background: var(--accent); transform: scaleX(0); transform-origin: left center; opacity: 1;
+  background: currentColor; transform: scaleX(0); transform-origin: left center; opacity: 1;
   transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
 }
 .nav__links a::before { content: ""; position: absolute; inset: 0 -7px; } /* hit area: every link is >= 44 x 44 */
@@ -75,7 +75,7 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
 }
 .nav__langbtn::after {
   content: ""; position: absolute; left: 50%; top: calc(50% + 7px + 6px); width: 18px; height: 2px; margin-left: -9px;
-  background: var(--accent); transform: scaleX(0); transition: transform var(--dur-2) var(--ease-out);
+  background: currentColor; transform: scaleX(0); transition: transform var(--dur-2) var(--ease-out);
 }
 .nav__langbtn[aria-pressed="true"] { color: var(--nav-fg, var(--text)); }
 .nav__langbtn[aria-pressed="true"]::after { transform: scaleX(1); }
@@ -147,9 +147,7 @@ html[data-nav="dark"] .nav .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--nigh
   border-bottom: 1px solid var(--line-dark);
 }
 .menu__links a:first-child { border-top: 1px solid var(--line-dark); }
-.menu__links a.is-active::after {
-  content: ""; align-self: center; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
-}
+.menu__links a.is-active { text-decoration: underline; text-underline-offset: .25em; }
 .menu__foot { flex: none; display: grid; gap: 14px; padding-top: 14px; }
 .menu__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .menu .nav__lang { margin-left: -8px; }

@@ -9,10 +9,10 @@ export function driveTravelDistance(progress) {
 export async function mountDriveScene(host, options = {}) {
   if (!host) throw new Error('A drive scene host is required')
   const { Scene, PerspectiveCamera, WebGLRenderer, Group, Mesh, Vector3, Box3, Color, Matrix4,
-    PlaneGeometry, BoxGeometry, TubeGeometry, CatmullRomCurve3, BufferGeometry,
+    PlaneGeometry, BoxGeometry, CatmullRomCurve3, BufferGeometry,
     Float32BufferAttribute, MeshStandardMaterial, MeshBasicMaterial, CanvasTexture,
     HemisphereLight, DirectionalLight, PMREMGenerator, FogExp2, DoubleSide,
-    ACESFilmicToneMapping, SRGBColorSpace } = await import('three')
+    ACESFilmicToneMapping, SRGBColorSpace, RepeatWrapping } = await import('three')
   const [{ GLTFLoader }, { MeshoptDecoder }, { RoomEnvironment }, { mergeGeometries }] = await Promise.all([
     import('three/examples/jsm/loaders/GLTFLoader.js'),
     import('three/examples/jsm/libs/meshopt_decoder.module.js'),
@@ -27,7 +27,7 @@ export async function mountDriveScene(host, options = {}) {
   let width = 0, height = 0, frame = 0, rendered = 0, ready = false
   let progress = 0, lastSignature = '', lastRenderMs = 0, view = 'story'
   let quality = 0, slowFrames = 0, meshcount = 0, modelTriangles = 0
-  let travelDistance = 0, carScreenBounds = null, plateScreenBounds = []
+  let travelDistance = 0, carScreenBounds = null, plateScreenBounds = [], structureScreenBounds = []
   let renderer, resizeObserver, intersectionObserver, environment
   const scene = new Scene()
   scene.background = new Color(0xffffff)
@@ -45,7 +45,7 @@ export async function mountDriveScene(host, options = {}) {
   catch (error) { fallback('webgl-unavailable'); throw error }
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.08
+  renderer.toneMappingExposure = .93
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone() ? 1.25 : 1.5))
   const canvas = renderer.domElement
   canvas.className = 'drive-scene__canvas'
@@ -62,11 +62,12 @@ export async function mountDriveScene(host, options = {}) {
     room.dispose()
   }
   makeEnvironment()
-  const ambient = new HemisphereLight(0xffffff, 0xc7cbd0, 1.7)
-  const key = new DirectionalLight(0xffffff, 2.7); key.position.set(4, 6, 4)
-  const rim = new DirectionalLight(0xdce4ef, 1.8); rim.position.set(-4, 4, -5)
-  const warm = new DirectionalLight(0xfff5f0, .8); warm.position.set(8, 3, -3)
-  scene.add(ambient, key, rim, warm)
+  // A broad key and restrained fill retain the silver paint's form on white.
+  const ambient = new HemisphereLight(0xffffff, 0x48505b, .72)
+  const key = new DirectionalLight(0xfffdf8, 2.35); key.position.set(4, 6, 4)
+  const rim = new DirectionalLight(0xe3eaf3, 1.65); rim.position.set(-4, 4, -5)
+  const fill = new DirectionalLight(0xf1f5fa, .42); fill.position.set(8, 3, -3)
+  scene.add(ambient, key, rim, fill)
   const add = (geometry, material, parent, position) => {
     const mesh = new Mesh(geometry, material)
     if (position) mesh.position.set(...position)
@@ -84,7 +85,7 @@ export async function mountDriveScene(host, options = {}) {
   gradient.addColorStop(1, 'rgba(0,0,0,0)')
   context.fillStyle = gradient; context.fillRect(0, 0, 128, 128)
   const shadowTexture = new CanvasTexture(shadowCanvas)
-  const shadow = add(new PlaneGeometry(5.6, 3.25), new MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: .24 }), world, [0, .029, 0])
+  const shadow = add(new PlaneGeometry(5.6, 3.25), new MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: .56 }), world, [0, .029, 0])
   shadow.rotation.x = -Math.PI / 2
   shadow.renderOrder = 2
   // This continuous ribbon and its architecture are abstract world geometry,
@@ -97,56 +98,94 @@ export async function mountDriveScene(host, options = {}) {
   const roadDistances = roadCurve.getLengths(1000)
   const roadStartDistance = roadDistances[200]
   const roadLength = roadDistances[roadDistances.length - 1]
-  const roadVertices = [], roadIndices = [], edgePoints = [[], []]
+  // Two ordinary lanes: the car follows the middle of its own 3.3 m lane.
+  const laneWidth = 3.3, roadOffsets = [-laneWidth * 1.5, laneWidth * .5]
+  const roadVertices = [], roadIndices = [], roadUVs = [], edgeVertices = [[], []]
   for (let i = 0; i <= 160; i++) {
     const t = i / 160, point = roadCurve.getPoint(t), tangent = roadCurve.getTangent(t)
     const side = new Vector3(-tangent.z, 0, tangent.x).normalize()
-    for (const sign of [-1, 1]) {
-      const edge = point.clone().addScaledVector(side, sign * 1.72)
+    for (let edgeIndex = 0; edgeIndex < 2; edgeIndex++) {
+      const offset = roadOffsets[edgeIndex]
+      const edge = point.clone().addScaledVector(side, offset)
       roadVertices.push(edge.x, edge.y, edge.z)
-      edgePoints[sign < 0 ? 0 : 1].push(edge.clone().setY(.025))
+      roadUVs.push(edgeIndex, t * roadLength / (laneWidth * 2))
+      const paintOffset = offset + (edgeIndex === 0 ? .18 : -.18)
+      for (const across of [-.045, .045]) {
+        const paint = point.clone().addScaledVector(side, paintOffset + across)
+        edgeVertices[edgeIndex].push(paint.x, .025, paint.z)
+      }
     }
     if (i < 160) { const a = i * 2; roadIndices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) }
   }
   const roadGeometry = new BufferGeometry()
   roadGeometry.setAttribute('position', new Float32BufferAttribute(roadVertices, 3))
+  roadGeometry.setAttribute('uv', new Float32BufferAttribute(roadUVs, 2))
   roadGeometry.setIndex(roadIndices); roadGeometry.computeVertexNormals()
-  const roadMaterial = new MeshStandardMaterial({ color: 0xe7ebee, roughness: .92, metalness: .04, side: DoubleSide, transparent: true, opacity: 0 })
+  // Subtle repeatable aggregate, generated locally without a new asset request.
+  const asphaltCanvas = document.createElement('canvas')
+  asphaltCanvas.width = asphaltCanvas.height = 256
+  const asphaltContext = asphaltCanvas.getContext('2d')
+  const aggregate = asphaltContext.createImageData(256, 256)
+  let seed = 1947
+  for (let i = 0; i < aggregate.data.length; i += 4) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    const grain = 206 + (seed >>> 26) * .7
+    aggregate.data[i] = grain; aggregate.data[i + 1] = grain; aggregate.data[i + 2] = grain; aggregate.data[i + 3] = 255
+  }
+  asphaltContext.putImageData(aggregate, 0, 0)
+  const asphaltTexture = new CanvasTexture(asphaltCanvas)
+  asphaltTexture.colorSpace = SRGBColorSpace
+  asphaltTexture.wrapS = asphaltTexture.wrapT = RepeatWrapping
+  asphaltTexture.repeat.set(3, 3)
+  asphaltTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+  const roadMaterial = new MeshStandardMaterial({ color: 0x303438, map: asphaltTexture, bumpMap: asphaltTexture, bumpScale: .008, roughness: .97, metalness: .01, side: DoubleSide, transparent: true, opacity: 0 })
   add(roadGeometry, roadMaterial, route)
-  const coral = new MeshBasicMaterial({ color: 0xc63232, transparent: true, opacity: 0, toneMapped: false })
-  const gateCoral = coral.clone()
-  const blue = new MeshStandardMaterial({ color: 0xbac4cd, roughness: .65, metalness: .2, transparent: true, opacity: 0 })
-  const dashMaterial = new MeshBasicMaterial({ color: 0x697983, transparent: true, opacity: 0 })
-  for (const points of edgePoints) add(new TubeGeometry(new CatmullRomCurve3(points), 160, .018, 5, false), coral, route)
+  const roadPaint = new MeshStandardMaterial({ color: 0xe6e5df, roughness: .94, metalness: 0, transparent: true, opacity: 0, side: DoubleSide })
+  for (const positions of edgeVertices) {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+    geometry.setIndex(roadIndices); geometry.computeVertexNormals()
+    add(geometry, roadPaint, route)
+  }
   const dashGeometries = []
   for (let i = 2; i < 40; i++) {
     const t = i / 42, point = roadCurve.getPoint(t), tangent = roadCurve.getTangent(t)
-    const geometry = new BoxGeometry(.68, .008, .026)
-    geometry.rotateY(Math.atan2(-tangent.z, tangent.x)); geometry.translate(point.x, .022, point.z)
+    const side = new Vector3(-tangent.z, 0, tangent.x).normalize()
+    point.addScaledVector(side, -laneWidth * .5)
+    const geometry = new BoxGeometry(.9, .006, .095)
+    geometry.rotateY(Math.atan2(-tangent.z, tangent.x)); geometry.translate(point.x, .026, point.z)
     dashGeometries.push(geometry)
   }
-  add(mergeGeometries(dashGeometries), dashMaterial, route)
+  add(mergeGeometries(dashGeometries), roadPaint, route)
   dashGeometries.forEach(g => g.dispose())
-  const structureGeometries = [], lightGeometries = []
-  for (const t of [.30, .43, .59, .78]) {
+  const steel = new MeshStandardMaterial({ color: 0x4b5158, roughness: .42, metalness: .78, envMapIntensity: .85, transparent: true, opacity: 0 })
+  const structures = []
+  const portalWidth = 5.2, portalHeight = 2.6, portalAngle = -.95
+  for (const [index, t] of [.24, .40, .6655, .8111].entries()) {
     const point = roadCurve.getPoint(t), tangent = roadCurve.getTangent(t)
     const temp = new Group()
-    temp.position.copy(point); temp.rotation.y = Math.atan2(-tangent.z, tangent.x)
-    for (const sign of [-1, 1]) add(new BoxGeometry(.11, 3.1, .11), blue, temp, [0, 1.55, sign * 2.55])
-    add(new BoxGeometry(.11, .11, 5.2), blue, temp, [0, 3.1, 0])
-    add(new BoxGeometry(.018, 3.04, .025), gateCoral, temp, [-.065, 1.56, 2.49])
-    add(new BoxGeometry(.018, .025, 5.0), gateCoral, temp, [-.065, 3.03, 0])
+    temp.position.copy(point); temp.rotation.y = Math.atan2(-tangent.z, tangent.x) + portalAngle
+    const offsets = [-portalWidth / 2, portalWidth / 2]
+    for (const offset of offsets) add(new BoxGeometry(.12, portalHeight, .12), steel, temp, [0, portalHeight / 2, offset])
+    add(new BoxGeometry(.12, .12, portalWidth + .12), steel, temp, [0, portalHeight, 0])
     temp.updateMatrixWorld(true)
+    const geometries = [], segments = []
     temp.traverse(object => {
       if (!object.isMesh) return
       const geometry = object.geometry.clone().applyMatrix4(object.matrixWorld)
-      ;(object.material === gateCoral ? lightGeometries : structureGeometries).push(geometry)
+      object.geometry.computeBoundingBox()
+      const box = object.geometry.boundingBox, corners = []
+      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new Vector3(x, y, z).applyMatrix4(object.matrixWorld))
+      segments.push({ kind: ['post-left', 'post-right', 'crossbar'][segments.length], corners })
+      geometries.push(geometry)
       object.geometry.dispose()
     })
+    const material = steel.clone()
+    const mesh = add(mergeGeometries(geometries), material, route)
+    structures.push({ index, mesh, material, segments, distance: roadDistances[Math.round(t * 1000)] })
+    geometries.forEach(g => g.dispose())
   }
-  for (const [geometries, material] of [[structureGeometries, blue], [lightGeometries, gateCoral]]) {
-    add(mergeGeometries(geometries), material, route); geometries.forEach(g => g.dispose())
-  }
+  steel.dispose()
   let gltf
   try { gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL) }
   catch (error) { fallback('model-load-failed'); dispose(); throw error }
@@ -174,6 +213,7 @@ export async function mountDriveScene(host, options = {}) {
   normalized.rotation.y = -Math.PI / 2; normalized.scale.setScalar(4.38 / size.z)
   normalized.add(model); car.add(normalized)
   const materials = new Set(), wheels = [], originalPlates = []
+  let bodyMaterial
   model.traverse(object => {
     // Each of these four source groups owns a single centred wheel. Their
     // shared wheel_rf_dummy is deliberately excluded: rotating it orbits all four.
@@ -186,7 +226,8 @@ export async function mountDriveScene(host, options = {}) {
       if (materials.has(material)) continue
       materials.add(material)
       if (material.name === 'primary') {
-        material.color.set(0xb6bec4); material.metalness = .58; material.roughness = .32; material.envMapIntensity = 1.0
+        bodyMaterial = material
+        material.color.set(0xb6bec4); material.metalness = .58; material.roughness = .30; material.envMapIntensity = .85
       } else if (/glass/.test(material.name) && material.transparent) {
         material.color.set(0x24313a); material.roughness = .10; material.metalness = .08
         material.opacity = Math.max(.32, material.opacity); material.depthWrite = false; material.envMapIntensity = .8
@@ -256,6 +297,12 @@ export async function mountDriveScene(host, options = {}) {
   car.updateMatrixWorld(true)
   const carBox = new Box3().setFromObject(car), corners = []
   for (const x of [carBox.min.x, carBox.max.x]) for (const y of [carBox.min.y, carBox.max.y]) for (const z of [carBox.min.z, carBox.max.z]) corners.push(new Vector3(x, y, z))
+  // Reserve the portal's complete opening as well as the car in every wide shot.
+  // A stable composition budget avoids a jump when the copy changes chapter.
+  const frameCorners = []
+  for (const side of [-1, 1]) for (const y of [0, portalHeight + .06]) {
+    frameCorners.push(new Vector3(0, y, side * (portalWidth / 2 + .06)).applyAxisAngle(new Vector3(0, 1, 0), portalAngle))
+  }
   // Four authored station holds, joined by smooth camera travel through one world.
   const stops = [
     { p: 0, eye: [7, 2.2, 6.8], target: [0, .78, 0], detail: 0, road: 0 },
@@ -279,7 +326,7 @@ export async function mountDriveScene(host, options = {}) {
     return { eye: a.eye.map((v, i) => v + (b.eye[i] - v) * t), target: a.target.map((v, i) => v + (b.target[i] - v) * t),
       detail: a.detail + (b.detail - a.detail) * t, road: a.road + (b.road - a.road) * t }
   }
-  const target = new Vector3(), projectionPoint = new Vector3()
+  const target = new Vector3(), projectionPoint = new Vector3(), identity = new Matrix4()
   const worldUp = new Vector3(0, 1, 0), travelPoint = new Vector3(), travelTangent = new Vector3()
   const baseBackground = new Color(0xffffff), roadBackground = new Color(0xf6f7f8)
   function applyPose() {
@@ -300,12 +347,15 @@ export async function mountDriveScene(host, options = {}) {
       target.copy(car.position); target.y += .75
     }
     camera.lookAt(target); camera.zoom = 1; camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); car.updateMatrixWorld(true)
-    const safe = width <= 700 ? { l: .045, r: .955, t: .50, b: .90 } : { l: .435, r: .965, t: .16, b: .84 }
+    const copyBudget = parseFloat(getComputedStyle(host.closest('[data-drive-stage]')).getPropertyValue('--drive-copy-budget')) || height * .5
+    const safe = width <= 700 ? { l: .045, r: .955, t: Math.max(.50, Math.min(.76, (copyBudget + 28) / height)), b: .90 } : { l: .435, r: .965, t: .16, b: .84 }
     function projected() {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
-      for (const original of corners) {
+      const points = view === 'story' ? [...corners, ...frameCorners] : corners
+      for (const [index, original] of points.entries()) {
         projectionPoint.copy(original)
-        if (view === 'story' && pose.detail > 0) {
+        if (index >= corners.length) projectionPoint.lerp(new Vector3(0, .8, 0), pose.detail)
+        else if (view === 'story' && pose.detail > 0) {
           const clippedX = Math.max(-.1, projectionPoint.x)
           projectionPoint.x += (clippedX - projectionPoint.x) * pose.detail
         }
@@ -331,6 +381,28 @@ export async function mountDriveScene(host, options = {}) {
       return { left: +left.toFixed(1), right: +right.toFixed(1), top: +top.toFixed(1), bottom: +bottom.toFixed(1) }
     }
     carScreenBounds = screenBox(corners, car.matrixWorld)
+    roadMaterial.opacity = pose.road; roadPaint.opacity = pose.road * .9
+    for (const structure of structures) {
+      const clearance = Math.abs(structure.distance - roadStartDistance - travelDistance)
+      structure.material.opacity = pose.road * (structure.index >= 2 ? 1 : smooth(1.5, 3.2, clearance)) * (1 - smooth(.35, .85, pose.detail))
+      structure.mesh.visible = structure.material.opacity > .005
+    }
+    const overlaps = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+    structureScreenBounds = structures.map(structure => {
+      const segments = structure.segments.map(segment => {
+        const bounds = screenBox(segment.corners, identity)
+        const depthVisible = segment.corners.every(point => {
+          projectionPoint.copy(point).project(camera)
+          return projectionPoint.z >= -1 && projectionPoint.z <= 1
+        })
+        const area = Math.max(1, (bounds.right - bounds.left) * (bounds.bottom - bounds.top))
+        const shown = Math.max(0, Math.min(width, bounds.right) - Math.max(0, bounds.left)) * Math.max(0, Math.min(height, bounds.bottom) - Math.max(0, bounds.top))
+        return { kind: segment.kind, ...bounds, depthVisible, inFrame: depthVisible && bounds.left >= 0 && bounds.top >= 0 && bounds.right <= width && bounds.bottom <= height, visibleFraction: depthVisible ? +(shown / area).toFixed(3) : 0, overlapsCar: depthVisible && overlaps(bounds, carScreenBounds) }
+      })
+      const bounds = { left: Math.min(...segments.map(s => s.left)), right: Math.max(...segments.map(s => s.right)), top: Math.min(...segments.map(s => s.top)), bottom: Math.max(...segments.map(s => s.bottom)) }
+      const opacity = +structure.material.opacity.toFixed(3)
+      return { index: structure.index, opacity, ...bounds, inFrame: segments.every(s => s.inFrame), nearWhole: opacity >= .4 && segments.every(s => s.visibleFraction >= .9), segments }
+    })
     plateScreenBounds = plates.map(plate => {
       const points = []
       for (const x of [-plate.width / 2, plate.width / 2]) for (const y of [-plate.height / 2, plate.height / 2]) points.push(new Vector3(x, y, 0))
@@ -338,17 +410,13 @@ export async function mountDriveScene(host, options = {}) {
       const position = plate.object.getWorldPosition(new Vector3())
       return { end: plate.end, ...screenBox(points, plate.object.matrixWorld), facingCamera: normal.dot(camera.position.clone().sub(position)) > 0 }
     })
-    roadMaterial.opacity = pose.road * .96; coral.opacity = pose.road * .9; dashMaterial.opacity = pose.road * .3
-    // Road edges continue to carry the journey; portals yield a clear final car view.
-    const gates = 1 - smooth(.72, .84, progress)
-    blue.opacity = pose.road * .72 * gates; gateCoral.opacity = pose.road * .9 * gates
     route.visible = pose.road > .001
     const opening = smooth(.78, 1, progress)
     scene.background.copy(baseBackground).lerp(roadBackground, opening); scene.fog.color.copy(scene.background); scene.fog.density = .032 - .012 * pose.road
-    warm.intensity = .8 + opening * .3; rim.intensity = 1.8 - opening * .2; key.intensity = 2.7 + opening * .3
+    fill.intensity = .42; rim.intensity = 1.65 + opening * .15; key.intensity = 2.35
     canvas.dataset.progress = progress.toFixed(4); canvas.dataset.chapter = String(progress < .19 ? 1 : progress < .49 ? 2 : progress < .80 ? 3 : 4)
     canvas.dataset.camera = camera.position.toArray().map(v => v.toFixed(3)).join(',')
-    return [...camera.position.toArray(), ...target.toArray(), camera.zoom, ...car.position.toArray(), car.rotation.y, pose.road, opening, width, height, view].join('|')
+    return [...camera.position.toArray(), ...target.toArray(), camera.zoom, ...car.position.toArray(), car.rotation.y, pose.road, opening, width, height, view, safe.t].join('|')
   }
   function canRender() { return !dead && !lost && visible && inView && width > 1 && height > 1 }
   function schedule() { if (canRender() && !frame) frame = requestAnimationFrame(render) }
@@ -395,6 +463,7 @@ export async function mountDriveScene(host, options = {}) {
     document.removeEventListener('visibilitychange', onVisibility)
     canvas.removeEventListener('webglcontextlost', onLost); canvas.removeEventListener('webglcontextrestored', onRestored)
     host.classList.remove('is-scene-ready'); scene.environment = null; environment?.dispose(); pmrem.dispose()
+    window.removeEventListener('prc:drive-copyfit', schedule)
     const geometries = new Set(), materials = new Set(), textures = new Set()
     scene.traverse(object => {
       if (object.geometry) geometries.add(object.geometry)
@@ -415,13 +484,66 @@ export async function mountDriveScene(host, options = {}) {
   }, { threshold: .01 })
   intersectionObserver.observe(host)
   resizeObserver = new ResizeObserver(resize); resizeObserver.observe(host)
+  window.addEventListener('prc:drive-copyfit', schedule)
   document.addEventListener('visibilitychange', onVisibility)
   canvas.addEventListener('webglcontextlost', onLost); canvas.addEventListener('webglcontextrestored', onRestored)
   resize()
+  function convexHull(points) {
+    points.sort((a, b) => a.x - b.x || a.y - b.y)
+    const unique = points.filter((point, i) => !i || point.x !== points[i - 1].x || point.y !== points[i - 1].y)
+    if (unique.length <= 2) return unique
+    const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+    const lower = [], upper = []
+    for (const point of unique) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0) lower.pop()
+      lower.push(point)
+    }
+    for (let i = unique.length - 1; i >= 0; i--) {
+      const point = unique[i]
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0) upper.pop()
+      upper.push(point)
+    }
+    lower.pop(); upper.pop()
+    return lower.concat(upper)
+  }
+  function qaProjectionGeometry() {
+    // Called only by stats(), never by rendering or the scroll playhead.
+    // Traverse visibility through parents so source duplicates and old plates
+    // cannot expand the QA outline. The GLB and all production transforms stay intact.
+    const start = performance.now(), point = new Vector3(), points = []
+    let vertices = 0
+    function record() {
+      if (point.z < -1 || point.z > 1 || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return
+      points.push({ x: Math.round((point.x + 1) * width * 5) / 10, y: Math.round((1 - point.y) * height * 5) / 10 })
+    }
+    car.traverseVisible(object => {
+      if (!object.isMesh || ![].concat(object.material).some(material => material.visible !== false && (!material.transparent || material.opacity > .01))) return
+      const positions = object.geometry.getAttribute('position')
+      if (!positions) return
+      for (let i = 0; i < positions.count; i++) {
+        object.getVertexPosition(i, point)
+        point.applyMatrix4(object.matrixWorld).project(camera)
+        vertices++; record()
+      }
+    })
+    const carScreenHull = convexHull(points)
+    const screenBounds = structureScreenBounds.map((bounds, index) => ({
+      ...bounds,
+      segments: bounds.segments.map((segment, segmentIndex) => {
+        points.length = 0
+        for (const corner of structures[index].segments[segmentIndex].corners) {
+          point.copy(corner).project(camera); record()
+        }
+        return { ...segment, screenHull: convexHull(points) }
+      }),
+    }))
+    return { carScreenHull, screenBounds, projectionStats: { vertices, hullVertices: carScreenHull.length, computeMs: +((performance.now() - start).toFixed(2)) } }
+  }
   return {
     setProgress(value) { progress = clamp(Number(value) || 0); view = 'story'; canvas.dataset.progress = progress.toFixed(4); schedule() },
     setView(value) { if (!['story', 'front', 'side', 'rear', 'three-quarter'].includes(value)) return; view = value; schedule() },
     stats() {
+      const projected = qaProjectionGeometry()
       return { progress, chapter: progress < .19 ? 1 : progress < .49 ? 2 : progress < .80 ? 3 : 4,
         camera: camera.position.toArray().map(n => +n.toFixed(4)), target: target.toArray().map(n => +n.toFixed(4)),
         model: 'Skoda Karoq 2019', modelUrl: MODEL_URL, meshcount, tris: Math.round(modelTriangles),
@@ -429,7 +551,10 @@ export async function mountDriveScene(host, options = {}) {
         calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, lastRenderMs: Math.round(lastRenderMs * 100) / 100,
         car: car.position.toArray().map(n => +n.toFixed(4)), lens: +camera.zoom.toFixed(4),
         wheels: wheels.length, wheelRoll: +(wheels[0]?.object.rotation.x || 0).toFixed(4), duplicateMeshes,
-        plateText, BGplateCount: plates.length, plateScreenBounds, carScreenBounds,
+        plateText, BGplateCount: plates.length, plateScreenBounds, carScreenBounds, carScreenHull: projected.carScreenHull, projectionStats: projected.projectionStats,
+        palette: { background: `#${scene.background.getHexString()}`, road: `#${roadMaterial.color.getHexString()}`, structure: `#${structures[0].material.color.getHexString()}`, markings: `#${roadPaint.color.getHexString()}`, body: `#${bodyMaterial?.color.getHexString() ?? '000000'}` },
+        lighting: { exposure: renderer.toneMappingExposure, ambient: ambient.intensity, key: key.intensity, rim: rim.intensity, fill: fill.intensity },
+        structures: { total: structures.length, visible: structures.filter(s => s.mesh.visible).length, meaningfulVisible: structureScreenBounds.filter(s => s.nearWhole).length, screenBounds: projected.screenBounds, opacities: structures.map(s => +s.material.opacity.toFixed(3)) },
         travelDistance: +travelDistance.toFixed(4), journeyStart: DRIVE_JOURNEY.start, journeyEnd: DRIVE_JOURNEY.end }
     },
     dispose,
