@@ -30,6 +30,12 @@ function translatedHome(html, root, origin) {
     .replace(/<([a-z][\w-]*)\b([^>]*\sdata-i18n="([^"]+)"[^>]*)>([^<>]*)<\/\1>/gi,
       (markup, tag, attrs, key) => typeof dictionary[key] === 'string' && !attrs.includes('data-i18n-html')
         ? `<${tag}${attrs}>${escape(dictionary[key])}</${tag}>` : markup)
+    .replace(/<(h[12])\b([^>]*\sdata-i18n="(cover\.(?:title|detailTitle|pickupTitle|roadTitle))"[^>]*\sdata-i18n-html\b[^>]*)>[\s\S]*?<\/\1>/g,
+      (markup, tag, attrs, key) => {
+        if (typeof dictionary[key] !== 'string') return markup
+        const title = escape(dictionary[key]).replace(/&lt;(br|\/?em)&gt;/g, '<$1>')
+        return `<${tag}${attrs}>${title}</${tag}>`
+      })
     .replace(/<([a-z][\w-]*)\b([^>]*\sdata-i18n-attr="([^"]+)"[^>]*)>/gi, (_, tag, attributes, rules) => {
       for (const rule of rules.split(';')) {
         const [attr, key] = rule.split(':').map(part => part.trim())
