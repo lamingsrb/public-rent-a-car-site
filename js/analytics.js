@@ -255,7 +255,7 @@ export function initAnalytics() {
     const kind = detail?.kind
     if (kind !== 'rental' && kind !== 'contact') return
     if (choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
-    if (choices.advertising === true) tag('event', 'conversion', { send_to: ADS_SEND_TO })
+    if (kind === 'rental' && choices.advertising === true) tag('event', 'conversion', { send_to: ADS_SEND_TO })
   })
 
   localize()
