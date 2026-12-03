@@ -1,54 +1,233 @@
 {
-  "publishedAt": "2026-11-30",
-  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "de": {
+    "description": "Was Sie vor dem Abflug klären, zur Abholung mitbringen und bei der Fahrzeugübergabe prüfen sollten.",
+    "imageAlt": "Ein Škoda Karoq aus der Flotte von Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Lassen Sie sich vor Ihrem Flug zum Flughafen Belgrad Nikola Tesla (BEG) den genauen Treffpunkt, die Abholzeit, eine Telefonnummer und den Gesamtpreis schriftlich bestätigen. Speichern Sie die Bestätigung auch offline. Ankunftshalle, Mietwagenschalter und der Ort der Schlüsselübergabe können auseinanderliegen."
+        ]
+      },
+      {
+        "heading": "Vor dem Abflug",
+        "paragraphs": [
+          "Teilen Sie der Autovermietung Datum und Uhrzeit der Abholung und Rückgabe mit. Fragen Sie, ob Ihre Flugnummer benötigt wird, wen Sie bei einer verspäteten Landung anrufen sollen und wo Sie das Auto bei einem frühen Rückflug abgeben. Klären Sie, ob der Preis beide Übergaben am Flughafen umfasst.",
+          "Fragen Sie nach den benötigten Dokumenten, den akzeptierten Zahlungsmitteln und einer möglichen Karte auf den Namen des Hauptfahrers. Lassen Sie sich Kaution, Selbstbeteiligung, Freikilometer und Tankregelung bestätigen. Geben Sie zusätzliche Fahrer, einen benötigten Kindersitz oder geplante Fahrten außerhalb Serbiens vor der Buchung an."
+        ]
+      },
+      {
+        "heading": "Nach der Landung",
+        "paragraphs": [
+          "Lesen Sie die Anweisungen Ihrer Autovermietung, bevor Sie die Ankunftshalle verlassen. Rufen Sie bei einer Verspätung oder einem unklaren Treffpunkt direkt beim Anbieter an. Der Flughafen veröffentlicht ein Verzeichnis der gelisteten Autovermietungen. Für Ihre Abholung gelten die schriftlichen Anweisungen Ihres Anbieters."
+        ]
+      },
+      {
+        "heading": "Bei der Übergabe",
+        "paragraphs": [
+          "Gehen Sie mit dem Mitarbeiter um das Fahrzeug und vergleichen Sie Spuren an Karosserie, Rädern und Scheiben mit dem Übergabeprotokoll. Prüfen Sie Tankfüllstand und Kilometerstand und machen Sie Fotos für Ihre Unterlagen. Bewahren Sie den Vertrag und die Nummer für Hilfe unterwegs auf.",
+          "Für ein Angebot von Public Rent a Car nennen Sie Ihre Reisedaten, die gewünschten Orte für Abholung und Rückgabe sowie die Anzahl der Personen und Gepäckstücke. Lassen Sie Verfügbarkeit und Übergabe vor der Reise schriftlich bestätigen."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Mietwageninformationen des Flughafens Belgrad",
+        "url": "https://beg.aero/eng/transports/rental"
+      }
+    ],
+    "title": "Mietwagen am Flughafen Belgrad abholen"
+  },
   "en": {
-    "title": "Picking up a rental car at Belgrade Airport",
     "description": "A Belgrade Airport rental car checklist covering where to meet, which details to confirm, what to bring and what to check before you drive away.",
     "imageAlt": "Škoda Karoq in the Public Rent a Car fleet",
     "sections": [
       {
-        "paragraphs": ["Before you fly to Belgrade Nikola Tesla Airport (BEG), get your exact meeting point, pickup time, contact number and total rental cost in writing. Keep the confirmation available offline. The arrivals hall, the rental office and the place where you collect the keys may be in different locations."]
+        "paragraphs": [
+          "Before you fly to Belgrade Nikola Tesla Airport (BEG), get your exact meeting point, pickup time, contact number and total rental cost in writing. Keep the confirmation available offline. The arrivals hall, the rental office and the place where you collect the keys may be in different locations."
+        ]
       },
       {
         "heading": "Before you fly",
-        "paragraphs": ["Give the rental agency your pickup and return dates and times. Ask whether it needs your flight number, who to call if you land late and where to return the car if your departure is early. Confirm whether airport pickup and return are included in the quote or charged separately.", "Ask which documents and payment methods the agency accepts and whether the main driver needs to bring a card in their own name. Confirm the deposit, insurance excess, mileage allowance and fuel policy for your booking. Mention any extra driver, child seat or plans to drive outside Serbia before you agree to the quote."]
+        "paragraphs": [
+          "Give the rental agency your pickup and return dates and times. Ask whether it needs your flight number, who to call if you land late and where to return the car if your departure is early. Confirm whether airport pickup and return are included in the quote or charged separately.",
+          "Ask which documents and payment methods the agency accepts and whether the main driver needs to bring a card in their own name. Confirm the deposit, insurance excess, mileage allowance and fuel policy for your booking. Mention any extra driver, child seat or plans to drive outside Serbia before you agree to the quote."
+        ]
       },
       {
         "heading": "After you land",
-        "paragraphs": ["Check the instructions from your rental agency before leaving arrivals. If the meeting point is unclear or the flight is delayed, call the agency directly. The airport publishes information for the rental companies it lists. Use your provider’s written instructions for your particular pickup."]
+        "paragraphs": [
+          "Check the instructions from your rental agency before leaving arrivals. If the meeting point is unclear or the flight is delayed, call the agency directly. The airport publishes information for the rental companies it lists. Use your provider’s written instructions for your particular pickup."
+        ]
       },
       {
         "heading": "At handover",
-        "paragraphs": ["Walk around the car with the agent. Compare any marks on the bodywork, wheels and glass with the condition report. Check the fuel level and mileage and take photos for your records. Keep a copy of the agreement and the number to call if you need help on the road.", "For a Public Rent a Car quote, share your dates, preferred pickup and return locations, and the number of passengers and bags. Ask for written confirmation of availability and the arrangements before you travel."]
+        "paragraphs": [
+          "Walk around the car with the agent. Compare any marks on the bodywork, wheels and glass with the condition report. Check the fuel level and mileage and take photos for your records. Keep a copy of the agreement and the number to call if you need help on the road.",
+          "For a Public Rent a Car quote, share your dates, preferred pickup and return locations, and the number of passengers and bags. Ask for written confirmation of availability and the arrangements before you travel."
+        ]
       }
     ],
     "sources": [
-      { "label": "Belgrade Airport vehicle rental information", "url": "https://beg.aero/eng/transports/rental" }
-    ]
+      {
+        "label": "Belgrade Airport vehicle rental information",
+        "url": "https://beg.aero/eng/transports/rental"
+      }
+    ],
+    "title": "Picking up a rental car at Belgrade Airport"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "Cosa confermare prima del volo, quali documenti portare e cosa controllare al ritiro dell’auto all’aeroporto di Belgrado.",
+    "imageAlt": "Una Škoda Karoq della flotta Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Prima di partire per l’aeroporto Nikola Tesla di Belgrado (BEG), chiedi conferma scritta del punto d’incontro, dell’orario di ritiro, del numero da chiamare e del costo totale. Salva la conferma anche offline. L’area arrivi, l’ufficio del noleggiatore e il luogo di consegna delle chiavi possono essere in punti diversi."
+        ]
+      },
+      {
+        "heading": "Prima del volo",
+        "paragraphs": [
+          "Comunica al noleggiatore le date e gli orari di ritiro e riconsegna. Chiedi se serve il numero del volo, chi chiamare in caso di ritardo e dove lasciare l’auto se il volo di ritorno è al mattino presto. Verifica se il preventivo include il ritiro e la riconsegna in aeroporto o prevede costi separati.",
+          "Chiedi quali documenti e metodi di pagamento sono accettati e se serve una carta intestata al conducente principale. Fatti confermare il deposito cauzionale, la franchigia, i chilometri inclusi e le condizioni per il carburante. Segnala prima di accettare il preventivo se vuoi aggiungere un conducente, ti serve un seggiolino o intendi guidare fuori dalla Serbia."
+        ]
+      },
+      {
+        "heading": "Dopo l’atterraggio",
+        "paragraphs": [
+          "Consulta le istruzioni del noleggiatore prima di lasciare la zona arrivi. In caso di ritardo o se il punto d’incontro non è chiaro, chiama direttamente l’agenzia. L’aeroporto pubblica informazioni sulle società presenti nel suo elenco. Per il tuo ritiro segui le istruzioni scritte del noleggiatore."
+        ]
+      },
+      {
+        "heading": "Alla consegna del veicolo",
+        "paragraphs": [
+          "Controlla l’auto insieme all’addetto e confronta i segni sulla carrozzeria, sulle ruote e sui vetri con il verbale di consegna. Annota il livello di carburante e il chilometraggio e scatta qualche foto. Conserva una copia del contratto e il numero di assistenza da usare durante il viaggio.",
+          "Per un preventivo di Public Rent a Car indica le date, i luoghi di ritiro e riconsegna preferiti, il numero di passeggeri e i bagagli. Chiedi conferma scritta della disponibilità e delle modalità di consegna prima della partenza."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Informazioni sul noleggio auto dell’aeroporto di Belgrado",
+        "url": "https://beg.aero/eng/transports/rental"
+      }
+    ],
+    "title": "Ritirare un’auto a noleggio all’aeroporto di Belgrado"
+  },
+  "publishedAt": "2026-11-30",
+  "ru": {
+    "description": "Что уточнить до вылета, какие документы взять и что проверить при получении автомобиля в аэропорту Белграда.",
+    "imageAlt": "Автомобиль Škoda Karoq из автопарка Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "До вылета в белградский аэропорт имени Николы Теслы (BEG) попросите письменно подтвердить точное место встречи, время выдачи автомобиля, контактный номер и полную стоимость аренды. Сохраните подтверждение, чтобы открыть его без интернета. Зал прилёта, офис проката и место выдачи ключей могут находиться в разных местах."
+        ]
+      },
+      {
+        "heading": "До вылета",
+        "paragraphs": [
+          "Сообщите прокатной компании даты и время получения и возврата машины. Уточните, нужен ли номер рейса, кому звонить при задержке и куда вернуть машину при раннем вылете. Спросите, включены ли выдача и возврат в аэропорту в предложение или оплачиваются отдельно.",
+          "Уточните, какие документы и способы оплаты принимает прокат и нужна ли карта на имя основного водителя. Попросите подтвердить размер залога, франшизу, лимит пробега и условия по топливу. До бронирования сообщите о дополнительном водителе, необходимости детского кресла или планах выехать за пределы Сербии."
+        ]
+      },
+      {
+        "heading": "После прилёта",
+        "paragraphs": [
+          "Прежде чем выйти из зала прилёта, проверьте инструкции от прокатной компании. Если рейс задержался или место встречи непонятно, позвоните прокатчику. На сайте аэропорта опубликован список компаний проката. Для получения вашей машины следуйте письменным указаниям вашего поставщика."
+        ]
+      },
+      {
+        "heading": "При получении автомобиля",
+        "paragraphs": [
+          "Осмотрите автомобиль вместе с сотрудником и сверьте отметки о состоянии кузова, колёс и стёкол с актом осмотра. Проверьте уровень топлива и показания одометра, сделайте фотографии. Сохраните копию договора и номер для связи, если в дороге понадобится помощь.",
+          "Для расчёта стоимости в Public Rent a Car сообщите даты, желаемые места получения и возврата, число пассажиров и количество багажа. До поездки попросите письменно подтвердить наличие автомобиля и условия передачи."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Информация аэропорта Белграда об аренде автомобилей",
+        "url": "https://beg.aero/eng/transports/rental"
+      }
+    ],
+    "title": "Как получить арендованный автомобиль в аэропорту Белграда"
   },
   "sr": {
-    "title": "Preuzimanje rent a car vozila na aerodromu u Beogradu",
     "description": "Šta da potvrdite pre leta, koja dokumenta da ponesete i šta da proverite pri preuzimanju rent a car vozila na Aerodromu Nikola Tesla.",
     "imageAlt": "Škoda Karoq iz flote Public Rent a Car",
     "sections": [
       {
-        "paragraphs": ["Pre leta za Aerodrom Nikola Tesla (BEG), tražite pisanu potvrdu tačnog mesta i vremena primopredaje, broja za kontakt i ukupne cene najma. Sačuvajte potvrdu tako da je možete otvoriti i bez interneta. Hala dolazaka, kancelarija agencije i mesto na kojem preuzimate ključeve mogu biti na različitim lokacijama."]
+        "paragraphs": [
+          "Pre leta za Aerodrom Nikola Tesla (BEG), tražite pisanu potvrdu tačnog mesta i vremena primopredaje, broja za kontakt i ukupne cene najma. Sačuvajte potvrdu tako da je možete otvoriti i bez interneta. Hala dolazaka, kancelarija agencije i mesto na kojem preuzimate ključeve mogu biti na različitim lokacijama."
+        ]
       },
       {
         "heading": "Pre polaska",
-        "paragraphs": ["Pošaljite agenciji datume i vreme preuzimanja i vraćanja vozila. Pitajte da li je potreban broj leta, koga da pozovete ako avion kasni i gde da vratite vozilo ako imate rani let. Proverite da li su preuzimanje i vraćanje na aerodromu uključeni u ponudu ili se naplaćuju posebno.", "Pitajte koja dokumenta i načine plaćanja agencija prihvata i da li glavni vozač mora da ponese karticu na svoje ime. Proverite depozit, učešće u šteti, dozvoljenu kilometražu i pravila za gorivo. Pre prihvatanja ponude javite ako vam treba dodatni vozač, dečje sedište ili planirate vožnju van Srbije."]
+        "paragraphs": [
+          "Pošaljite agenciji datume i vreme preuzimanja i vraćanja vozila. Pitajte da li je potreban broj leta, koga da pozovete ako avion kasni i gde da vratite vozilo ako imate rani let. Proverite da li su preuzimanje i vraćanje na aerodromu uključeni u ponudu ili se naplaćuju posebno.",
+          "Pitajte koja dokumenta i načine plaćanja agencija prihvata i da li glavni vozač mora da ponese karticu na svoje ime. Proverite depozit, učešće u šteti, dozvoljenu kilometražu i pravila za gorivo. Pre prihvatanja ponude javite ako vam treba dodatni vozač, dečje sedište ili planirate vožnju van Srbije."
+        ]
       },
       {
         "heading": "Posle sletanja",
-        "paragraphs": ["Pre izlaska iz hale dolazaka proverite uputstvo svoje agencije. Ako vam mesto sastanka nije jasno ili let kasni, pozovite agenciju direktno. Aerodrom objavljuje informacije za agencije sa svog spiska. Za sopstveno preuzimanje koristite uputstvo koje ste dobili uz potvrdu."]
+        "paragraphs": [
+          "Pre izlaska iz hale dolazaka proverite uputstvo svoje agencije. Ako vam mesto sastanka nije jasno ili let kasni, pozovite agenciju direktno. Aerodrom objavljuje informacije za agencije sa svog spiska. Za sopstveno preuzimanje koristite uputstvo koje ste dobili uz potvrdu."
+        ]
       },
       {
         "heading": "Pri primopredaji vozila",
-        "paragraphs": ["Obiđite vozilo sa predstavnikom agencije. Uporedite tragove na karoseriji, točkovima i staklima sa zapisnikom o stanju vozila. Proverite nivo goriva i kilometražu, fotografišite stanje i sačuvajte ugovor i broj za pomoć na putu.", "Za ponudu Public Rent a Car pošaljite datume, željene lokacije preuzimanja i vraćanja, broj putnika i količinu prtljaga. Pre puta tražite potvrdu raspoloživosti i dogovorene primopredaje."]
+        "paragraphs": [
+          "Obiđite vozilo sa predstavnikom agencije. Uporedite tragove na karoseriji, točkovima i staklima sa zapisnikom o stanju vozila. Proverite nivo goriva i kilometražu, fotografišite stanje i sačuvajte ugovor i broj za pomoć na putu.",
+          "Za ponudu Public Rent a Car pošaljite datume, željene lokacije preuzimanja i vraćanja, broj putnika i količinu prtljaga. Pre puta tražite potvrdu raspoloživosti i dogovorene primopredaje."
+        ]
       }
     ],
     "sources": [
-      { "label": "Aerodrom Nikola Tesla, informacije o iznajmljivanju vozila", "url": "https://beg.aero/lat/transports/iznajmljivanje" }
-    ]
-  }
+      {
+        "label": "Aerodrom Nikola Tesla, informacije o iznajmljivanju vozila",
+        "url": "https://beg.aero/lat/transports/iznajmljivanje"
+      }
+    ],
+    "title": "Preuzimanje rent a car vozila na aerodromu u Beogradu"
+  },
+  "tr": {
+    "description": "Uçuştan önce hangi bilgileri doğrulamalı, hangi belgeleri yanınıza almalı ve aracı teslim alırken nelere bakmalısınız?",
+    "imageAlt": "Public Rent a Car filosundan bir Škoda Karoq",
+    "sections": [
+      {
+        "paragraphs": [
+          "Belgrad Nikola Tesla Havalimanı’na (BEG) uçmadan önce buluşma noktasını, teslim alma saatini, iletişim numarasını ve toplam kira bedelini yazılı olarak doğrulatın. Onayı internet olmadan da açabileceğiniz bir yere kaydedin. Gelen yolcu salonu, kiralama ofisi ve anahtar teslim noktası farklı yerlerde olabilir."
+        ]
+      },
+      {
+        "heading": "Uçuştan önce",
+        "paragraphs": [
+          "Araç kiralama şirketine teslim alma ve iade tarihlerinizi ve saatlerinizi bildirin. Uçuş numarasına ihtiyaç olup olmadığını, gecikme halinde kimi arayacağınızı ve dönüş uçuşunuz erkense aracı nereye bırakacağınızı sorun. Havalimanında teslim alma ve iadenin fiyata dahil olup olmadığını öğrenin.",
+          "Hangi belgelerin ve ödeme yöntemlerinin kabul edildiğini, asıl sürücünün kendi adına bir kart getirmesi gerekip gerekmediğini sorun. Depozito tutarını, hasar halinde geçerli muafiyet tutarını, kilometre sınırını ve yakıt koşullarını teyit edin. Ek sürücü, çocuk koltuğu veya Sırbistan dışına çıkma planınız varsa teklifi kabul etmeden önce bildirin."
+        ]
+      },
+      {
+        "heading": "İnişten sonra",
+        "paragraphs": [
+          "Gelen yolcu salonundan çıkmadan önce kiralama şirketinizin talimatlarını okuyun. Uçuş geciktiyse veya buluşma yeri belirsizse şirketi doğrudan arayın. Havalimanı kendi listesinde yer alan kiralama şirketleri hakkında bilgi yayımlar. Sizin teslim alımınız için şirketinizin yazılı talimatlarını izleyin."
+        ]
+      },
+      {
+        "heading": "Aracı teslim alırken",
+        "paragraphs": [
+          "Görevliyle birlikte aracı inceleyin. Kaporta, tekerlek ve camlardaki izleri araç durum formuyla karşılaştırın. Yakıt seviyesini ve kilometre göstergesini kontrol edin, kayıt için fotoğraf çekin. Sözleşmenin bir kopyasını ve yol yardımı gerektiğinde kullanacağınız numarayı saklayın.",
+          "Public Rent a Car’dan teklif almak için tarihleri, tercih ettiğiniz teslim alma ve iade yerlerini, yolcu ve bagaj sayısını paylaşın. Seyahatten önce aracın uygunluğunu ve teslim ayrıntılarını yazılı olarak teyit ettirin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Belgrad Havalimanı araç kiralama bilgileri",
+        "url": "https://beg.aero/eng/transports/rental"
+      }
+    ],
+    "title": "Belgrad Havalimanı’nda kiralık araç teslim alma"
+  },
+  "updatedAt": "2026-12-02"
 }
