@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "c1f8b6c32dcb8951594027696a313694ec9c1c6f",
+  "sourceRevision": "f0470260326f7f4eaece37aa1d6824856f23ac22",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "3b5af3c291bc6b65888f03868249d1dcb942c245f62704b209f306492c03b65b",
+  "contentSHA256": "1f938e2d0482b53f3d4052518c21b4ed4f245470d5b692f94f8565c2c6493fb9",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -225,8 +225,8 @@
     },
     {
       "path": "i18n/sr/cover.json",
-      "bytes": 3469,
-      "sha256": "40b29cb4341a7f37cfe08f29617beff3aacaf0270d09523bd22766caec6e8cd9",
+      "bytes": 3473,
+      "sha256": "a2535e0e576ffead966f4a67ec0cca71b104ae15ce7c8150f4871ab13177909b",
       "kind": "copied"
     },
     {
