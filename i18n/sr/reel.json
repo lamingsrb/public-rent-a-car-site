@@ -1,8 +1,8 @@
 {
   "reel.folio": "03 · Galerija",
-  "reel.title": "Vozila, <em class=\"acc\">u kadru.</em>",
-  "reel.lead": "Fotografije naših vozila. Dodirnite sliku da vidite vozilo u pregledu.",
-  "reel.leadBanner": "Ilustrativne slike vozila. Dodirnite sliku da vidite vozilo u pregledu.",
+  "reel.title": "Vozila, <em class=\"acc\">u kadru</em>",
+  "reel.lead": "Fotografije naših vozila. Dodirnite sliku da vidite vozilo u pregledu",
+  "reel.leadBanner": "Ilustrativne slike vozila. Dodirnite sliku da vidite vozilo u pregledu",
   "reel.alt": "Fotografija vozila {name}",
   "reel.tag": "Ilustracija",
   "reel.show": "{name}: prikažite u vozilima",

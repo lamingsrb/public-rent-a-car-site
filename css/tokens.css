@@ -1,9 +1,9 @@
 /* css/tokens.css — VERBATIM from DESIGN_BRIEF §2.1 (slot A/foundation owns it; every other slot read-only). */
 :root {
   /* ---------- Surfaces (light) ---------- */
-  --paper:      #FFF8F6;   /* page background */
-  --paper-2:    #F6ECE6;   /* alternate band */
-  --paper-3:    #EDE0D8;   /* deepest light band, input wells */
+  --paper:      #ffffff;   /* page background */
+  --paper-2:    #f5f5f5;   /* alternate band */
+  --paper-3:    #ededed;   /* deepest light band, input wells */
   --card:       #FFFFFF;   /* cards, tiles, sticky bar */
 
   /* ---------- Ink (text on light) ---------- */
@@ -15,22 +15,22 @@
   --night:      #12182B;
   --night-2:    #1B2342;
   --night-deep: #0B1020;
-  --fg:         #FFF8F6;   /* text on dark */
+  --fg:         #ffffff;   /* text on dark */
   --fg-2:       #B9BED0;   /* secondary on dark */
   --fg-3:       #9AA0B8;   /* tertiary on dark (>=6.79:1 on night) */
   --peach:      #F2C7B8;   /* warm text on the lower dusk stops (>=5.99:1) */
 
   /* ---------- Signal ---------- */
-  --accent:       #FF3600; /* surfaces/rings/strokes; text only >=24px */
-  --accent-hover: #FF5A2A; /* LIGHTER on hover so the navy label keeps 5.66:1 */
-  --accent-press: #FF4A1A; /* pressed, 5.24:1 with navy label */
-  --accent-ink:   #B82500; /* orange TEXT on light, any size */
-  --accent-soft:  #FFE3DA; /* tint behind chips/hotspots; ink text only */
-  --on-accent:    #12182B; /* label on orange. NEVER white. */
+  --accent:       #c63232; /* surfaces/rings/strokes; text only >=24px */
+  --accent-hover: #ad2626; /* LIGHTER on hover so the navy label keeps 5.66:1 */
+  --accent-press: #922020; /* pressed, 5.24:1 with navy label */
+  --accent-ink:   #aa2020; /* orange TEXT on light, any size */
+  --accent-soft:  #fce8e8; /* tint behind chips/hotspots; ink text only */
+  --on-accent:    #ffffff; /* white label on accessible red. */
 
   /* ---------- Focus (one rule everywhere, §2.2): ink ring + paper halo; orange ring fails on plates (2.49-2.63:1) ---------- */
   --focus:        #12182B; /* = --ink; 12.1-17.6:1 on every light surface */
-  --focus-halo:   #FFF8F6; /* = --paper; keeps the ring legible over photos */
+  --focus-halo:   #ffffff; /* = --paper; keeps the ring legible over photos */
 
   /* ---------- Fleet chapter plates (light mid-tones, ink text 12.1-12.8:1) ---------- */
   --stage-hatch: #F6D5C3;
@@ -98,8 +98,8 @@
   /* ---------- 3D sculpture colours (read by scene-column.js via getComputedStyle) ---------- */
   --sculpt-body:   #12182B;
   --sculpt-wheel:  #4B5268;   /* wheels are ink-grey like the real logo; orange only as the thin rim line below */
-  --sculpt-rim:    #FF3600;   /* torus tube <= 6px projected; never a filled orange area (orange budget, 1.5) */
-  --sculpt-glow:   #FF5A2A;
+  --sculpt-rim:    #c63232;   /* torus tube <= 6px projected; never a filled orange area (orange budget, 1.5) */
+  --sculpt-glow:   #ad2626;
   --sculpt-env-zenith:  #BFD3E6;
   --sculpt-env-horizon: #FFF1E6;
   --sculpt-env-ground:  #E9D6C6;

@@ -2,7 +2,7 @@
   "footer.termsUrl": "/sr/terms-and-conditions/",
   "footer.privacy": "Privatnost",
   "footer.privacyUrl": "/sr/privacy-policy/",
-  "footer.tagline": "Iznajmljivanje vozila u Beogradu.",
+  "footer.tagline": "Iznajmljivanje vozila u Beogradu",
   "footer.nav": "Navigacija",
   "footer.reach": "Kontakt",
   "footer.settings": "Podešavanja",
@@ -10,6 +10,6 @@
   "footer.branch": "Ogranak Public Rent a Car",
   "footer.credit": "Sajt izradio",
   "footer.legal": "© {year} Public Rent a Car",
-  "footer.illustrative": "Ilustrativne slike mogu se razlikovati od stvarnog vozila.",
+  "footer.illustrative": "Ilustrativne slike mogu se razlikovati od stvarnog vozila",
   "footer.top": "Na vrh"
 }

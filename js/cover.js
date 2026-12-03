@@ -54,6 +54,44 @@ export function init() {
   const posterImage = poster.querySelector('img')
   const caption = root.querySelector('[data-scene-caption]')
   const acts = [...root.querySelectorAll('[data-drive-act]')]
+  const topline = root.querySelector('.drive-topline')
+  const modelNote = root.querySelector('.drive-model-note')
+  const hud = root.querySelector('.drive-hud')
+  let copyFrame = 0
+  function fitStoryCopy() {
+    copyFrame = 0
+    if (root.classList.contains('has-photo-story') && matchMedia('(max-width:700px) and (max-height:760px) and (pointer:coarse)').matches) {
+      stage.style.removeProperty('--drive-copy-top')
+      stage.style.removeProperty('--drive-copy-bottom')
+      stage.classList.remove('is-copy-tight')
+      for (const act of acts) act.removeAttribute('data-lenis-prevent')
+      return
+    }
+    const box = stage.getBoundingClientRect()
+    const top = Math.ceil(topline.getBoundingClientRect().bottom - box.top + 10)
+    const bottom = Math.floor(Math.min(modelNote.getBoundingClientRect().top, hud.getBoundingClientRect().top) - box.top - 18)
+    stage.classList.remove('is-copy-tight')
+    let height = Math.max(...acts.map(act => act.scrollHeight))
+    if (height > bottom - top) {
+      stage.classList.add('is-copy-tight')
+      height = Math.max(...acts.map(act => act.scrollHeight))
+    }
+    const preferred = innerWidth <= 700 ? (box.height <= 760 ? 116 : 127) : Math.min(175, box.height * .20)
+    stage.style.setProperty('--drive-copy-top', `${Math.max(top, Math.min(preferred, bottom - height))}px`)
+    stage.style.setProperty('--drive-copy-bottom', `${Math.max(0, box.height - bottom)}px`)
+    for (const act of acts) act.toggleAttribute('data-lenis-prevent', act.scrollHeight > act.clientHeight + 1)
+  }
+  const scheduleCopyFit = () => { if (!copyFrame) copyFrame = requestAnimationFrame(fitStoryCopy) }
+  const copyObserver = new ResizeObserver(scheduleCopyFit)
+  ;[stage, topline, modelNote, hud, ...acts].forEach(element => copyObserver.observe(element))
+  document.fonts.ready.then(scheduleCopyFit)
+  document.addEventListener('prc:langchange', scheduleCopyFit)
+  addEventListener('pagehide', event => {
+    if (event.persisted) return
+    copyObserver.disconnect()
+    if (copyFrame) cancelAnimationFrame(copyFrame)
+    document.removeEventListener('prc:langchange', scheduleCopyFit)
+  })
   const stops = [0, .34, .67, 1]
   const buttons = [...root.querySelectorAll('[data-story-stop]')]
   let scene, progress = 0, chapter = 0, queued = 0, hasRenderedModel = false
@@ -79,6 +117,7 @@ export function init() {
       act.classList.toggle('is-current', current)
       act.setAttribute('aria-hidden', String(!current))
       act.inert = !current
+      if (current) act.scrollTop = 0
     })
     buttons.forEach((button, i) => {
       if (i === next) button.setAttribute('aria-current', 'step')
@@ -117,6 +156,7 @@ export function init() {
     caption.setAttribute('data-i18n','cover.photoNote')
     caption.textContent=say('cover.photoNote','Our Škoda Karoq · actual fleet photograph')
     if (!hasRenderedModel) {staticStory = true;root.classList.add('has-photo-story')}
+    scheduleCopyFit()
     update()
   }
   if (new URLSearchParams(location.search).get('qa') === '1') {

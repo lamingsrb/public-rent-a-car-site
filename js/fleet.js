@@ -1,5 +1,5 @@
 // Compact fleet selection and detail dialog, sourced from data/fleet.json.
-// All 14 cars and their controls render immediately. Card image URLs hydrate
+// All catalogue models and their controls render immediately. Card image URLs hydrate
 // within 300px of the viewport; galleries load when their dialog opens.
 import '../css/fleet.css'
 import { gsap, ScrollTrigger, mm, MODE, REDUCED, lenis, refresh, registerLangRebuild, lockScroll, scrollTo } from './motion.js'
@@ -28,13 +28,14 @@ const COLOUR_NOTE = new Set(['skoda-octavia']) // render is grey, the car is whi
 
 const EN = {
   'fleet.groupsNav': 'Vehicle groups',
-  'fleet.chipAll': 'All',
+  'fleet.chipAll': 'All models',
   'fleet.chipHatch': 'Hatchback',
   'fleet.chipSuv': 'SUV',
   'fleet.chipSedan': 'Sedan',
   'fleet.chipVan': 'Van',
-  'fleet.cars.one': '{n} car',
-  'fleet.cars.other': '{n} cars',
+  'fleet.cars.one': 'Models shown: {n}',
+  'fleet.catalogItem': 'Model {n}',
+  'fleet.cars.other': 'Models shown: {n}',
   'fleet.illustrative': 'Illustrative image',
   'fleet.illustrativeColour': 'Illustrative image · colour: {c}',
   'fleet.details': 'Details',
@@ -44,7 +45,7 @@ const EN = {
   'fleet.email': 'E-mail',
   'fleet.copy': 'Copy message',
   'fleet.equipment': 'Equipment (fleet-wide list)',
-  'fleet.equipmentNote': 'A general list for the whole fleet; equipment is not specified per vehicle. Ask us about a specific car.',
+  'fleet.equipmentNote': 'A general list for the whole fleet; equipment is not specified per vehicle. Ask us about a specific car',
   'fleet.spec.transmission': 'Transmission',
   'fleet.spec.fuel': 'Fuel',
   'fleet.spec.power': 'Power',
@@ -66,9 +67,9 @@ const EN = {
   'fleet.controls': 'Fleet gallery controls',
   'fleet.trackLabel': 'Fleet gallery in two rows',
   'fleet.endTitle': 'Not sure which one?',
-  'fleet.endLead': 'Tell us your dates and we will suggest a car.',
+  'fleet.endLead': 'Tell us your dates and we will suggest a car',
   'fleet.endCta': 'Message us',
-  'fleet.yaris': 'Automatic hybrid hatchback, 2026 model, five seats.',
+  'fleet.yaris': 'Automatic hybrid hatchback, 2026 model, five seats',
   'fleet.ladderTick': '{name}, {model}, from €{price} / day*',
 }
 const T = (k, vars) => fmt(tr(k, EN[k]), vars)
@@ -216,7 +217,7 @@ function itemHTML(v, n, total) {
   return (
     `<li class="fleet__item" data-kind="car" data-id="${v.id}" data-flip-id="fleet-${v.id}" data-n="${n}" data-group="${v.category.key}" style="--stage:${STAGE[v.category.key]}">` +
     `<article class="fleet__card" aria-labelledby="fc-${v.id}">` +
-    `<div class="fleet__tile"><span class="fleet__catalog-no" aria-hidden="true">${pad2(n)}<small> / ${pad2(total)}</small></span>${hasPhotos(v) ? `${cardPhotoHTML(v)}<span class="fleet__tag">${L()==="sr"?"Fotografija vozila":"Actual vehicle photo"}</span>` : renderHTML(v,{eager:false,sizes:CARD_SIZES})}</div>` +
+    `<div class="fleet__tile"><span class="fleet__catalog-no" aria-hidden="true">${pad2(n)}</span>${hasPhotos(v) ? `${cardPhotoHTML(v)}<span class="fleet__tag">${L()==="sr"?"Fotografija vozila":"Actual vehicle photo"}</span>` : renderHTML(v,{eager:false,sizes:CARD_SIZES})}</div>` +
     `<div class="fleet__body">` +
     `<div class="fleet__card-head"><div class="fleet__identity"><h3 class="fleet__name" id="fc-${v.id}">${esc(v.name)}</h3>` +
     `<p class="fleet__sub">${esc(groupLabel(v.category.key))} · ${esc(v.year)}</p></div>` +
@@ -527,7 +528,7 @@ function paintUI(idx) {
     if (c.dataset.chip === key) c.setAttribute('aria-current', 'true')
     else c.removeAttribute('aria-current')
   })
-  counterEl.textContent = `${pad2(n)} / ${pad2(vehicles.length)}`
+  counterEl.textContent = T('fleet.catalogItem', { n: pad2(n) })
   ladderEl.querySelectorAll('[data-id]').forEach((t) => t.classList.toggle('is-current', t.dataset.id === carId))
 }
 

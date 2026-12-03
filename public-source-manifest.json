@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "e80fd563122f95fb1f4d0ef382db32f00c29891b",
+  "sourceRevision": "d3e5cbb9d70488b31834f79b2f5caa3019a97e62",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "c7016995df29638aa771779a1c7e6a028de070547d6795931c57b9e455e43f58",
+  "contentSHA256": "3c66e5d203c4ce8afbe6dba03775400b5f1e9cb514a5da459d13044cd484c578",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -33,14 +33,14 @@
     },
     {
       "path": "blog/build.mjs",
-      "bytes": 18734,
-      "sha256": "3a6bee205da0a43dd7a3fd1a15608e4cee794d9b1ae7bba49e656bb266980b68",
+      "bytes": 18756,
+      "sha256": "4811269d2858ddfad2a50350c4a6cab5bd90677fb9526abb34ec0b6da0b6895e",
       "kind": "copied"
     },
     {
       "path": "blog/index.html",
-      "bytes": 417,
-      "sha256": "db2486b6c23200ac99d3f1c73dc53b8ccc70d9240dc508b16b3962f0fff216ce",
+      "bytes": 607,
+      "sha256": "02e3d61bb2249144538a059cf69290c96dd6274061821b344784bf0566d57433",
       "kind": "copied"
     },
     {
@@ -57,8 +57,8 @@
     },
     {
       "path": "css/analytics.css",
-      "bytes": 2458,
-      "sha256": "ae29fe23a2b449dfc64c262e2a87b98c005159fa88eb0cf8a2cec1d23d804e75",
+      "bytes": 2450,
+      "sha256": "832a88b1e520d62181a5029d09a7a424a2f58c1ab38ed5787056235f669d0b68",
       "kind": "copied"
     },
     {
@@ -75,14 +75,14 @@
     },
     {
       "path": "css/blog.css",
-      "bytes": 9305,
-      "sha256": "8c55a7b1c903d92e8861c727d262f9338a5314980f964a146b562b66d98b0ddb",
+      "bytes": 9413,
+      "sha256": "a40828d4ba6195f559ee47b23173351cbf416c1168deaef8deb433d985a7cfff",
       "kind": "copied"
     },
     {
       "path": "css/compact-content.css",
-      "bytes": 29105,
-      "sha256": "555ce621d8778af6b920d02a4815747ca977c6c38fa8c928383c2e6a6c0e1238",
+      "bytes": 29341,
+      "sha256": "1b56f09a7178a2175cca022d98345d31996a583b4ea4e49ec2e260ff123c3670",
       "kind": "copied"
     },
     {
@@ -99,14 +99,14 @@
     },
     {
       "path": "css/drive-cover.css",
-      "bytes": 17532,
-      "sha256": "b463ad10fcc2dc73de1392deae648bc3eb42db79ce7e4136e5cea7f191c92fb2",
+      "bytes": 19067,
+      "sha256": "e1105a17468c9a41091fd828275e067c42b76734433126ccebf4a41ab6cd13a3",
       "kind": "copied"
     },
     {
       "path": "css/fleet-showroom.css",
-      "bytes": 14617,
-      "sha256": "07ad26c6120ed6f38d20c219f9ab43bad929384e1e70070b8e52db9295ed0c3a",
+      "bytes": 14594,
+      "sha256": "57b026fe60056895c8cef679de9161e08814f5a302285be5c5ea8c00b6658926",
       "kind": "copied"
     },
     {
@@ -129,8 +129,8 @@
     },
     {
       "path": "css/legacy.css",
-      "bytes": 5532,
-      "sha256": "98f2128578a84c79eace82eb93e9e264e9dcfdefc5146ae8b09dc4e3eed6c55d",
+      "bytes": 5650,
+      "sha256": "0b7804008fbdd415f9e920ec973e52a4eed33f7d8ce416ecabc311ba8d0a5062",
       "kind": "copied"
     },
     {
@@ -153,8 +153,8 @@
     },
     {
       "path": "css/redesign.css",
-      "bytes": 9620,
-      "sha256": "8b9068846f2b9be4a2099a1d4839cf63af8e694e906a6a43cccc084423abd889",
+      "bytes": 10191,
+      "sha256": "efeeb3bf51ce487fa4394992e061a4d0c06095b3bfad0d292d257d399a707eae",
       "kind": "copied"
     },
     {
@@ -183,8 +183,8 @@
     },
     {
       "path": "css/tokens.css",
-      "bytes": 7395,
-      "sha256": "ac18898ac60f5e35e15f1da9c6aeaa62302b90f23981c0a4a254c016345bbba1",
+      "bytes": 7396,
+      "sha256": "a16435fbd11fc17beabbc129efea61361d3a84e0a78f927f677e2da157faa579",
       "kind": "copied"
     },
     {
@@ -207,38 +207,38 @@
     },
     {
       "path": "i18n/sr/atlas.json",
-      "bytes": 796,
-      "sha256": "9e152360f1a50b1cbf9a241632c26e09660d51ff4fe311fb41876612f3eba804",
+      "bytes": 792,
+      "sha256": "00bad0a7dcca4b82774a965472b71208d2cac5e736628a93467949cfcce329eb",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/common.json",
-      "bytes": 2263,
-      "sha256": "1555b1882125e0c55d5158c598d21faa2015569eb8bcfb54c10207ec5523fd21",
+      "bytes": 2226,
+      "sha256": "4bf10fe6daa8c44385922f166572b0217cb50785e038166c7d6ab856c9632b6d",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/contact.json",
-      "bytes": 3294,
-      "sha256": "9e3e7e1b11c9efe9520cfbec2f65d2ec1ed01bf3807273e100b3ed0db92fce85",
+      "bytes": 3278,
+      "sha256": "9b3515c2a3d5b43b58e1b528ca8b9a0096eb3d4964e937357ec886a634313446",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/cover.json",
-      "bytes": 3213,
-      "sha256": "e96cec60fdc563254aa76bb9d0c43c1785493af349ea87c5a2b17e240934892d",
+      "bytes": 3193,
+      "sha256": "1e7312a7456a78ad7b1d3ec7c94992281069325edce173fd408fb51c04421c4f",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/fleet.json",
-      "bytes": 2571,
-      "sha256": "f229ebf41f60ca1c943785855c27b1fe4e53c9097029810995f63a2f554408e3",
+      "bytes": 2602,
+      "sha256": "90be254486961eed02972f76d163419408a32299545a997d5f1ea32eba3a47fc",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/footer.json",
-      "bytes": 572,
-      "sha256": "58a859b975f242a29d80e2e5cff4c0e27969bd94d0a747adcfb706ef3dcece70",
+      "bytes": 555,
+      "sha256": "c7393ab78ffbf878e2da51e64653292d00c8938837fd82ac0722ebe855de2e2b",
       "kind": "copied"
     },
     {
@@ -255,26 +255,26 @@
     },
     {
       "path": "i18n/sr/price.json",
-      "bytes": 2143,
-      "sha256": "90442acd3dde57d3b6f11b8e2c86659d3ba0ae52c13320ba9feb6678159f96ac",
+      "bytes": 2142,
+      "sha256": "a7062c926c6e5e3ab0f5bbf77849203db6661120469bebba876ff8540e2851e1",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/reel.json",
-      "bytes": 556,
-      "sha256": "1c5c26f3f188541049eb81a95b229fa9526508f3c54e74abd3d32c0a80744aee",
+      "bytes": 553,
+      "sha256": "796a1c04331308096db9e2dbded9b1afa5bf689fe4e6199644bfc68a78ddb7de",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/rental-info.json",
-      "bytes": 2843,
-      "sha256": "a8d957c34673425d9aea50582f754157ab866f2a9105cba90cbf0347ad08825f",
+      "bytes": 2831,
+      "sha256": "b27ec8db1a83d4acdc89b2acc2b00c91e06f2e88c48bfd1f093919d291383fe5",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/route.json",
-      "bytes": 1103,
-      "sha256": "99862fa0ce1a115c20e73ff6beb1a55338f5bc27e61e6c5b7c8b23802283df83",
+      "bytes": 1090,
+      "sha256": "fcbaf1095159ffd3752d95f05935dd6aeb3aebd07067409b82c99c94513bbcf0",
       "kind": "copied"
     },
     {
@@ -285,14 +285,14 @@
     },
     {
       "path": "i18n/sr/terms.json",
-      "bytes": 2404,
-      "sha256": "ccd13cf3ef09101f17da417f4ca00ed2d3927b67b3103affa4c90f40ac2cebc3",
+      "bytes": 2403,
+      "sha256": "dc03a6b7169bf5524d8130f2e835ddc91a36df1a1f145ac84d57ca5e84054460",
       "kind": "copied"
     },
     {
       "path": "index.html",
-      "bytes": 4750,
-      "sha256": "ec1cb9112e6c8fc0038bcf36a78a97f7408d1e2996c657c0d677fd6471189c21",
+      "bytes": 4783,
+      "sha256": "0966ed0ae643add35a4fb45cdfb60d95872947d6c930eb8151a4e31ef39b655d",
       "kind": "copied"
     },
     {
@@ -321,14 +321,14 @@
     },
     {
       "path": "js/cover.js",
-      "bytes": 8646,
-      "sha256": "f305c1317e4b62d67f425e551f82842cefec9881adbfda3523261962e3ff375a",
+      "bytes": 10839,
+      "sha256": "40e2be9f294d91ad717a337fa4d67dca942168cec9a899596ecf10be5930481a",
       "kind": "copied"
     },
     {
       "path": "js/fleet.js",
-      "bytes": 63783,
-      "sha256": "499c4710db146049c0a0d877dfa417b67e1d929cf7dadc11319d2284c84528d5",
+      "bytes": 63818,
+      "sha256": "9839f2549c49da66f35475a40a6ae67496462654424b58ec33c366a25adddfba",
       "kind": "copied"
     },
     {
@@ -363,8 +363,8 @@
     },
     {
       "path": "js/lib/common-en.js",
-      "bytes": 2513,
-      "sha256": "b4116aa1a5e8c769fbf91caba34c3daf89fc8836fe59f6b831f541ba602e85da",
+      "bytes": 2508,
+      "sha256": "2d1214746142b38d296edcaa1234ea9d1aa16b44d2d4883960467fe9a5b57410",
       "kind": "copied"
     },
     {
@@ -375,8 +375,8 @@
     },
     {
       "path": "js/lib/drive-scene.js",
-      "bytes": 26086,
-      "sha256": "c7e0f36c9268d3b8d17a3a409e938cb8c114abd9a77dada8a3c9aa2cdb13cc1e",
+      "bytes": 27302,
+      "sha256": "6e1d3d483ac690bfb0c00aae45eacb7e6fd84918c927285e40a136dd45f506d4",
       "kind": "copied"
     },
     {
@@ -471,8 +471,8 @@
     },
     {
       "path": "js/price.js",
-      "bytes": 14160,
-      "sha256": "5ef2ee397aff8b7302d573388000d622b91c0286df39d4b49c8272965f0f6a39",
+      "bytes": 14167,
+      "sha256": "be8998e631b3630c94500a9f0b8023a1deaa0d9636609e1c17b7de4e54061447",
       "kind": "copied"
     },
     {
@@ -513,14 +513,14 @@
     },
     {
       "path": "legacy/copy.mjs",
-      "bytes": 21889,
-      "sha256": "32f981fbe9194c669b3a62215fe75722347cf9dbfb1ba36dd14d7fa451719ed8",
+      "bytes": 21853,
+      "sha256": "392a548b11e0147083221873af26ba3d93cb04d32ab04765eeaf52e9a41e1c4e",
       "kind": "copied"
     },
     {
       "path": "legacy/index.html",
-      "bytes": 426,
-      "sha256": "9083192f3a1af3ddc5569da8bcb5e4cd0d992f4cc1c24f9c7722f4d4e1f8b34d",
+      "bytes": 616,
+      "sha256": "a42b4aaa0d7c8139713ade1e238f3ea434a71cc7780fda61c62c669c75cc139f",
       "kind": "copied"
     },
     {
@@ -579,8 +579,8 @@
     },
     {
       "path": "public/assets/img/apple-touch-icon.png",
-      "bytes": 6699,
-      "sha256": "0feb07d168bfd6b2ab17ec9dc346291cccc552171323d2476a2b6410d6954290",
+      "bytes": 7233,
+      "sha256": "0abfa886605f7b2e5f23df4f6d87748f2640b4a6f8525d2c23b19b9e2267d964",
       "kind": "copied"
     },
     {
@@ -603,26 +603,26 @@
     },
     {
       "path": "public/assets/img/favicon-16.png",
-      "bytes": 483,
-      "sha256": "4c8e91e2f5d0840872d3f2c3da13b35504690578ed8edbcb594a3eadbd58fed5",
+      "bytes": 404,
+      "sha256": "750b885f1420dcdbce4e2672b096e60f956b59037f42f9fb93b9171393d40747",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/favicon-32.png",
-      "bytes": 1023,
-      "sha256": "2e8bc8cf14e72c9676517e3432b6ec839b26125d9379137b592d4dcbee6f1b0e",
+      "bytes": 812,
+      "sha256": "e13c0affe9fec81968b2b1a06228994f7d6f1de45c67e5c17ae305dafb354558",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/favicon-48.png",
-      "bytes": 1708,
-      "sha256": "7b8671ac56f85514ecb0603af9d8c2c1e79cd2d66d5018cdb931407ea09ffe70",
+      "bytes": 1268,
+      "sha256": "e08f13c75ee673a5a8e21e1ecaee7f659ee55e9aafb1ec76d82eeaca2bb96427",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/favicon.ico",
-      "bytes": 4401,
-      "sha256": "93afccbdc709217a0c1f02820938acaeb24119d2cb73bf768e61429f112ae17f",
+      "bytes": 2637,
+      "sha256": "2897504f61c59782db62dfecb330b42a4ef6e4d1f0b455dcd42c98153844e834",
       "kind": "copied"
     },
     {
@@ -1659,20 +1659,20 @@
     },
     {
       "path": "public/assets/img/icon-192.png",
-      "bytes": 9657,
-      "sha256": "3b96f9ca94bb58800c86e64e42d754cff9d609d73a9a3a6ef7f8a410fbc58810",
+      "bytes": 5886,
+      "sha256": "02fbc9544be975f16fcd086a12c7b16a25a7c6e4c293ef87329103085e72fe90",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/icon-512.png",
-      "bytes": 28085,
-      "sha256": "328d1bec44af11f6049fda4a331e8f2da57605fe11035bf379e6b8ddba2bb55c",
+      "bytes": 17527,
+      "sha256": "54187c702fd74e7de136ceebd4fd402ddd72b254440e88a8b1a788c2ed210aa0",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/icon-maskable-512.png",
-      "bytes": 19763,
-      "sha256": "e2e8d0c2872243bb59c142587aecb2f45f545640a4b82a4a0d93026b41a49f4c",
+      "bytes": 15749,
+      "sha256": "abddf3ac3c368838b46960d3e28d39aebb818057ef44fcbeeed7b2f372f40a40",
       "kind": "copied"
     },
     {
@@ -1701,8 +1701,8 @@
     },
     {
       "path": "public/favicon.svg",
-      "bytes": 1581,
-      "sha256": "70da4cf84cfcb30f19032a7cb6f9ae9197438f01ac4f77acaf7a7339c63ce9d3",
+      "bytes": 1473,
+      "sha256": "f14d5328a5c2489377ffa474d125dbed1c399a3713653217f5650493a79f39ea",
       "kind": "copied"
     },
     {
@@ -1737,32 +1737,32 @@
     },
     {
       "path": "sections/atlas.html",
-      "bytes": 6038,
-      "sha256": "6921cb5216512701390839ffc16f1c199095a75dac29c6f58f7d86fdab7bbdfe",
+      "bytes": 6033,
+      "sha256": "14a061691ca7532ec69040258bc67987d516532b0357c3fdf613479927524e26",
       "kind": "copied"
     },
     {
       "path": "sections/contact.html",
-      "bytes": 17725,
-      "sha256": "e0e67a9cf977268373606e7a130494958228d6a34f3ab5aeb8f03dc671752292",
+      "bytes": 17721,
+      "sha256": "562aa91920db809bae884c182f7952f76eda9853065cf0d9f4106141a4196120",
       "kind": "copied"
     },
     {
       "path": "sections/cover.html",
-      "bytes": 9135,
-      "sha256": "cf5dc131749def584306bca09245256acc5cb9667a1c4e36241fe23219e84709",
+      "bytes": 9115,
+      "sha256": "858acd826298939a622756ffe2619c5cfa0da2c56ed4a6c984f33a4db6d27a50",
       "kind": "copied"
     },
     {
       "path": "sections/fleet.html",
-      "bytes": 2837,
-      "sha256": "7dcbe6a45ea54dc2bbaf5c15465b8e22413dcf044442fe4e37f48d578649e615",
+      "bytes": 2809,
+      "sha256": "be6da738aa7ab12d529a23a9980b080966c22c212e52f87efcb01d158c4c3dae",
       "kind": "copied"
     },
     {
       "path": "sections/footer.html",
-      "bytes": 2887,
-      "sha256": "c2568252bc29017c1dec3a7a750acaee569429455c2ffd63528cc379ab28a5b5",
+      "bytes": 2871,
+      "sha256": "d2b37a80bc894de2b0bd6c4bdf0eaf0ff6a96cc567a2c2de815f0fe288ba6b6f",
       "kind": "copied"
     },
     {
@@ -1779,26 +1779,26 @@
     },
     {
       "path": "sections/price.html",
-      "bytes": 11428,
-      "sha256": "244ee6f8a021d924fd1863813f2111dab9bdb0edf1400f31586d370de6c71a75",
+      "bytes": 11433,
+      "sha256": "d79fb660ce4907496a182c080dc2e59dd62e88b606262a969c586866a225b118",
       "kind": "copied"
     },
     {
       "path": "sections/reel.html",
-      "bytes": 1347,
-      "sha256": "e058abcb15fd78a3662174f67f821fe7907b1ac92f2e80045d1bbcbaf50d47da",
+      "bytes": 1345,
+      "sha256": "40143ebeece0471734ad804ca313b49e91fb26b9bd04539e00b7e1882c5c8a6a",
       "kind": "copied"
     },
     {
       "path": "sections/rental-info.html",
-      "bytes": 5377,
-      "sha256": "973362c2b1a25abc3392c2f7f1f86b0b5d38e9997cc77ab35e9e2682ff7f72c8",
+      "bytes": 5363,
+      "sha256": "c82d5dca6b251440c99812580dfdd56c491ba8ca185487a941a25bfa2431ac42",
       "kind": "copied"
     },
     {
       "path": "sections/route.html",
-      "bytes": 7601,
-      "sha256": "6a8ebf096f55db36a9999cc07546f2472ed8c8cbafe7986a76c7e26bddbc2b5e",
+      "bytes": 7589,
+      "sha256": "6317d54745dfcf13bfc658de8feb56cdc6f58b81f7c501b4ac92d15bc1f3c931",
       "kind": "copied"
     },
     {
@@ -1809,8 +1809,8 @@
     },
     {
       "path": "sections/terms.html",
-      "bytes": 5824,
-      "sha256": "82f8604bb31502e2b47579d80cb223328f1ad41280ce9ffc0c60ea11cbf4a5d2",
+      "bytes": 5823,
+      "sha256": "00aa8c3ab857fd10541193d0fedbf3a0b2ef5721c6ae578be5296ffab61694a8",
       "kind": "copied"
     },
     {

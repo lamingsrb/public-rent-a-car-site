@@ -30,9 +30,9 @@ export async function mountDriveScene(host, options = {}) {
   let travelDistance = 0, carScreenBounds = null, plateScreenBounds = []
   let renderer, resizeObserver, intersectionObserver, environment
   const scene = new Scene()
-  scene.background = new Color(0x0b1320)
-  scene.fog = new FogExp2(0x0b1320, 0.032)
-  const camera = new PerspectiveCamera(34, 1, 0.1, 180)
+  scene.background = new Color(0xffffff)
+  scene.fog = new FogExp2(0xffffff, 0.032)
+  const camera = new PerspectiveCamera(28, 1, 0.1, 180)
   const car = new Group(), world = new Group(), route = new Group()
   scene.add(world, car, route)
   function fallback(reason) {
@@ -62,17 +62,17 @@ export async function mountDriveScene(host, options = {}) {
     room.dispose()
   }
   makeEnvironment()
-  const ambient = new HemisphereLight(0xd8e7ff, 0x11151b, 2.0)
-  const key = new DirectionalLight(0xf5f2ec, 3.5); key.position.set(4, 6, 4)
-  const rim = new DirectionalLight(0x8fb9f2, 2.7); rim.position.set(-4, 4, -5)
-  const warm = new DirectionalLight(0xffc09a, 1.7); warm.position.set(8, 3, -3)
+  const ambient = new HemisphereLight(0xffffff, 0xc7cbd0, 1.7)
+  const key = new DirectionalLight(0xffffff, 2.7); key.position.set(4, 6, 4)
+  const rim = new DirectionalLight(0xdce4ef, 1.8); rim.position.set(-4, 4, -5)
+  const warm = new DirectionalLight(0xfff5f0, .8); warm.position.set(8, 3, -3)
   scene.add(ambient, key, rim, warm)
   const add = (geometry, material, parent, position) => {
     const mesh = new Mesh(geometry, material)
     if (position) mesh.position.set(...position)
     parent.add(mesh); return mesh
   }
-  const floorMaterial = new MeshStandardMaterial({ color: 0x060c14, roughness: 0.94, metalness: 0.04 })
+  const floorMaterial = new MeshStandardMaterial({ color: 0xf6f7f8, roughness: 0.94, metalness: 0.04 })
   const floor = add(new PlaneGeometry(180, 180), floorMaterial, world, [10, -0.018, 0])
   floor.rotation.x = -Math.PI / 2
   const shadowCanvas = document.createElement('canvas')
@@ -84,7 +84,7 @@ export async function mountDriveScene(host, options = {}) {
   gradient.addColorStop(1, 'rgba(0,0,0,0)')
   context.fillStyle = gradient; context.fillRect(0, 0, 128, 128)
   const shadowTexture = new CanvasTexture(shadowCanvas)
-  const shadow = add(new PlaneGeometry(5.6, 3.25), new MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: .88 }), world, [0, .029, 0])
+  const shadow = add(new PlaneGeometry(5.6, 3.25), new MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: .24 }), world, [0, .029, 0])
   shadow.rotation.x = -Math.PI / 2
   shadow.renderOrder = 2
   // This continuous ribbon and its architecture are abstract world geometry,
@@ -111,11 +111,12 @@ export async function mountDriveScene(host, options = {}) {
   const roadGeometry = new BufferGeometry()
   roadGeometry.setAttribute('position', new Float32BufferAttribute(roadVertices, 3))
   roadGeometry.setIndex(roadIndices); roadGeometry.computeVertexNormals()
-  const roadMaterial = new MeshStandardMaterial({ color: 0x0b1520, roughness: .92, metalness: .04, side: DoubleSide, transparent: true, opacity: 0 })
+  const roadMaterial = new MeshStandardMaterial({ color: 0xe7ebee, roughness: .92, metalness: .04, side: DoubleSide, transparent: true, opacity: 0 })
   add(roadGeometry, roadMaterial, route)
-  const coral = new MeshBasicMaterial({ color: 0xff815e, transparent: true, opacity: 0, toneMapped: false })
-  const blue = new MeshStandardMaterial({ color: 0x405367, roughness: .5, metalness: .55, transparent: true, opacity: 0 })
-  const dashMaterial = new MeshBasicMaterial({ color: 0x8ea1b2, transparent: true, opacity: 0 })
+  const coral = new MeshBasicMaterial({ color: 0xc63232, transparent: true, opacity: 0, toneMapped: false })
+  const gateCoral = coral.clone()
+  const blue = new MeshStandardMaterial({ color: 0xbac4cd, roughness: .65, metalness: .2, transparent: true, opacity: 0 })
+  const dashMaterial = new MeshBasicMaterial({ color: 0x697983, transparent: true, opacity: 0 })
   for (const points of edgePoints) add(new TubeGeometry(new CatmullRomCurve3(points), 160, .018, 5, false), coral, route)
   const dashGeometries = []
   for (let i = 2; i < 40; i++) {
@@ -133,17 +134,17 @@ export async function mountDriveScene(host, options = {}) {
     temp.position.copy(point); temp.rotation.y = Math.atan2(-tangent.z, tangent.x)
     for (const sign of [-1, 1]) add(new BoxGeometry(.11, 3.1, .11), blue, temp, [0, 1.55, sign * 2.55])
     add(new BoxGeometry(.11, .11, 5.2), blue, temp, [0, 3.1, 0])
-    add(new BoxGeometry(.018, 3.04, .025), coral, temp, [-.065, 1.56, 2.49])
-    add(new BoxGeometry(.018, .025, 5.0), coral, temp, [-.065, 3.03, 0])
+    add(new BoxGeometry(.018, 3.04, .025), gateCoral, temp, [-.065, 1.56, 2.49])
+    add(new BoxGeometry(.018, .025, 5.0), gateCoral, temp, [-.065, 3.03, 0])
     temp.updateMatrixWorld(true)
     temp.traverse(object => {
       if (!object.isMesh) return
       const geometry = object.geometry.clone().applyMatrix4(object.matrixWorld)
-      ;(object.material === coral ? lightGeometries : structureGeometries).push(geometry)
+      ;(object.material === gateCoral ? lightGeometries : structureGeometries).push(geometry)
       object.geometry.dispose()
     })
   }
-  for (const [geometries, material] of [[structureGeometries, blue], [lightGeometries, coral]]) {
+  for (const [geometries, material] of [[structureGeometries, blue], [lightGeometries, gateCoral]]) {
     add(mergeGeometries(geometries), material, route); geometries.forEach(g => g.dispose())
   }
   let gltf
@@ -151,6 +152,21 @@ export async function mountDriveScene(host, options = {}) {
   catch (error) { fallback('model-load-failed'); dispose(); throw error }
   const model = gltf.scene
   model.updateMatrixWorld(true)
+  // The source contains two identical rear bumper/glass groups. Rendering both
+  // coplanar copies makes their rear surfaces fight for the same depth value.
+  // Suppress exact duplicates at runtime; source vertices, UVs and asset stay intact.
+  const sourceMeshes = gltf.parser.json.meshes
+  const seenMeshes = new Set()
+  let duplicateMeshes = 0
+  model.traverse(object => {
+    if (!object.isMesh) return
+    const association = gltf.parser.associations.get(object)
+    const primitive = sourceMeshes[association?.meshes]?.primitives[association?.primitives]
+    if (!primitive) return
+    const fingerprint = JSON.stringify(primitive) + '|' + object.matrixWorld.elements.join(',')
+    if (seenMeshes.has(fingerprint)) { object.visible = false; duplicateMeshes++ }
+    else seenMeshes.add(fingerprint)
+  })
   const originalBox = new Box3().setFromObject(model)
   const size = originalBox.getSize(new Vector3()), center = originalBox.getCenter(new Vector3())
   model.position.x -= center.x; model.position.y -= originalBox.min.y; model.position.z -= center.z
@@ -170,7 +186,7 @@ export async function mountDriveScene(host, options = {}) {
       if (materials.has(material)) continue
       materials.add(material)
       if (material.name === 'primary') {
-        material.color.set(0xb6bec4); material.metalness = .73; material.roughness = .23; material.envMapIntensity = 1.1
+        material.color.set(0xb6bec4); material.metalness = .58; material.roughness = .32; material.envMapIntensity = 1.0
       } else if (/glass/.test(material.name) && material.transparent) {
         material.color.set(0x24313a); material.roughness = .10; material.metalness = .08
         material.opacity = Math.max(.32, material.opacity); material.depthWrite = false; material.envMapIntensity = .8
@@ -250,9 +266,11 @@ export async function mountDriveScene(host, options = {}) {
     { p: .49, eye: [6.3, 4.2, 8.6], target: [2, .75, -.15], detail: .2, road: 1 },
     { p: .55, eye: [9, 6.7, 9.3], target: [3.7, .65, -.35], detail: 0, road: 1 },
     { p: .70, eye: [9, 6.7, 9.3], target: [3.7, .65, -.35], detail: 0, road: 1 },
-    { p: .80, eye: [-3, 3.4, 7.5], target: [2.2, .7, -.2], detail: 0, road: 1 },
-    { p: .85, eye: [-5.3, 2.2, 4.8], target: [.8, .75, -.2], detail: 0, road: 1 },
-    { p: 1, eye: [-6.7, 2.3, 4.5], target: [1.2, .8, -.25], detail: 0, road: 1 },
+    // Keep the low-poly source's faceted rear out of the final showcase angle.
+    // A level side/front view preserves the journey without altering its geometry.
+    { p: .80, eye: [6.5, 3, 10], target: [.2, .8, 0], detail: 0, road: 1 },
+    { p: .85, eye: [5.2, 2.4, 10.8], target: [0, .78, 0], detail: 0, road: 1 },
+    { p: 1, eye: [5, 2.35, 11], target: [0, .78, 0], detail: 0, road: 1 },
   ]
   function poseAt(p) {
     let index = 0
@@ -263,7 +281,7 @@ export async function mountDriveScene(host, options = {}) {
   }
   const target = new Vector3(), projectionPoint = new Vector3()
   const worldUp = new Vector3(0, 1, 0), travelPoint = new Vector3(), travelTangent = new Vector3()
-  const baseBackground = new Color(0x0b1320), roadBackground = new Color(0x172b3d)
+  const baseBackground = new Color(0xffffff), roadBackground = new Color(0xf6f7f8)
   function applyPose() {
     const pose = poseAt(progress)
     travelDistance = driveTravelDistance(progress)
@@ -320,11 +338,14 @@ export async function mountDriveScene(host, options = {}) {
       const position = plate.object.getWorldPosition(new Vector3())
       return { end: plate.end, ...screenBox(points, plate.object.matrixWorld), facingCamera: normal.dot(camera.position.clone().sub(position)) > 0 }
     })
-    roadMaterial.opacity = pose.road * .96; coral.opacity = pose.road * .9; blue.opacity = pose.road * .72; dashMaterial.opacity = pose.road * .3
+    roadMaterial.opacity = pose.road * .96; coral.opacity = pose.road * .9; dashMaterial.opacity = pose.road * .3
+    // Road edges continue to carry the journey; portals yield a clear final car view.
+    const gates = 1 - smooth(.72, .84, progress)
+    blue.opacity = pose.road * .72 * gates; gateCoral.opacity = pose.road * .9 * gates
     route.visible = pose.road > .001
     const opening = smooth(.78, 1, progress)
     scene.background.copy(baseBackground).lerp(roadBackground, opening); scene.fog.color.copy(scene.background); scene.fog.density = .032 - .012 * pose.road
-    warm.intensity = 1.7 + opening * 1.4; rim.intensity = 2.7 - opening * .6; key.intensity = 3.5 + opening * .6
+    warm.intensity = .8 + opening * .3; rim.intensity = 1.8 - opening * .2; key.intensity = 2.7 + opening * .3
     canvas.dataset.progress = progress.toFixed(4); canvas.dataset.chapter = String(progress < .19 ? 1 : progress < .49 ? 2 : progress < .80 ? 3 : 4)
     canvas.dataset.camera = camera.position.toArray().map(v => v.toFixed(3)).join(',')
     return [...camera.position.toArray(), ...target.toArray(), camera.zoom, ...car.position.toArray(), car.rotation.y, pose.road, opening, width, height, view].join('|')
@@ -407,7 +428,7 @@ export async function mountDriveScene(host, options = {}) {
         rendered, running: !!frame, inView, visible, lost, view, dpr: renderer.getPixelRatio(),
         calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, lastRenderMs: Math.round(lastRenderMs * 100) / 100,
         car: car.position.toArray().map(n => +n.toFixed(4)), lens: +camera.zoom.toFixed(4),
-        wheels: wheels.length, wheelRoll: +(wheels[0]?.object.rotation.x || 0).toFixed(4),
+        wheels: wheels.length, wheelRoll: +(wheels[0]?.object.rotation.x || 0).toFixed(4), duplicateMeshes,
         plateText, BGplateCount: plates.length, plateScreenBounds, carScreenBounds,
         travelDistance: +travelDistance.toFixed(4), journeyStart: DRIVE_JOURNEY.start, journeyEnd: DRIVE_JOURNEY.end }
     },

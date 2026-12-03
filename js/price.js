@@ -26,7 +26,7 @@ const pad = (n) => String(n).padStart(2, '0')
 function carsText(n) {
   const sr = currentLang() === 'sr'
   const one = sr ? n % 10 === 1 && n % 100 !== 11 : n === 1
-  return one ? trf('price.carsOne', { n }, '{n} car') : trf('price.carsCount', { n }, '{n} cars')
+  return one ? trf('price.carsOne', { n }, 'Models: {n}') : trf('price.carsCount', { n }, 'Models: {n}')
 }
 
 function cheapestOf(group) {

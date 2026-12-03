@@ -4,8 +4,8 @@
   --ink: #121722;
   --ink-2: #41454e;
   --ink-3: #565961;
-  --paper: #f7f5f1;
-  --accent: #ff7049;
+  --paper: #ffffff;
+  --accent: #c63232;
   --catalog-night: #0c111c;
   --catalog-rule: #dcd9d2;
   --maxw: 1180px;
@@ -13,9 +13,9 @@
 
 .catalog-header,
 .catalog-footer {
-  color: #f7f5f1;
+  color: #ffffff;
   background: var(--catalog-night);
-  --focus: #f7f5f1;
+  --focus: #ffffff;
   --focus-halo: var(--catalog-night);
 }
 
@@ -117,3 +117,6 @@
   .catalog-brand { font-size: .9375rem; }
   .catalog-vehicle__image { aspect-ratio: 16 / 11; }
 }
+
+/* The browser icon is black; the header lockup sits on a dark surface. */
+.catalog-brand img { filter: invert(1); }

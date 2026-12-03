@@ -261,7 +261,8 @@
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--blog-radius);
-  background: var(--night);
+  background: var(--card);
+  border: 1px solid var(--blog-rule);
   box-shadow: var(--shadow-2);
 }
 
@@ -271,18 +272,18 @@
   min-width: 0;
   gap: .85rem;
   padding: clamp(1.25rem, 3.8vw, 3.5rem);
-  background: linear-gradient(145deg, var(--night-deep) 12%, var(--night-2));
+  background: var(--card);
 }
 
-.blog-article__intro h1 { color: var(--fg); font-size: clamp(1.875rem, 1.05rem + 2.55vw, 3.75rem); }
-.blog-article__intro .lead { color: var(--fg-2); overflow-wrap: anywhere; }
+.blog-article__intro h1 { color: var(--ink); font-size: clamp(1.875rem, 1.05rem + 2.55vw, 3.75rem); }
+.blog-article__intro .lead { color: var(--ink-2); overflow-wrap: anywhere; }
 .blog-article__image { aspect-ratio: 16 / 10; }
 
 .blog-article__dates {
   display: flex;
   flex-wrap: wrap;
   gap: .25rem 1rem;
-  color: var(--peach);
+  color: var(--accent-ink);
 }
 
 .blog-article__layout {
@@ -405,3 +406,6 @@
 @media (max-width: 610px) {
   .blog-list__posts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The browser icon is black; the header lockup sits on a dark surface. */
+.blog-brand img { filter: invert(1); }
