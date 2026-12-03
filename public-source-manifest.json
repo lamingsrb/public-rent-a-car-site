@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "14e4fb7e2eec4638bbf6a6dd60c23456c541f21c",
+  "sourceRevision": "6c5a3b45efadfd3c58957324adb270b5cfef974d",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "e023b2e4569d1d3062ed1f79ac15eaabb5fff3af0559d50c3cad99d05b5f5364",
+  "contentSHA256": "69c75c1ecd523447914af3b3f74becf4f9954cf3967b706ca2b26b4c0b07e455",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -69,50 +69,50 @@
     },
     {
       "path": "css/base.css",
-      "bytes": 12013,
-      "sha256": "f120c4aaa8fd6d4f04f277fb93b47f0580fe115caab0559300c0d4ba98dfc003",
+      "bytes": 11946,
+      "sha256": "33a94ceb6dfff7c63061b5409a05d92fc181f2d69ac1cfe283559d48d62a9aed",
       "kind": "copied"
     },
     {
       "path": "css/blog.css",
-      "bytes": 9413,
-      "sha256": "a40828d4ba6195f559ee47b23173351cbf416c1168deaef8deb433d985a7cfff",
+      "bytes": 9521,
+      "sha256": "72bca590533ee6f01b66da06f746fd653476cd319dad287bd3c8e3614c819903",
       "kind": "copied"
     },
     {
       "path": "css/compact-content.css",
-      "bytes": 29341,
-      "sha256": "1b56f09a7178a2175cca022d98345d31996a583b4ea4e49ec2e260ff123c3670",
+      "bytes": 29091,
+      "sha256": "4737e9f7ee34ea991137af709a01c2f86cc065c1da1207ccae30631e9f1fb76d",
       "kind": "copied"
     },
     {
       "path": "css/contact.css",
-      "bytes": 15116,
-      "sha256": "1908677e51a6ded611715d39514dec6e18651e127345a085363cf5e54b0f1f8f",
+      "bytes": 15224,
+      "sha256": "db292a415aa76e9cabe8331af937155edf9d9cb5ce2d5c2170392c516299fc1a",
       "kind": "copied"
     },
     {
       "path": "css/cover.css",
-      "bytes": 18710,
-      "sha256": "f63045a0fcf57470b77a8b84388442228e6f7fbfac01fd0b82ab6a092bc3098d",
+      "bytes": 18543,
+      "sha256": "a973d5fab166e88d077ac05308e85508c2472aa2c5a608fac8a7bc383b539acc",
       "kind": "copied"
     },
     {
       "path": "css/drive-cover.css",
-      "bytes": 19067,
-      "sha256": "e1105a17468c9a41091fd828275e067c42b76734433126ccebf4a41ab6cd13a3",
+      "bytes": 18724,
+      "sha256": "83d3477e85310da8c7076022c3cf88188651ed41c0f1bc589b436f5252cf0440",
       "kind": "copied"
     },
     {
       "path": "css/fleet-showroom.css",
-      "bytes": 14594,
-      "sha256": "57b026fe60056895c8cef679de9161e08814f5a302285be5c5ea8c00b6658926",
+      "bytes": 14564,
+      "sha256": "a861026a57cae56e6b73c879e5fa9e235fd4f2389f95bf78ec31a1b3a63dffa2",
       "kind": "copied"
     },
     {
       "path": "css/fleet.css",
-      "bytes": 26767,
-      "sha256": "d44e0c19084b3ac11f36c688766a4f34b431dda648da804ef685282702ec4753",
+      "bytes": 27067,
+      "sha256": "3e44380b6f49fe855274ce235c4208c955b1527abb48b5d5918ce350e57bbb72",
       "kind": "copied"
     },
     {
@@ -129,14 +129,14 @@
     },
     {
       "path": "css/legacy.css",
-      "bytes": 5650,
-      "sha256": "0b7804008fbdd415f9e920ec973e52a4eed33f7d8ce416ecabc311ba8d0a5062",
+      "bytes": 5767,
+      "sha256": "0979f6635db906cea740e5536f4acaa351e7eec11dc660ce8292bb10db2ce4a3",
       "kind": "copied"
     },
     {
       "path": "css/nav.css",
-      "bytes": 7929,
-      "sha256": "36c88482a60766f6a5e565f535907b7614770d34fc60df439e4f130d3b08f6c8",
+      "bytes": 7827,
+      "sha256": "14865a08dbdbbf9e906cad951c763155ae38bea0b4ebe52856b888650e2e20bd",
       "kind": "copied"
     },
     {
@@ -147,14 +147,14 @@
     },
     {
       "path": "css/price.css",
-      "bytes": 13104,
-      "sha256": "7e59cb6bbefa570e89587882e36f59573d10672b18909b7d6d1f90fa0bb69590",
+      "bytes": 13095,
+      "sha256": "9081a380a1fa88e48ed165f587a48e8495e770a7782e1adc95d680960bea0883",
       "kind": "copied"
     },
     {
       "path": "css/redesign.css",
-      "bytes": 10191,
-      "sha256": "efeeb3bf51ce487fa4394992e061a4d0c06095b3bfad0d292d257d399a707eae",
+      "bytes": 10104,
+      "sha256": "c4d22559a84088f2573a7b09255ca2c55c92a0d5b4be3a54a8cfd832819cf710",
       "kind": "copied"
     },
     {
@@ -165,8 +165,8 @@
     },
     {
       "path": "css/route.css",
-      "bytes": 4297,
-      "sha256": "2c961f6dbbab6eca4acbe878ae278ed5285a7be6da43e7ec3c6268b4d2b88227",
+      "bytes": 4222,
+      "sha256": "b72b4a30e8db1587b5874ef6968f2c91460b66a0bf6aaf161235e7229ca82376",
       "kind": "copied"
     },
     {
@@ -183,8 +183,8 @@
     },
     {
       "path": "css/tokens.css",
-      "bytes": 7396,
-      "sha256": "a16435fbd11fc17beabbc129efea61361d3a84e0a78f927f677e2da157faa579",
+      "bytes": 7526,
+      "sha256": "2f547c8449a0f485e95d2a4378ea521a97fd95bc351995b6d05d246a3655b173",
       "kind": "copied"
     },
     {
@@ -321,8 +321,8 @@
     },
     {
       "path": "js/cover.js",
-      "bytes": 10839,
-      "sha256": "40e2be9f294d91ad717a337fa4d67dca942168cec9a899596ecf10be5930481a",
+      "bytes": 12285,
+      "sha256": "b2771002ce8aca2e596582f0fc233008d81a8a29d3a3c2fa0f6980038f062433",
       "kind": "copied"
     },
     {
@@ -375,8 +375,8 @@
     },
     {
       "path": "js/lib/drive-scene.js",
-      "bytes": 27302,
-      "sha256": "6e1d3d483ac690bfb0c00aae45eacb7e6fd84918c927285e40a136dd45f506d4",
+      "bytes": 35622,
+      "sha256": "465abf3abac4d483927553fac560ca960bf535e1e82b99978ccff960e9ac16f0",
       "kind": "copied"
     },
     {
@@ -1743,8 +1743,8 @@
     },
     {
       "path": "sections/contact.html",
-      "bytes": 17721,
-      "sha256": "562aa91920db809bae884c182f7952f76eda9853065cf0d9f4106141a4196120",
+      "bytes": 17719,
+      "sha256": "cf063e970c520a29ceba729c7348e9f5fbe04af935375aa6c9144d10908f448b",
       "kind": "copied"
     },
     {
@@ -1755,8 +1755,8 @@
     },
     {
       "path": "sections/fleet.html",
-      "bytes": 2809,
-      "sha256": "be6da738aa7ab12d529a23a9980b080966c22c212e52f87efcb01d158c4c3dae",
+      "bytes": 2807,
+      "sha256": "fa0e1a901ae2bf083c54e87791afa8d742d9e830b6ab80a63f7401758585613d",
       "kind": "copied"
     },
     {
