@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "fd2f3c43feacfada479970ea3b521995384b6246",
+  "sourceRevision": "675c752c9e2a840569043b618f1e67893e544f42",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "45b0ff05ba72c53843a08c8c6f4ade6691d4454a23d934c56b3ca489531d5a5b",
+  "contentSHA256": "e685b71aac7512ae2566efbb8314f9fde1e149e55f939bcc26f4c095a02841af",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -81,8 +81,8 @@
     },
     {
       "path": "css/compact-content.css",
-      "bytes": 30769,
-      "sha256": "e04e3a5dc544e2d079c515dd9371e843b209b4cbe972d775ebc8ddf0acd99e80",
+      "bytes": 32530,
+      "sha256": "19643691e3e4097b0aee05b1d9f989c7d45a1ca35ab171f4d6a5eedaf7909ccb",
       "kind": "copied"
     },
     {
@@ -99,8 +99,8 @@
     },
     {
       "path": "css/drive-cover.css",
-      "bytes": 18724,
-      "sha256": "83d3477e85310da8c7076022c3cf88188651ed41c0f1bc589b436f5252cf0440",
+      "bytes": 18830,
+      "sha256": "b2dae2569b597c3a1eb9119896acd3a48225c4a987ee40fa9a40f49286b0f70c",
       "kind": "copied"
     },
     {
@@ -111,8 +111,8 @@
     },
     {
       "path": "css/fleet.css",
-      "bytes": 27067,
-      "sha256": "3e44380b6f49fe855274ce235c4208c955b1527abb48b5d5918ce350e57bbb72",
+      "bytes": 27294,
+      "sha256": "60d92800c045bb3ad9384b32f05f06514d87cef6e6933a69d389872681ebb370",
       "kind": "copied"
     },
     {
@@ -123,8 +123,8 @@
     },
     {
       "path": "css/footer.css",
-      "bytes": 8463,
-      "sha256": "1168ca5860abf4d64a0cb34d5dbb23aebe75ed69fd70970a80f6265a74cdc178",
+      "bytes": 8712,
+      "sha256": "1652dfe90d8a006e5cc7716bf0e3b63e821a9ed0fc4d91f420b512ff05068fec",
       "kind": "copied"
     },
     {
@@ -429,8 +429,8 @@
     },
     {
       "path": "js/lib/toast.js",
-      "bytes": 3338,
-      "sha256": "fb47712edff988737c4f4b7e9ebd420b98552be8198f85a17dc0f4046050c3e8",
+      "bytes": 3373,
+      "sha256": "cb5dbc170665d41b1a9c0124c7921f9d0e2d9c6c39c17cb9cd7876188c366f86",
       "kind": "copied"
     },
     {
@@ -459,8 +459,8 @@
     },
     {
       "path": "js/nav.js",
-      "bytes": 8182,
-      "sha256": "de1bcd050cd6f8b0a1581a4d3547d657996b4f6750e8bdf5a50ede9adc458867",
+      "bytes": 8204,
+      "sha256": "f0349f5b85c408e8af5905d80256a2d02bdd36298eef5016b073afa1cebda6b7",
       "kind": "copied"
     },
     {
@@ -1761,8 +1761,8 @@
     },
     {
       "path": "sections/footer.html",
-      "bytes": 2871,
-      "sha256": "d2b37a80bc894de2b0bd6c4bdf0eaf0ff6a96cc567a2c2de815f0fe288ba6b6f",
+      "bytes": 2885,
+      "sha256": "10f42978d876bf9c9bfb44e66112c9e177326671d23a4c865e1a9eb25a5ad252",
       "kind": "copied"
     },
     {

@@ -123,6 +123,7 @@
 .compact-footer .footer__lockup { min-height:32px; }
 .compact-footer .footer__name { font-size:20px; }
 .compact-footer .footer__tagline { font-size:11px; }
+.compact-footer .footer__section-label { display: none; }
 .compact-footer .footer__nav { grid-column:2; grid-row:1; order:initial; }
 .compact-footer .footer__list { display:flex; flex-wrap:wrap; gap:16px; }
 .compact-footer .footer__link { min-height:44px; padding-block:5px; font-size:12px; }
@@ -201,15 +202,6 @@
   .compact-contact .contact__row .contact__ico,.compact-contact .contact__row .contact__arrow { display:none; }
   .compact-contact .contact__row-v { font-size:11px; }
   .compact-contact .contact__row-body { overflow-wrap:anywhere; }
-  .footer.compact-footer { padding-block:18px 10px; }
-  .compact-footer .footer__grid { grid-template-columns:1fr; gap:4px; }
-  .compact-footer .footer__brand,.compact-footer .footer__nav,.compact-footer .footer__reach,.compact-footer .footer__settings { grid-column:1; grid-row:auto; }
-  .compact-footer .footer__brand { grid-template-columns:none; grid-template-rows:none; }
-  .compact-footer .footer__settings { justify-content:flex-start; gap:7px; }
-  .compact-footer .footer__list { gap:24px; }
-  .compact-footer .footer__legal { padding-top:8px; margin-top:5px; gap:4px; }
-  .compact-footer .footer__note { flex-basis:100%; }
-  .compact-footer .footer__top { margin-left:0; }
 }
 @media(max-width:359px) {
   .compact-fleet .fleet__tile { height:94px; }
@@ -405,6 +397,81 @@
 .compact-footer .footer__langbtn[aria-pressed="true"] { background:var(--action-bg); color:var(--action-fg); }
 .compact-footer .footer__legal { border-color:#d6e7d521; }
 .compact-footer .footer__copy,.compact-footer .footer__note { color:#b3c8b9; }
+
+@media (max-width: 1023px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .footer.compact-footer {
+    padding-block: 22px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .compact-footer .footer__grid { row-gap: 16px; }
+  .compact-footer .footer__section-label {
+    display: block;
+    margin: 0;
+    color: var(--fg-2);
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .compact-footer .footer__col { gap: 6px; }
+  .compact-footer .footer__list,
+  .compact-footer .footer__reach {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .compact-footer .footer__reach .footer__section-label { grid-column: 1 / -1; }
+  .compact-footer .footer__link {
+    align-items: center;
+    width: 100%;
+    padding-inline: 10px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    font-size: .875rem;
+  }
+  .compact-footer .footer__settings {
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+  }
+  .compact-footer .site-footer-extra {
+    margin-top: 14px;
+    padding-block: 12px 8px;
+    border-top: 1px solid var(--line-dark);
+  }
+  .compact-footer .footer__copy,
+  .compact-footer .footer__note,
+  .compact-footer .footer__top { font-size: .75rem; }
+}
+
+@media (min-width: 701px) and (max-width: 1023px),
+       (min-width: 701px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .compact-footer .footer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .compact-footer .footer__list {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .compact-footer .footer__grid { grid-template-columns: minmax(0, 1fr); }
+  .compact-footer .footer__brand,
+  .compact-footer .footer__col { grid-column: 1; grid-row: auto; }
+  .compact-footer .footer__col { order: initial; }
+  .compact-footer .footer__legal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: center;
+  }
+  .compact-footer .footer__note { grid-column: 1 / -1; grid-row: 2; }
+  .compact-footer .footer__top { grid-column: 2; grid-row: 1; margin: 0; }
+}
+
+@media (max-width: 480px) {
+  .compact-contact .contact__composer .contact__field--wide { grid-column: 1 / -1; }
+}
 
 @media(max-width:700px) {
   .compact-fleet .fleet__intro { padding-left:0; }

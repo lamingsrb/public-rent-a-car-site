@@ -381,9 +381,13 @@ html:has(.fleet__dialog[open]) { scrollbar-gutter: stable; }
 }
 @media (max-width:700px) {
   .sec-fleet.is-grid.is-looping .fleet__track { --fleet-loop-gap:11px; grid-auto-columns:calc((100% - var(--fleet-loop-gap)) / 2); }
-  .sec-fleet.is-grid.is-looping .fleet__result { gap:8px; padding-block:9px; }
+  .sec-fleet.is-grid.is-looping .fleet__result { flex-wrap:wrap; gap:8px; padding-block:9px; }
   .sec-fleet.is-grid.is-looping .fleet__result>p:first-child { display:none; }
-  .sec-fleet.is-grid.is-looping .fleet__loop-controls { gap:4px; }
+  .sec-fleet.is-grid.is-looping .fleet__loop-controls { max-width:100%; margin-inline-start:auto; gap:4px; }
   .sec-fleet.is-grid.is-looping .fleet__loop-controls .fleet__loop-toggle { padding-inline:8px; font-size:10px; }
   .sec-fleet.is-grid.is-looping .fleet__loop-hint { font-size:9px; }
+}
+@media (max-width: 359px) {
+  .sec-fleet.is-grid.is-looping .fleet__loop-controls { flex-basis:100%; }
+  .sec-fleet.is-grid.is-looping .fleet__loop-toggle { flex:1; }
 }

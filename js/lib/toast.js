@@ -75,8 +75,10 @@ export function showCopyDialog(text, opts = {}) {
       ta.focus()
       ta.select()
       try {
-        document.execCommand('copy')
-      } catch {}
+        if (!document.execCommand('copy')) return
+      } catch {
+        return
+      }
     }
     copyBtn.textContent = tr('common.copyDone')
   })

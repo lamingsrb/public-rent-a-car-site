@@ -63,6 +63,9 @@
   max-height:100%;overflow-y:auto;overscroll-behavior-y:contain;
   scrollbar-width:thin;scrollbar-color:#87929b transparent;
 }
+@media (hover: none) and (pointer: coarse) {
+  .drive-stage .drive-act { overscroll-behavior-y: auto; }
+}
 .has-photo-story .drive-stage .drive-script { max-height:none; }
 .has-photo-story .drive-stage .drive-act { max-height:none;overflow:visible; }
 .drive-stage.is-copy-tight .drive-kicker { margin-bottom:8px; }

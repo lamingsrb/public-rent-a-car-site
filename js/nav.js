@@ -137,6 +137,7 @@ function openMenu() {
   menuOpen = true
   if (menuTween) menuTween.kill()
   menu.hidden = false
+  menu.scrollTop = 0
   burger.setAttribute('aria-expanded', 'true')
   showNav()
   lockScroll(true)

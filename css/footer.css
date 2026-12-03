@@ -129,6 +129,15 @@
 }
 .site-footer-details a:hover, .site-footer-details a:focus-visible { text-decoration-thickness: .14em; }
 
+@media (max-width: 1023px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .site-footer-details { align-items: flex-start; }
+  .site-footer-details a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 /* legal row */
 .footer__legal {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--s-3) var(--s-6); /* texts cluster left, Back to top goes right (2026-11-01) */
