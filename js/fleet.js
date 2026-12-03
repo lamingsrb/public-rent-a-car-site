@@ -1147,7 +1147,7 @@ function dialogHTML(v) {
     (slides.length > 1 ? `<div class="fleet__thumbs" role="group" aria-label="${esc(T('fleet.gallery'))}" data-thumbs>${slides.map((s, i) => thumbHTML(v, s, i)).join('')}</div>` : '') +
     `</div>` +
     `<div class="fleet__dlg-info">` +
-    `<p class="folio"><span class="folio__tick"></span><span>${esc(groupLabel(v.category.key))}${n ? ` · ${pad2(n)} / ${pad2(vehicles.length)}` : ''}</span></p>` +
+    `<p class="folio"><span class="folio__tick"></span><span>${esc(groupLabel(v.category.key))}${n ? ` · ${pad2(n)}` : ''}</span></p>` +
     `<h3 class="fleet__dlg-title" id="fleet-dlg-title" tabindex="-1">${esc(displayName(v))}</h3>` +
     (sub ? `<p class="fleet__dlg-sub">${esc(sub)}</p>` : '') +
     `<p class="fleet__dlg-price">${esc(priceLabel(v))}</p>` +
