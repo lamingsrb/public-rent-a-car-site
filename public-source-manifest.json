@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "6982a5e42b93aa674e789bcff0ffad2a90fe8a6c",
+  "sourceRevision": "682ff6853ce927e280e294b9e31a19b82fe9d843",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "fa9895d284802de4c8018117d14f76cf84c5d84f416cace8f4ddc80165c80f45",
+  "contentSHA256": "9531e8aa09ba414e720e23ee9c6ef74c118147f250ea4c92072af9e3bdedc8cc",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -45,8 +45,8 @@
     },
     {
       "path": "blog/posts/belgrade-airport-car-rental-pickup.json",
-      "bytes": 16961,
-      "sha256": "d3ef4e4a0b18b29afef6b7d644a4596cf1b3bc7bdd20df126aa83f5afe5d19a9",
+      "bytes": 16976,
+      "sha256": "23ac57b616593ed9729ebdde8792a5b67f3d8b02eaf39b0b43f6b026b163b3bf",
       "kind": "copied"
     },
     {
@@ -581,6 +581,12 @@
       "path": "public/assets/img/apple-touch-icon.png",
       "bytes": 7233,
       "sha256": "0abfa886605f7b2e5f23df4f6d87748f2640b4a6f8525d2c23b19b9e2267d964",
+      "kind": "copied"
+    },
+    {
+      "path": "public/assets/img/blog/belgrade-airport-car-rental-pickup.webp",
+      "bytes": 229692,
+      "sha256": "6e5f60ad78009ab6ab9dbb42946c604539d4e2fd8d76ac046495cf35bd05c33f",
       "kind": "copied"
     },
     {
