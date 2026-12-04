@@ -1,4 +1,41 @@
 {
+  "de": {
+    "description": "Mietwagenangebote in Belgrad für dieselbe Reise vergleichen und Kaution, Selbstbeteiligung, Freikilometer und Tankregelung prüfen.",
+    "imageAlt": "Ein weißer Škoda Fabia aus der Flotte von Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Bitten Sie um den Gesamtpreis für Ihre genauen Abhol- und Rückgabezeiten und die gewünschten Standorte. Der Tagespreis ist ein erster Anhaltspunkt. Der Gesamtbetrag hängt von der Mietdauer, der Fahrzeugklasse und den Leistungen oder Extras im Angebot ab."
+        ]
+      },
+      {
+        "heading": "Die gleichen Kosten vergleichen",
+        "paragraphs": [
+          "Fragen Sie Angebote mit denselben Reisedaten und derselben Fahrzeugklasse an. Falls Sie den Wagen am Flughafen Belgrad abholen und in der Stadt zurückgeben, nennen Sie beide Orte. Fragen Sie, ob beide Übergaben im Preis enthalten sind.",
+          "Prüfen Sie Steuern, die Zahl der Freikilometer und den Preis pro Mehrkilometer, die Tankregelung und mögliche Gebühr für einen weiteren Fahrer oder einen Kindersitz. Fragen Sie auch, wie eine verspätete Rückgabe berechnet wird."
+        ]
+      },
+      {
+        "heading": "Kaution und Selbstbeteiligung getrennt prüfen",
+        "paragraphs": [
+          "Die Kaution ist der Betrag, den ein Anbieter als Sicherheit verlangen kann. Die Selbstbeteiligung beschreibt den Betrag, den Sie im Schadensfall nach den Mietbedingungen gegebenenfalls selbst tragen. Erkundigen Sie sich, wie die Kaution hinterlegt und wieder freigegeben wird, welche Zahlungsmittel akzeptiert werden und welche Fälle der Schutz ausschließt. Lassen Sie sich beide Beträge getrennt schriftlich nennen."
+        ]
+      },
+      {
+        "heading": "Ein Angebot für Ihre konkrete Reise anfordern",
+        "paragraphs": [
+          "Nennen Sie Reisedaten, Uhrzeiten, Abhol- und Rückgabeort sowie die Zahl der Reisenden und Gepäckstücke. Weisen Sie frühzeitig auf längere Strecken, eine höhere erwartete Fahrleistung oder benötigte Ausstattung hin. So kann der Anbieter die geplante Reise im Angebot berücksichtigen."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Irische Verbraucherschutzbehörde – allgemeine Checkliste zu Mietwagenkosten",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "Was den Gesamtpreis eines Mietwagens in Belgrad bestimmt"
+  },
   "en": {
     "description": "Compare like-for-like rental quotes in Belgrade, with a separate check for deposit, excess, mileage and fuel.",
     "imageAlt": "A white Škoda Fabia from the Public Rent a Car fleet",
@@ -37,7 +74,81 @@
     "title": "What changes the total price of a Belgrade car rental"
   },
   "image": "/assets/img/fleet/skoda-fabia/card-410.webp",
+  "it": {
+    "description": "Come confrontare preventivi di noleggio equivalenti a Belgrado e controllare deposito, franchigia, chilometri e carburante.",
+    "imageAlt": "Una Škoda Fabia bianca della flotta Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Chiedi il prezzo totale per gli orari e i luoghi esatti di ritiro e riconsegna. La tariffa giornaliera è un primo riferimento. Il totale dipende dalla durata del noleggio, dalla categoria dell’auto e dai servizi o extra inclusi nel preventivo."
+        ]
+      },
+      {
+        "heading": "Confrontare le stesse voci di costo",
+        "paragraphs": [
+          "Usa le stesse date e la stessa categoria di auto per ogni richiesta. Se ritiri all’aeroporto di Belgrado e riconsegni in città, indica entrambe le sedi e chiedi se i due servizi sono compresi.",
+          "Verifica le imposte, i chilometri inclusi, il prezzo dei chilometri extra, la politica del carburante e i supplementi per un secondo conducente o un seggiolino. Chiedi come viene addebitata una riconsegna in ritardo."
+        ]
+      },
+      {
+        "heading": "Verificare separatamente cauzione e franchigia",
+        "paragraphs": [
+          "Il deposito cauzionale è una somma che il noleggiatore può richiedere come garanzia. La franchigia indica quanto potresti dover pagare di tasca tua in caso di danni, secondo le condizioni del contratto. Chiedi come vengono gestiti il versamento e lo sblocco della cauzione, quali mezzi di pagamento sono accettati e in quali casi la copertura non si applica. Fatti indicare entrambi gli importi per iscritto."
+        ]
+      },
+      {
+        "heading": "Chiedere un preventivo per il proprio itinerario",
+        "paragraphs": [
+          "Indica date, orari, luoghi di ritiro e riconsegna, numero di passeggeri e bagagli. Segnala subito un itinerario lungo, un chilometraggio elevato o eventuali dotazioni necessarie, così il preventivo potrà tener conto del viaggio che hai programmato."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Autorità irlandese per la tutela dei consumatori – guida generale ai costi del noleggio",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "Da cosa dipende il costo totale di un’auto a noleggio a Belgrado"
+  },
   "publishedAt": "2026-12-01",
+  "ru": {
+    "description": "Как сравнить предложения проката в Белграде и отдельно проверить залог, франшизу, пробег и условия по топливу.",
+    "imageAlt": "Белая Škoda Fabia из автопарка Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Запросите полную стоимость для ваших точных дат, времени и мест получения и возврата автомобиля. Суточный тариф служит ориентиром. Итог зависит от срока аренды, класса автомобиля и того, какие услуги и дополнительные опции входят в предложение."
+        ]
+      },
+      {
+        "heading": "Сравнивайте одинаковый набор расходов",
+        "paragraphs": [
+          "Запрашивайте цену на одинаковые даты и класс автомобиля. Если вы берёте машину в аэропорту Белграда, а возвращаете в городе, укажите оба адреса и уточните, включены ли оба пункта в цену.",
+          "Проверьте налоги, включённый пробег и цену дополнительных километров, правила по топливу и доплаты за второго водителя или детское кресло. Уточните, как рассчитывается плата за опоздание при возврате."
+        ]
+      },
+      {
+        "heading": "Проверьте залог и франшизу по отдельности",
+        "paragraphs": [
+          "Залог — сумма, которую компания может запросить в качестве обеспечения. Франшиза — сумма, которую при повреждении автомобиля вам, возможно, придётся оплатить по условиям договора. Уточните, как вносится и возвращается залог, какие способы оплаты принимаются и в каких ситуациях покрытие не действует. Попросите указать обе суммы отдельно и письменно."
+        ]
+      },
+      {
+        "heading": "Запросите расчёт для своей поездки",
+        "paragraphs": [
+          "Сообщите даты, время, места выдачи и возврата, число пассажиров и количество багажа. Заранее предупредите о длинном маршруте, большом пробеге или необходимом оборудовании, чтобы предложение учитывало ваш план поездки."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ирландская комиссия по защите конкуренции и прав потребителей – перечень расходов при аренде авто",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "От чего зависит полная стоимость аренды авто в Белграде"
+  },
   "sr": {
     "description": "Uporedite ukupnu cenu najma za iste datume i proverite depozit, učešće u šteti, gorivo i kilometražu pre potvrde ponude.",
     "imageAlt": "Bela Škoda Fabia iz flote Public Rent a Car",
@@ -74,5 +185,43 @@
       }
     ],
     "title": "Koliko stvarno košta rent a car u Beogradu"
-  }
+  },
+  "tr": {
+    "description": "Belgrad’da aynı yolculuk için teklifleri karşılaştırın ve depozito, muafiyet, kilometre ve yakıt koşullarını ayrı ayrı kontrol edin.",
+    "imageAlt": "Public Rent a Car filosundan beyaz bir Škoda Fabia",
+    "sections": [
+      {
+        "paragraphs": [
+          "Aracı teslim alacağınız ve iade edeceğiniz yerleri ve saatleri belirterek toplam fiyatı isteyin. Günlük ücret ilk fikir verir. Toplam tutar kiralama süresine, araç sınıfına ve teklife dahil hizmetlere veya ekstralara göre değişir."
+        ]
+      },
+      {
+        "heading": "Aynı masrafları karşılaştırın",
+        "paragraphs": [
+          "Teklif isterken aynı tarihleri ve araç sınıfını kullanın. Aracı Belgrad Havalimanı’nda teslim alıp şehirde iade edecekseniz iki konumu da belirtin ve her ikisinin fiyata dahil olup olmadığını sorun.",
+          "Vergileri, fiyata dahil kilometreyi ve aşım ücretini, yakıt koşullarını ve ek sürücü veya çocuk koltuğu ücretini kontrol edin. Aracı geç iade ederseniz ücretin nasıl hesaplanacağını öğrenin."
+        ]
+      },
+      {
+        "heading": "Depozito ve muafiyet tutarını ayrı ayrı öğrenin",
+        "paragraphs": [
+          "Depozito, şirketin güvence olarak isteyebileceği tutardır. Muafiyet tutarı, hasar halinde kiralama şartlarına göre cebinizden ödemeniz gerekebilecek tutarı ifade eder. Depozitonun nasıl alınıp iade edildiğini, kabul edilen ödeme yöntemlerini ve kapsam dışındaki durumları sorun. Her iki tutarı da ayrı ayrı ve yazılı olarak isteyin."
+        ]
+      },
+      {
+        "heading": "Planladığınız yolculuk için teklif isteyin",
+        "paragraphs": [
+          "Tarihleri, saatleri, teslim alma ve iade yerlerini, yolcu ve bagaj sayısını paylaşın. Uzun bir rota, yüksek kilometre ihtiyacı veya gerekli ekipman varsa en baştan belirtin. Böylece teklif, planladığınız yolculuğun masraflarını daha iyi yansıtır."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "İrlanda Rekabet ve Tüketiciyi Koruma Komisyonu – araç kiralama maliyetleri rehberi",
+        "url": "https://www.ccpc.ie/consumer-advice/cars/renting-a-car/"
+      }
+    ],
+    "title": "Belgrad’da araç kiralamanın toplam fiyatı neye göre değişir?"
+  },
+  "updatedAt": "2026-12-02"
 }
