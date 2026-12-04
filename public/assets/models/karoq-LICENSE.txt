@@ -33,8 +33,7 @@ silver paint response, lighting, contact shadow, camera, road and abstract
 architectural frames are adapted. SHA-256 hashes and image changes are recorded
 in the adjacent karoq-manifest.json.
 The source registration graphics are hidden at runtime and replaced on both
-ends by a code-drawn Serbian BG 099-ST graphic using one shared CanvasTexture.
-This is an illustrative registration, not the actual rental vehicle's plate.
+ends by the Public Rent a Car logo and wordmark using one shared CanvasTexture.
 The GLB geometry and UVs are unchanged. Runtime presentation also adds a
 36-metre route journey and rotation of the four original centred wheel groups.
 

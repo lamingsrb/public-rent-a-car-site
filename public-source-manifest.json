@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "682ff6853ce927e280e294b9e31a19b82fe9d843",
+  "sourceRevision": "22d9bdf78c3b202a7c6370d13f73f9c7c6ddd69c",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "9531e8aa09ba414e720e23ee9c6ef74c118147f250ea4c92072af9e3bdedc8cc",
+  "contentSHA256": "a81c97eb2cfbbc0184503670a928864987a63c01581361ebc8d95418b80db48d",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -27,8 +27,8 @@
     },
     {
       "path": "api/inquiry.js",
-      "bytes": 8743,
-      "sha256": "3bb1e98a05047cdf5867124cfa1d8e22b4e4c03c35ff7f1802b683c00b1981ee",
+      "bytes": 8746,
+      "sha256": "c8b61d8e3acaa891e12d8c73e367d3d4e819041b47b35c7fa5447a36eee60741",
       "kind": "copied"
     },
     {
@@ -105,8 +105,8 @@
     },
     {
       "path": "css/fleet-showroom.css",
-      "bytes": 14564,
-      "sha256": "a861026a57cae56e6b73c879e5fa9e235fd4f2389f95bf78ec31a1b3a63dffa2",
+      "bytes": 15139,
+      "sha256": "2ff95baf941385a28afa89738910cd9e73f94ce0c1a7fc98930aaf4b7c8e764e",
       "kind": "copied"
     },
     {
@@ -129,8 +129,8 @@
     },
     {
       "path": "css/legacy.css",
-      "bytes": 5767,
-      "sha256": "0979f6635db906cea740e5536f4acaa351e7eec11dc660ce8292bb10db2ce4a3",
+      "bytes": 6079,
+      "sha256": "148b458e2a554ab236dc4a56d22eff443fe99175389c6381197cc2ac2bbf91b5",
       "kind": "copied"
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "path": "css/price.css",
-      "bytes": 13095,
-      "sha256": "9081a380a1fa88e48ed165f587a48e8495e770a7782e1adc95d680960bea0883",
+      "bytes": 12909,
+      "sha256": "054f747d7c17eaef89e8b93d5768454cd8d329301eaa7783d2fe11acf3a00df1",
       "kind": "copied"
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "path": "data/fleet.json",
-      "bytes": 44281,
-      "sha256": "3ca8b647a5c1516de9b6f5f367966a76a916ae6938a6ed82cb05dd0caa3c520c",
+      "bytes": 40975,
+      "sha256": "9ec2ae950e6e570bbe5f118f1cb993899546e06582d5899bfa6cd752386a68fe",
       "kind": "copied"
     },
     {
@@ -207,32 +207,32 @@
     },
     {
       "path": "i18n/sr/atlas.json",
-      "bytes": 792,
-      "sha256": "00bad0a7dcca4b82774a965472b71208d2cac5e736628a93467949cfcce329eb",
+      "bytes": 745,
+      "sha256": "826edbe4d02f9733a378b0a7253c9c7dcb96ac6b561135fecaa6b1c1d0616add",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/common.json",
-      "bytes": 2226,
-      "sha256": "4bf10fe6daa8c44385922f166572b0217cb50785e038166c7d6ab856c9632b6d",
+      "bytes": 2151,
+      "sha256": "8a99101a0f2ccf53592e28e04c2c7b6e34581ccd6d18c3df8a3d48ff85d97a75",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/contact.json",
-      "bytes": 3278,
-      "sha256": "9b3515c2a3d5b43b58e1b528ca8b9a0096eb3d4964e937357ec886a634313446",
+      "bytes": 3281,
+      "sha256": "c3048a94c005847f58644e59de7eeae54f035470a08020d3c9fca302e1f49f01",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/cover.json",
-      "bytes": 3510,
-      "sha256": "9a1818760f51ce91e4a56688a48943e34b2747f791964dba1649c8affb8763dd",
+      "bytes": 3422,
+      "sha256": "47f9ca54b0dfb15b7aa8a9111d32cc12278f70a58adfd1802387a565d688e1f1",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/fleet.json",
-      "bytes": 2602,
-      "sha256": "90be254486961eed02972f76d163419408a32299545a997d5f1ea32eba3a47fc",
+      "bytes": 2731,
+      "sha256": "ad22bfe0367b2f1a858ffb916f73eb42a72c5abf33f9bf305fdce53505b15707",
       "kind": "copied"
     },
     {
@@ -255,8 +255,8 @@
     },
     {
       "path": "i18n/sr/price.json",
-      "bytes": 2142,
-      "sha256": "a7062c926c6e5e3ab0f5bbf77849203db6661120469bebba876ff8540e2851e1",
+      "bytes": 2107,
+      "sha256": "33a5af11175abdc1f0c608d89b101d62fa0b05e0a25c5bd53fbb1bd1e20ec867",
       "kind": "copied"
     },
     {
@@ -267,14 +267,14 @@
     },
     {
       "path": "i18n/sr/rental-info.json",
-      "bytes": 2831,
-      "sha256": "b27ec8db1a83d4acdc89b2acc2b00c91e06f2e88c48bfd1f093919d291383fe5",
+      "bytes": 2979,
+      "sha256": "8863c140f0cb2018d45f6ff9f391707fb8e33e5e64721d5172dcf0357ad3583e",
       "kind": "copied"
     },
     {
       "path": "i18n/sr/route.json",
-      "bytes": 1090,
-      "sha256": "fcbaf1095159ffd3752d95f05935dd6aeb3aebd07067409b82c99c94513bbcf0",
+      "bytes": 1013,
+      "sha256": "2b6de1888f909c4d50566447f123ab24f054325c165a80899183755312177480",
       "kind": "copied"
     },
     {
@@ -285,8 +285,8 @@
     },
     {
       "path": "i18n/sr/terms.json",
-      "bytes": 2403,
-      "sha256": "dc03a6b7169bf5524d8130f2e835ddc91a36df1a1f145ac84d57ca5e84054460",
+      "bytes": 2348,
+      "sha256": "7c7dc4e109a03ce88537d7c92b439b9e3ec232760b370ebbe9568608586c8b36",
       "kind": "copied"
     },
     {
@@ -303,8 +303,8 @@
     },
     {
       "path": "js/atlas.js",
-      "bytes": 10606,
-      "sha256": "9a40ed651dd1b497188a39d17f422af254ae67cc2df9203295276d16a0884ab6",
+      "bytes": 9850,
+      "sha256": "29dd9166c7594ccf0893c6edce92703696270a89c75b4e14880e4700fabae814",
       "kind": "copied"
     },
     {
@@ -327,8 +327,8 @@
     },
     {
       "path": "js/fleet.js",
-      "bytes": 63791,
-      "sha256": "25e77352856c622b4805374f41a9fd684cb5613aa0f27afcdbb6d9262f65bd3b",
+      "bytes": 64616,
+      "sha256": "9b7df23cc50a1470be1b35b2cbb464195859ba8081d24357b688d696547b0951",
       "kind": "copied"
     },
     {
@@ -363,8 +363,8 @@
     },
     {
       "path": "js/lib/common-en.js",
-      "bytes": 2508,
-      "sha256": "2d1214746142b38d296edcaa1234ea9d1aa16b44d2d4883960467fe9a5b57410",
+      "bytes": 2443,
+      "sha256": "19abb30a3bc9f2e6f37b89249b8027c546a007ff0c4cdad365ba630cacd026b1",
       "kind": "copied"
     },
     {
@@ -375,8 +375,8 @@
     },
     {
       "path": "js/lib/drive-scene.js",
-      "bytes": 35622,
-      "sha256": "465abf3abac4d483927553fac560ca960bf535e1e82b99978ccff960e9ac16f0",
+      "bytes": 35337,
+      "sha256": "6affac5fc97d3a8571ab3f963891858a8af3e7a4e9e6eb8f047438d21a8f7e30",
       "kind": "copied"
     },
     {
@@ -387,8 +387,8 @@
     },
     {
       "path": "js/lib/media-index.js",
-      "bytes": 10000,
-      "sha256": "d15740de31856fcccfa0f7c76f4299b404278911b6f25e71e5a43e8eef1b2501",
+      "bytes": 9909,
+      "sha256": "fb485132e83331e4fd20bab1fa91c7b976e2e48e010d6d144b4ac4a31b365ca0",
       "kind": "copied"
     },
     {
@@ -441,8 +441,8 @@
     },
     {
       "path": "js/lib/vehicles.js",
-      "bytes": 4302,
-      "sha256": "e276cd263253dc82e4ad56449db41909eedab152ff2b13621d4b60da3c141e95",
+      "bytes": 4134,
+      "sha256": "3a6fde681bfc1fd5b1eb4674f3890de6362eb38cbe9eadc8d12f5e5f6d42348a",
       "kind": "copied"
     },
     {
@@ -507,14 +507,14 @@
     },
     {
       "path": "legacy/build.mjs",
-      "bytes": 18122,
-      "sha256": "b86d472081404b022ad6c53df74c90ff6268de30e183e70123943b7f0ffc63e1",
+      "bytes": 19664,
+      "sha256": "c107abbd0e1ce7ccceae5955b2ebe2a6f83f4e2fb6beef858a267cc3a0b759b5",
       "kind": "copied"
     },
     {
       "path": "legacy/copy.mjs",
-      "bytes": 21853,
-      "sha256": "392a548b11e0147083221873af26ba3d93cb04d32ab04765eeaf52e9a41e1c4e",
+      "bytes": 22726,
+      "sha256": "2579df89e5f14e79e2116f8f0554b4da0f69d36eb627f3adefcd39178bfbf773",
       "kind": "copied"
     },
     {
@@ -633,74 +633,74 @@
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/01-1080.webp",
-      "bytes": 304146,
-      "sha256": "7878f093b7db560f133fab56a26117e524de6b2bfc1d4f24ecf3cd40c7b220e0",
+      "bytes": 250716,
+      "sha256": "5f4a122d62effbc6ad663a79e0293e3960d533e8a47c927ebf979a5e68fc4741",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/01-480.webp",
-      "bytes": 76592,
-      "sha256": "2411dd5ea9c2227c9625e017b8965a9411b31a8fd28b313f971970dfa8549f4c",
+      "bytes": 63378,
+      "sha256": "07be73295b6b9022af1ea3549d70863c6ce9297518c7b44899f972da5ff57916",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/01-960.webp",
-      "bytes": 280026,
-      "sha256": "e4b02150651bd91714b16a3a2e565e5a6160b0a5e48f69848625d2741b8f6b1c",
+      "bytes": 234072,
+      "sha256": "255cc27dfe23a5284b5bb66c50f7e93a38b1774499fcd173a7684daffc19a9a4",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/02-1080.webp",
-      "bytes": 273520,
-      "sha256": "4401c6c2b57e3d4854207f23bb70edee0db8c7064c8f79c7bed8da4a9280ed05",
+      "bytes": 270998,
+      "sha256": "320f63bd3b713422850045c3ed8e5ef6395029bbb05d47f41da309ec55d2add8",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/02-480.webp",
-      "bytes": 68420,
-      "sha256": "0beca3aed4d859f645eca3cb8332625a1a06bc9226b4040b7e2c786abe4d45cb",
+      "bytes": 67966,
+      "sha256": "f7ad6ea7f9fb5871c34f845562b96c00cba6fd0dcad551bc5f14177790efca16",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/02-960.webp",
-      "bytes": 253542,
-      "sha256": "8672ee29732d8f7f6d001b3039f6d836190a2ffad4f32509871bcb3b0b69b3cc",
+      "bytes": 251486,
+      "sha256": "913c9990203127315760e936f66e94aed37fdc2ff8a0ba3cd68d9816c8d0a7c2",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/03-1080.webp",
-      "bytes": 297774,
-      "sha256": "c3dd393bc66b061abc1fc9c869606a63c336bfa767bccefd4fbe370a90293162",
+      "bytes": 358912,
+      "sha256": "221063c4b2e7716b634b71470543ed2631f1277bb630429ae5efb751a178f10d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/03-480.webp",
-      "bytes": 81532,
-      "sha256": "c29feaf0786c798d8a9858258ba2b4457b6abfc95fe6eaebc9d73d3147422410",
+      "bytes": 81896,
+      "sha256": "04129eab77f5108d1e9703576de6e6a001a6dbc87365c162acbcbb898b81ed0c",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/03-960.webp",
-      "bytes": 324500,
-      "sha256": "578eed1921e1e92b8be34d2cf967067b5bbb38cc9605b94b63e27e5746c363f0",
+      "bytes": 325654,
+      "sha256": "1d7f5bd6842995062e274433860595403b4f57f8d34be0c3860a03344bbf1afc",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/04-1080.webp",
-      "bytes": 257070,
-      "sha256": "6f98531be0669f84c529824fe7604a17729feb1f60156d244614721802238e6a",
+      "bytes": 255348,
+      "sha256": "3adf0082d8491c520dde7664a31851623d6895305bcd7650f71427f0e1d29f0d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/04-480.webp",
-      "bytes": 63412,
-      "sha256": "d12279bbe34c824aef7cf488e50bb2c7cf006af18999266aded08b35d5f66d2a",
+      "bytes": 63110,
+      "sha256": "fdd40d3e6ced90acacbe458a83d7658beb21d621da8d65ca5a35798e86708896",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/mercedes-v/04-960.webp",
-      "bytes": 234352,
-      "sha256": "5bd471a1d2ce8ab298178450a1df8c85aa7c59ff270775b5db5bb626fcd0e496",
+      "bytes": 232834,
+      "sha256": "9068dfb11caf5027e3ab16b2b6a865cb12783bc41f4688f7beba2e4a6af5479f",
       "kind": "copied"
     },
     {
@@ -836,18 +836,6 @@
       "kind": "copied"
     },
     {
-      "path": "public/assets/img/fleet/skoda-fabia-2/card-410.webp",
-      "bytes": 10866,
-      "sha256": "d5cf7eaf5c8c13183ccf287c2423892aa8cfa111afc24d083c24b17b42a1e69b",
-      "kind": "copied"
-    },
-    {
-      "path": "public/assets/img/fleet/skoda-fabia-2/cut-410.webp",
-      "bytes": 15336,
-      "sha256": "63a0441975a7a43c47923d8c5b539a88b831cab588bda279328042bf683d7b95",
-      "kind": "copied"
-    },
-    {
       "path": "public/assets/img/fleet/skoda-fabia/card-410.webp",
       "bytes": 10866,
       "sha256": "d5cf7eaf5c8c13183ccf287c2423892aa8cfa111afc24d083c24b17b42a1e69b",
@@ -885,92 +873,92 @@
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/01-1080.webp",
-      "bytes": 260212,
-      "sha256": "e1b42ac4da0e7ee5a251b4409904ef3fc7b8d01bd7a77526af28ebd46cdd1395",
+      "bytes": 242532,
+      "sha256": "3e1b0b7134cf9e021b1b92b1d60a62e43de3ed414b5c7d321d407f800790d6a4",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/01-480.webp",
-      "bytes": 67256,
-      "sha256": "981006410b08989698511e7f9a266d7a14a07f79375c848d209330598b42cd1a",
+      "bytes": 62808,
+      "sha256": "c093d5ff4471fbdd73cbda1f70fc064ff3436368ea1dc378fa0051d285f5ffd5",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/01-960.webp",
-      "bytes": 244860,
-      "sha256": "a6280eb22d0fade370f61ef0f03be2976fb39434361d07ae3cf2044838b60f12",
+      "bytes": 224286,
+      "sha256": "e00f4c27e6429d410193c54fb8d4d69ced84d81a550ed3b36ba61fb3cad9738f",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/02-1080.webp",
-      "bytes": 95214,
-      "sha256": "e3f80b224ff12837ec89f56323979dc3b9a408cb03f923702602bba8b474dd9e",
+      "bytes": 95050,
+      "sha256": "2e6b9d97fa332bac2b4cc31cc7da709f52666482e574d28146b5811a7cee1f59",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/02-480.webp",
-      "bytes": 39156,
-      "sha256": "21cee2070f4831abeb517a1861e9fff84627823594be0a2bb7860a43e6adf82e",
+      "bytes": 38834,
+      "sha256": "0451dfec9a59fbbbf67a1a885dbd4777aab32c134bacbf80827309fcb829f4de",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/02-960.webp",
-      "bytes": 94756,
-      "sha256": "b26c3224d14fa211f4fbf9636ddf4d86bc9a2e1e9899965b50c7b078a7543db4",
+      "bytes": 93670,
+      "sha256": "2a777bfff9b2ceb356add2f9e6665c618fe5c23864c608b27876890575753b1c",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/03-1080.webp",
-      "bytes": 250050,
-      "sha256": "d214661163a11a1428f3b00221fc4a42cb44b0e895684e6aa467c681ea9bf08f",
+      "bytes": 250278,
+      "sha256": "3da76333b8af8e5907afa658481f711d2fd645062f7acf4e3d44873271ea83ef",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/03-480.webp",
-      "bytes": 62288,
-      "sha256": "f0b911c52b13c63f2a694f21ad8c3bd35aad5711a06e61d8f22d2267eb83d1f2",
+      "bytes": 62294,
+      "sha256": "bd5d798c52a4b80f468b9785a28d633e1b7dcb73d88f6e63f39e640438b83972",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/03-960.webp",
-      "bytes": 229618,
-      "sha256": "359b1b294c35c77282f2b99850b3727e8f914841c727796f64394945d57cc841",
+      "bytes": 229692,
+      "sha256": "6e5f60ad78009ab6ab9dbb42946c604539d4e2fd8d76ac046495cf35bd05c33f",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/04-1080.webp",
-      "bytes": 250022,
-      "sha256": "6216328c6134947ac7083118965f89ad6ae0f2e32684626564739a667df3d406",
+      "bytes": 249272,
+      "sha256": "4818168dbf6db04e29fa2547434ee1f2470d83efc8f567ec5294ed7892d19ff6",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/04-480.webp",
-      "bytes": 67104,
-      "sha256": "26bbe146f1ea8d8bd15c5550c1998ac1aa8b5268ddcbe6555a82c8f80ee9caaa",
+      "bytes": 66802,
+      "sha256": "5e7373451a0fa77e1f27091d3042edc7f7f37c1a7f60a39bf58cd47a64070237",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/04-960.webp",
-      "bytes": 234536,
-      "sha256": "c6cd467ede135a9568bd08668d73e62fae2398ce811cc4012c8bea2d03b5a7f4",
+      "bytes": 233962,
+      "sha256": "6dbd27c566432e6a361b8f7c860916f9e92bc36f529d01c6bf0c40d8815c7c4a",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/05-1080.webp",
-      "bytes": 130228,
-      "sha256": "f3cbe39b7a916ad49c057dfed11cb59ad843484f402feffe662b2885a5ab1b7d",
+      "bytes": 130386,
+      "sha256": "c0fb712207a442179f6fafda36fc1a457f2d11c74ab6e40e99fc5abb0edd9ee6",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/05-480.webp",
-      "bytes": 44614,
-      "sha256": "fd5a7d255ebe1c8a826aa87270b740fe49207e132600233ad3e8e51009e1a5f2",
+      "bytes": 44262,
+      "sha256": "2e8b6fda3f570a5a609ea547033fbe43a8771045797e89c106fb89397b0dc5a7",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-karoq/05-960.webp",
-      "bytes": 128576,
-      "sha256": "31702965e1d18b14144c897e8201f1fe6b00f2c018cf326fc19a014d47ced2a9",
+      "bytes": 127568,
+      "sha256": "23b86fdc7760efdbfac203143615c0e54146341e8ec765d184012b778e385669",
       "kind": "copied"
     },
     {
@@ -1095,110 +1083,110 @@
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/01-1080.webp",
-      "bytes": 257094,
-      "sha256": "d642ef538691adb364720620700fea3410d9bee5e5b40215a4ca38b47736cfe5",
+      "bytes": 255580,
+      "sha256": "df8f5b9ae0491389825d94d3c9e30d5245500b6ef73e86d7118b1c2af28694ad",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/01-480.webp",
-      "bytes": 63678,
-      "sha256": "2326d5b23d6ca8e554af9cc08dfa860dd820b7da8ddc3afd0bfeaaba3c6b0a0c",
+      "bytes": 63336,
+      "sha256": "9c13a4b56d9370c6c48532dd11eeb13fbefdce50db4534953f7d27c1bb976425",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/01-960.webp",
-      "bytes": 236024,
-      "sha256": "4a46d9e6306bdd8c514e92d8fe3a9777fead66ae279dc4ebf9194e4a2ddc0f1a",
+      "bytes": 235426,
+      "sha256": "758ed0b3aaa484e28bf395a03eba45a15ec30d108dd34a49604f56a3863eace3",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/02-1080.webp",
-      "bytes": 126972,
-      "sha256": "7a2cae1e06f7fb06bbfe6f885a3ae0ae72e525c986fba5b14515cfe1e109273a",
+      "bytes": 129568,
+      "sha256": "209950f34b27c92fa4ea308646bb9846b6346777bd69fff90987e82a21c83ae9",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/02-480.webp",
-      "bytes": 52216,
-      "sha256": "6a1edce655c03f16ce12e7993ef388c9bdf1f17b9f023267e8692507046b4833",
+      "bytes": 51770,
+      "sha256": "1cc5c4337e8211f4a77f20179ca4450b82dc342cc80187d8109b9c46f41ae4a8",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/02-960.webp",
-      "bytes": 129796,
-      "sha256": "15eecf5414abf20f6d12a4e6d562fbb72dbf78d5e4803aded65cf33a78a7734d",
+      "bytes": 129420,
+      "sha256": "b712bbadcb82bf6b61930466c6f3db8b6f9745a2657404d1d9e40825a141307d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/03-1080.webp",
-      "bytes": 277380,
-      "sha256": "df173978f112141a5da9a9b9c1d4fd34e014051d8e93b115e47717e10ab8b0fc",
+      "bytes": 276164,
+      "sha256": "8bda6605c28cae51cf1dae83de5ac495938d7555a8597d2b713bf5ae69f14b17",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/03-480.webp",
-      "bytes": 69322,
-      "sha256": "01d188400fd1dc06c53ccb910783cf74f300007e44fb0e09bf8bac3f98e110f8",
+      "bytes": 68944,
+      "sha256": "77988f6f39d1805db0f6c9543992109aeca253585a9d35c61374fd89cf73a80e",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/03-960.webp",
-      "bytes": 254528,
-      "sha256": "e0348642e92b5f26f7ed1c31350a724619f5c535b83876c87d0d478368d6d5b6",
+      "bytes": 253570,
+      "sha256": "6b11578cfd6b708c1e1828b956068666e76e960a3bea0ca3b821a5ca3806c94d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/04-1080.webp",
-      "bytes": 311258,
-      "sha256": "13eed4926c75fcc50f7c16f1a91150265a232119f23000b3301112d55304c4c7",
+      "bytes": 309824,
+      "sha256": "b8498d8d7d6c110b64988803ea8242445a7d4fd3561e548ed166e206a2c11c77",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/04-480.webp",
-      "bytes": 72210,
-      "sha256": "3bc852e5db24e172d495d27615026d7b14c7c45c1d27507d70f7c6e990d5172e",
+      "bytes": 71888,
+      "sha256": "b2270a567ea85d9295bf2bcb531e1111fde96d9a51cc78d7746c9d4bfc9be825",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/04-960.webp",
-      "bytes": 278646,
-      "sha256": "64a645db07858c50a7e1c8babd6fabfe6b2e2f1809153193fbc28ec89be5bd0d",
+      "bytes": 277694,
+      "sha256": "bbeedb86d84593de58a145578ee387c66ad9abe01722b45871f8c84d869d3caf",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/05-1080.webp",
-      "bytes": 243980,
-      "sha256": "c807b4031b1f7c5facb54026c887f037bf8b274d63d42ed79e3257d833c3dffc",
+      "bytes": 240530,
+      "sha256": "27014e93b8f9051e79b00a49071c8cb2a75cb8f2b8dee50d8f01db1c56705131",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/05-480.webp",
-      "bytes": 61534,
-      "sha256": "5211c1e078341fee489b184cd0fc7c8a1646ff579eb61d65097230b80052cfe1",
+      "bytes": 60882,
+      "sha256": "3691e23a69d46f711537dfc4247320f6c92c9f917c30b93d33c350d5c83e3cfc",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/05-960.webp",
-      "bytes": 226384,
-      "sha256": "4719aa40237952f17186163f2d49a609fea46bcdee8b640b9aa145018be70eaf",
+      "bytes": 223542,
+      "sha256": "0caff730ebfb94ada856fbf9237b3f5eb18bd16aff30972289c9e885df3ca487",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/06-1080.webp",
-      "bytes": 289898,
-      "sha256": "ec683b3d0bca3b7dfb4cf3a1f639b7c4b4360f75100977ad4aaf9b3cc4497f79",
+      "bytes": 289582,
+      "sha256": "b4973ff1fe51467926d504c77fb1a59653cf3e0c01daeab1e88f4ec99149bdcd",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/06-480.webp",
-      "bytes": 68290,
-      "sha256": "441b7fa447801cd350cf2a49f3022174c8975d84620409d44154fd1b68a54fd0",
+      "bytes": 68380,
+      "sha256": "e0be374cdd8d04a2123a06bd9dee3a76ccd1986cdbbc94659bf1f68031de190b",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/skoda-superb-2/06-960.webp",
-      "bytes": 258312,
-      "sha256": "c4b2e6f0518f34bc1f263f14370503850be1f7be9d441b0fd6dd783df2b91ef0",
+      "bytes": 261436,
+      "sha256": "f80fdda952640ef453c6aafedcefe8a4710e8ac527caaebc311139110a363ae0",
       "kind": "copied"
     },
     {
@@ -1286,135 +1274,129 @@
       "kind": "copied"
     },
     {
-      "path": "public/assets/img/fleet/skoda-superb/card-410.webp",
-      "bytes": 9752,
-      "sha256": "0514c8d502292fb609b5a180b9b72a65a01e6ede3d27800d935fee82f037f5d5",
+      "path": "public/assets/img/fleet/toyota-corolla-2/card-1440.webp",
+      "bytes": 240994,
+      "sha256": "f35f923b86ffdeeb024533699fa4809f738c6ff2d13e0ed3afdcc41423120186",
       "kind": "copied"
     },
     {
-      "path": "public/assets/img/fleet/skoda-superb/cut-410.webp",
-      "bytes": 15194,
-      "sha256": "d518546a33716cffc1d3e1adfc3a9e64fa148795da1ce63cd242f8f116a79eb9",
+      "path": "public/assets/img/fleet/toyota-corolla-2/card-480.webp",
+      "bytes": 34580,
+      "sha256": "4cd244e5f33cc2dfdcb8195016e5b27e6ec3a599c84b445c13656d6393a40d78",
       "kind": "copied"
     },
     {
-      "path": "public/assets/img/fleet/toyota-corolla-2/card-410.webp",
-      "bytes": 9912,
-      "sha256": "6d8cbf8d4b4d0070bb717d99301d2a950799fb2d3ef295b5d1af9bb3c5b55cbc",
-      "kind": "copied"
-    },
-    {
-      "path": "public/assets/img/fleet/toyota-corolla-2/cut-410.webp",
-      "bytes": 14866,
-      "sha256": "8eb0fae9c767001f71c7281931c5d2d46d1b377776295b84a40b89a90bc5c219",
+      "path": "public/assets/img/fleet/toyota-corolla-2/card-960.webp",
+      "bytes": 118690,
+      "sha256": "b52eadb02fa69fb2b01c4a3670907de0fc19da9622fb93f9f47ac2bac50ebdaa",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/01-1080.webp",
-      "bytes": 171892,
-      "sha256": "b83fdf87e60414300065f5c01a13fdcecc135d6d6ed1656672cffec72bbb6534",
+      "bytes": 174082,
+      "sha256": "491e751e6e86099ff4ca1316707652a579e864f11a1dda5ea001829a965cfd5b",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/01-480.webp",
-      "bytes": 52484,
-      "sha256": "4c1e401914b5093a2718c20872d5a6e59f97f46dccd1e0ffd678424b1a4b7ee9",
+      "bytes": 52918,
+      "sha256": "2c3bba0506ddf80209a3cca48a36a9a033b3380a96a3c85a71c9949f8f97bd8f",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/01-960.webp",
-      "bytes": 162522,
-      "sha256": "f2fae65d85d97895af25b2a671c56ab1dde8689cb91534f8115f98450ba1668c",
+      "bytes": 163818,
+      "sha256": "dc6f5e312f70cd141b7f5fa6e0196e4bc14b114313ea19688362dd5011695e1b",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/02-1080.webp",
-      "bytes": 233004,
-      "sha256": "ef8b2833a1fe837cf2305f88cfcde3a911bb54e65088de9ea9f10e86662d455d",
+      "bytes": 234396,
+      "sha256": "53b95ae1dd6f1d948490d67770fda9bd983ec8cbf7c98bbccf114f49caa0b0ac",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/02-480.webp",
-      "bytes": 58740,
-      "sha256": "e7ab47e054111e9f2012be9856ba6bfd709fb527192a52b0f6dbfbd247bc27f8",
+      "bytes": 58784,
+      "sha256": "b79901d9c38f6975600cf622b422c6553d1f19eaa59ba7de6612f9fdf2c9b268",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/02-960.webp",
-      "bytes": 213578,
-      "sha256": "cd1f3e3e82ece786de2824f4ea40870c726be2c8a733d9e204bdd525d90e3d8f",
+      "bytes": 214268,
+      "sha256": "63036c4b351b86a1e31e4c8cae76bd43a78a6187c384f7fa000f700f81309c7d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/03-1080.webp",
-      "bytes": 102318,
-      "sha256": "c0a29b31ecbcb128a4fbf161a3f405a34fa8f4f6ca6069e7aa8c62ff8b1d3de4",
+      "bytes": 103534,
+      "sha256": "de06cbe2f122d1cc40564262e6015d4619a316124525cf623b0a85adb07a89ae",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/03-480.webp",
-      "bytes": 39036,
-      "sha256": "99452b15255e20f2a50e190adfc80c17a1ad0312f4c9591b1ea7570492f403ea",
+      "bytes": 39150,
+      "sha256": "7dd7532d0ad9b580fae516c86dc01fd323402032d8125d51635e88f2364aa375",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/03-960.webp",
-      "bytes": 103056,
-      "sha256": "087e306e902b25bfc3c97b4390244216f611fad9f14a14d87d00391fff59df15",
+      "bytes": 103430,
+      "sha256": "d4a35804f8140339426ecb62d28e087dd3ab2c83a26e534bf11176a8d0ece0fd",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/04-1080.webp",
-      "bytes": 240088,
-      "sha256": "40419033e47aeea121a03d89dcd6f1cdbcc554bd94be9a23a1425dd951bdd080",
+      "bytes": 238998,
+      "sha256": "6c6150fd865c44a62c2b80888de54c4287b0a2701c018c2418f813641adfd54b",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/04-480.webp",
-      "bytes": 63360,
-      "sha256": "5c8814ea37d6441609dc0ad053d1ce0f286efe4b82d40661972b70b27548cddd",
+      "bytes": 63028,
+      "sha256": "75a102ab340c4b19b88ae072f239e6d7c0d768b6ce83c77a556790d442c912d8",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/04-960.webp",
-      "bytes": 224136,
-      "sha256": "3451849f2241a9615228602b2025f1d74290cf961c91dd0ad2689d59afc2dd9b",
+      "bytes": 222688,
+      "sha256": "850e09d2e7105c06f8ace52224768ebd8297f18508c14aeabdfa0fc18ca4d7c9",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/05-1080.webp",
-      "bytes": 269148,
-      "sha256": "0be46bad13e3147a05ddfcb6db929e8d58c85d28f8ff05e80bc7be80df2efba3",
+      "bytes": 268488,
+      "sha256": "40cd5f27ad6e2fc4be3f753435c27cf679a62cf09e7ab4dfe402deb779ca3cd5",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/05-480.webp",
-      "bytes": 68532,
-      "sha256": "8cbc9e74e4c7fa04921933708d39e3f772a9481806d7b40860bf3e0b635f463b",
+      "bytes": 68242,
+      "sha256": "d8ff32b66e99434cb14eeee5923b3b5d40846a9d0e90dde66034415650c3236f",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/05-960.webp",
-      "bytes": 249314,
-      "sha256": "7b90ae341cd2d8c44b9081842030b7aef6f385427ebb185ad7bd7c4750e392db",
+      "bytes": 248714,
+      "sha256": "80a52f9d4ab90e4912840ae3fcc69aea0494707d228ce31cb4e7d6c724c94903",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/06-1080.webp",
-      "bytes": 173316,
-      "sha256": "479595b4bc504493fe750e6ec54f8afd675bbf6f06bc87ab25f212738a0212b1",
+      "bytes": 170510,
+      "sha256": "5893bc84333c2dac8b33da1fb096a973609ed5b33cc6d8c35a7e2a9220d5aef1",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/06-480.webp",
-      "bytes": 48730,
-      "sha256": "ce79d7f17cda12bbd0addbc5b0a139c155403f32f5139e57063a73f2e452ef9e",
+      "bytes": 47782,
+      "sha256": "29c1073b5a1ec46c2beae453a93c689c37d48a9868750d3d3d7c7898dd686680",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris-cross/06-960.webp",
-      "bytes": 168190,
-      "sha256": "bd22ba2a99d01eb506deb1289d3239bde1aa3e6fa48edf1c2e1e05cee041e120",
+      "bytes": 165364,
+      "sha256": "0a16b456698393fdc82d0730f54ec3a5e41b3599e1c11d2505a15b687ffaea88",
       "kind": "copied"
     },
     {
@@ -1497,110 +1479,110 @@
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/01-1080.webp",
-      "bytes": 243632,
-      "sha256": "843f9550cab8571f59458c8669e17b30f574f4efc1a3ac597a09080a251c6fb7",
+      "bytes": 244308,
+      "sha256": "0afb8bdb34b26b12068b91ef4b7623633d24c6ba0915321e95b2f40afee77047",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/01-480.webp",
-      "bytes": 61898,
-      "sha256": "344b828f6a57bb2fd072676187409825b49de72d33c96549c94d92474e296b84",
+      "bytes": 62082,
+      "sha256": "183efdd867812fa195b02601fb7461c548703b1957dc0900022e411cba7981f2",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/01-960.webp",
-      "bytes": 227940,
-      "sha256": "9eda095e8561579249247dd4c06c6744cb453e6b1e03b1c15f88415559f8c460",
+      "bytes": 228556,
+      "sha256": "7a653046f4c770bca62d14931f637704dfa3e1beef227a89eb365172487f6a19",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/02-1080.webp",
-      "bytes": 194716,
-      "sha256": "a027783473a3b5afd7bc23cb52e92d75ca6464d1a5d37fb97c0aa0bbd9da1631",
+      "bytes": 195956,
+      "sha256": "a41be9e3ea1ed86596475c9fadde0ea5f9e4a10f26ac11ed40eb19afacd06747",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/02-480.webp",
-      "bytes": 53778,
-      "sha256": "3699dbc6cb421e5342756ba2021d1c3aaac0a36567c792120b1dd81fcb352e88",
+      "bytes": 53948,
+      "sha256": "50e40dca452dbe8a04cfe759e87e77b295b163c2d92466fcf1004223a498c9fb",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/02-960.webp",
-      "bytes": 183746,
-      "sha256": "0139cb08b0f53db6abf7dc0d6b2d958487d1a723eb1b3d600cc5e376dad570cc",
+      "bytes": 184622,
+      "sha256": "2e8f79cacc4e91b584d6f1aa99d25bb92b4bab7fc6c1f429bd564cc2cfb3d205",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/03-1080.webp",
-      "bytes": 168532,
-      "sha256": "755de28525150e889363c766387d5cdf1e1f329836a4c62c45a9c83911b098a0",
+      "bytes": 167926,
+      "sha256": "d3bbccaced241b393a6d4ea7f3e7cc437dcb928d85e1971671f14aa8ac5b1c71",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/03-480.webp",
-      "bytes": 41584,
-      "sha256": "5290b5b73464d39f845bfba5a303405c9c0093fc306fbd5009438b9a6edbf8ef",
+      "bytes": 41544,
+      "sha256": "7bf9e86e1c8613c513388d30c696bd248ad79779b320418915895e1d00d9ee6d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/03-960.webp",
-      "bytes": 140348,
-      "sha256": "e794f8811380a0aae6126fd12e41754bf08b61ff34c5909521882ebb7f6ba735",
+      "bytes": 139580,
+      "sha256": "8440962e5e992ac8a0f515ba46f9241d77c8de40f55d081ac73aaecb1d4fd1d6",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/04-1080.webp",
-      "bytes": 214958,
-      "sha256": "c522924978f277afd68c2ee6ed5208b108cba4b0b6b28a79981d76992726df15",
+      "bytes": 214244,
+      "sha256": "ab41cfedb52297a59a408610d6363a698f03a7027f4bc13c2816f072127760d0",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/04-480.webp",
-      "bytes": 58766,
-      "sha256": "c159d2f9a177f564be5d7e97d68eab3f32b6df741e4e9993daa65d2c80374efd",
+      "bytes": 57936,
+      "sha256": "c172ba178fe8fa7ae2c8cbed467219f44b873e324c357a8c8698637d6a9bd73d",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/04-960.webp",
-      "bytes": 204218,
-      "sha256": "6b1c2bbaf3ba5d5a3740479f8650bc7347bf82ae9aed04d2ab09f5b372e3fa66",
+      "bytes": 203496,
+      "sha256": "d5969eaf2357a64220021dfda1999f3054e41ec3bea573e0746687ef5e6f8907",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/05-1080.webp",
-      "bytes": 221394,
-      "sha256": "ab65570547313e95f85437eadaf112130c0216a1674ae9531893a34fe84fbb3c",
+      "bytes": 221878,
+      "sha256": "26f84993439226752f00ddfc55973fb0c503b69fdc7ec014277ba141adfd62c3",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/05-480.webp",
-      "bytes": 58368,
-      "sha256": "aef758c26db880264dde050ac0a54fac610ee10170dc4de3eebeb6505a655ca2",
+      "bytes": 58510,
+      "sha256": "5cd4369d4db9600f6b9950497e3e2204ca4603a0d527a963f1966a5362183bcb",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/05-960.webp",
-      "bytes": 209732,
-      "sha256": "db330686a6040c65a2c487278f71d1c8dd01ffd0a5c656eeeb03f766ddc1c409",
+      "bytes": 209996,
+      "sha256": "f010cd999d09d53b77a8b02265eccace038e43a27e70baa2c996bc3a1be9d6f4",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/06-1080.webp",
-      "bytes": 148598,
-      "sha256": "883f3e61411340d338d1eed8cacad851768a12a958371e37a3f4f1fee5441c6f",
+      "bytes": 145936,
+      "sha256": "401b51e219170491f9eadcd9dd779009205161ba1f40091a986b331de9c83881",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/06-480.webp",
-      "bytes": 39758,
-      "sha256": "a8040b985fc4e60454ef82ca000fb168d96c2b9cb8934988816c3ad72bb185bc",
+      "bytes": 39156,
+      "sha256": "35d49a5ad4b808747efa88b7d23c4cb743814c2555ff890ee90c269f4e7c0c39",
       "kind": "copied"
     },
     {
       "path": "public/assets/img/fleet/toyota-yaris/06-960.webp",
-      "bytes": 125280,
-      "sha256": "9975471e1dfc38b322e14e0e2ceea8d84365be267dd7049c25ab0944d15e3826",
+      "bytes": 122996,
+      "sha256": "939fa812f8dc8fc3665edcc57346057046081549306140e5167925bf22ecf410",
       "kind": "copied"
     },
     {
@@ -1689,14 +1671,14 @@
     },
     {
       "path": "public/assets/models/karoq-LICENSE.txt",
-      "bytes": 2814,
-      "sha256": "cf4ffd1b2c82ee177fc54ef9be7586a0c1e02b2a2fe3a469f2940f12ce6cbcdb",
+      "bytes": 2738,
+      "sha256": "ed3e371b92eccc5a8903782100a29cf61566dccedabfb4b9043084b7c6e68653",
       "kind": "copied"
     },
     {
       "path": "public/assets/models/karoq-manifest.json",
-      "bytes": 3478,
-      "sha256": "8e8a47a8b2ca58557606cd453a0bc56461ecdb55c89a35001f446938e97b8c92",
+      "bytes": 3447,
+      "sha256": "b10d0f1eba501730425dfad0097592e81b14350e4026b53b6e7d4017b4d05085",
       "kind": "copied"
     },
     {
@@ -1743,26 +1725,26 @@
     },
     {
       "path": "sections/atlas.html",
-      "bytes": 6033,
-      "sha256": "14a061691ca7532ec69040258bc67987d516532b0357c3fdf613479927524e26",
+      "bytes": 6052,
+      "sha256": "e321f02de2ebc8255db37eb0a197b92f1fa4372c75ca617f7dd0b22796e8d017",
       "kind": "copied"
     },
     {
       "path": "sections/contact.html",
-      "bytes": 17723,
-      "sha256": "63d876b68b88c22a05d82fe085b976a988c9bd7b711a7b28a829fc4658387865",
+      "bytes": 17729,
+      "sha256": "3eb5beadb90166cd40a2263cc6ae871263526cd250ec5f1342dd49b48d22ff0d",
       "kind": "copied"
     },
     {
       "path": "sections/cover.html",
-      "bytes": 9111,
-      "sha256": "250dadfa3e09070ee8843264cc9333ee2d71339372b4454ec9a68af43d6f837e",
+      "bytes": 9055,
+      "sha256": "03f7fc0e8bfa1abba096cbaea220eae6c2a79cab382e06ab5275bd2a86e7a9ed",
       "kind": "copied"
     },
     {
       "path": "sections/fleet.html",
-      "bytes": 2807,
-      "sha256": "fa0e1a901ae2bf083c54e87791afa8d742d9e830b6ab80a63f7401758585613d",
+      "bytes": 2895,
+      "sha256": "0b45c46afd300134e06e56be73fb98d01da27f8c0bc6fedf51cd8f41c0fe9990",
       "kind": "copied"
     },
     {
@@ -1785,8 +1767,8 @@
     },
     {
       "path": "sections/price.html",
-      "bytes": 11433,
-      "sha256": "d79fb660ce4907496a182c080dc2e59dd62e88b606262a969c586866a225b118",
+      "bytes": 10472,
+      "sha256": "dcb888e094f0ad9cc3b35f4cd06b3f757b9e81f3ae404120049ede0cd6ac8124",
       "kind": "copied"
     },
     {
@@ -1797,14 +1779,14 @@
     },
     {
       "path": "sections/rental-info.html",
-      "bytes": 5363,
-      "sha256": "c82d5dca6b251440c99812580dfdd56c491ba8ca185487a941a25bfa2431ac42",
+      "bytes": 5681,
+      "sha256": "49a2dd3bf69306f68c1eb99d9eda0424235c42161477499fd6902c28285fc872",
       "kind": "copied"
     },
     {
       "path": "sections/route.html",
-      "bytes": 7589,
-      "sha256": "6317d54745dfcf13bfc658de8feb56cdc6f58b81f7c501b4ac92d15bc1f3c931",
+      "bytes": 7519,
+      "sha256": "793c7d56fe1dfbe8c6ca3e7a13a705f0bd10dfe5a06a5aa40a1d2070281d37e7",
       "kind": "copied"
     },
     {
@@ -1815,8 +1797,8 @@
     },
     {
       "path": "sections/terms.html",
-      "bytes": 5823,
-      "sha256": "00aa8c3ab857fd10541193d0fedbf3a0b2ef5721c6ae578be5296ffab61694a8",
+      "bytes": 5754,
+      "sha256": "f2f91a6df589dcd0589b981c48b73d5a8de4bf4ca9311888f35e8b6a130caaeb",
       "kind": "copied"
     },
     {
@@ -1827,8 +1809,8 @@
     },
     {
       "path": "vite.config.js",
-      "bytes": 5123,
-      "sha256": "630360d9dbe1f3220fb81f58c6e38bd041f34be79420ea2d8f5f0eb0b5837a50",
+      "bytes": 4182,
+      "sha256": "f6ef1a675108d4cd8e579bbbce33df0bf7f8e96e0dbaf3a1876bbe1784ea36fa",
       "kind": "copied"
     }
   ],

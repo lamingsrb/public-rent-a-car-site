@@ -141,7 +141,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#686e73",
+c:"#686d72",
 f:"webp"
 },
 "/assets/img/fleet/mercedes-v/02":{
@@ -152,7 +152,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#686d73",
+c:"#676c72",
 f:"webp"
 },
 "/assets/img/fleet/mercedes-v/03":{
@@ -163,7 +163,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#7a756e",
+c:"#7a756d",
 f:"webp"
 },
 "/assets/img/fleet/mercedes-v/04":{
@@ -174,7 +174,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#727374",
+c:"#717272",
 f:"webp"
 },
 "/assets/img/fleet/mercedes-v/05":{
@@ -359,7 +359,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#656b71",
+c:"#646b70",
 f:"webp"
 },
 "/assets/img/fleet/skoda-karoq/02":{
@@ -370,7 +370,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#606973",
+c:"#5f6872",
 f:"webp"
 },
 "/assets/img/fleet/skoda-karoq/03":{
@@ -381,7 +381,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#727a83",
+c:"#727a82",
 f:"webp"
 },
 "/assets/img/fleet/skoda-karoq/04":{
@@ -392,7 +392,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#7b7a78",
+c:"#7a7978",
 f:"webp"
 },
 "/assets/img/fleet/skoda-karoq/05":{
@@ -403,7 +403,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#6b6c6c",
+c:"#6a6b6b",
 f:"webp"
 },
 "/assets/img/fleet/skoda-karoq/06":{
@@ -532,7 +532,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#696d78",
+c:"#686c78",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/02":{
@@ -543,7 +543,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#636770",
+c:"#62666f",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/03":{
@@ -554,7 +554,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#7a7a7d",
+c:"#79797c",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/04":{
@@ -565,7 +565,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#7b7776",
+c:"#7a7775",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/05":{
@@ -576,7 +576,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#727173",
+c:"#716f71",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/06":{
@@ -587,7 +587,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#757880",
+c:"#74787f",
 f:"webp"
 },
 "/assets/img/fleet/skoda-superb-2/07":{
@@ -654,20 +654,13 @@ f:"webp"
 },
 "/assets/img/fleet/toyota-corolla-2/card":{
 w:[
-410
+480,
+960,
+1440
 ],
-r:1.5185,
+r:1.6717,
 a:false,
-c:"#c7c7c7",
-f:"webp"
-},
-"/assets/img/fleet/toyota-corolla-2/cut":{
-w:[
-410
-],
-r:2.05,
-a:true,
-c:"#949494",
+c:"#716c60",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris/01":{
@@ -711,7 +704,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#6a6d6d",
+c:"#6a6c6d",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris/05":{
@@ -722,7 +715,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#5c6266",
+c:"#5c6166",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris/06":{
@@ -733,7 +726,7 @@ w:[
 ],
 r:0.8003,
 a:false,
-c:"#4c525b",
+c:"#4b525a",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris/07":{
@@ -819,7 +812,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#6e7071",
+c:"#6e6f70",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris-cross/05":{
@@ -830,7 +823,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#71706c",
+c:"#716f6c",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris-cross/06":{
@@ -841,7 +834,7 @@ w:[
 ],
 r:0.8,
 a:false,
-c:"#565655",
+c:"#555553",
 f:"webp"
 },
 "/assets/img/fleet/toyota-yaris-cross/07":{

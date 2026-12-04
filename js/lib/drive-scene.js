@@ -1,6 +1,8 @@
 // One directed world and one scroll playhead. The CC BY licensed 2019 Karoq is
 // not a reconstruction of the client's individual 2021 Sportline vehicle.
 // Provenance: /assets/models/karoq-LICENSE.txt and karoq-manifest.json.
+import { COLUMN_PARTS, PX, WHEELS, WHEEL_R, partPathD } from './column-geometry.js'
+
 export const DRIVE_JOURNEY = Object.freeze({ start: .16, end: 1, distance: 36 })
 export function driveTravelDistance(progress) {
   const t = Math.max(0, Math.min(1, (progress - DRIVE_JOURNEY.start) / (DRIVE_JOURNEY.end - DRIVE_JOURNEY.start)))
@@ -235,34 +237,32 @@ export async function mountDriveScene(host, options = {}) {
     }
   })
   car.updateMatrixWorld(true)
-  // Two runtime overlays replace the source SO plates. GLB vertices and UVs
-  // remain unchanged; this graphic is not the client's actual registration.
-  const plateText = 'BG 099-ST'
+  // The two plate planes share the brand artwork and follow the source geometry.
+  const plateBrand = 'Public Rent a Car'
   const plateCanvas = document.createElement('canvas')
   plateCanvas.width = 1024; plateCanvas.height = 224
   const plateContext = plateCanvas.getContext('2d')
-  plateContext.fillStyle = '#f5f3ed'; plateContext.fillRect(0, 0, 1024, 224)
-  plateContext.strokeStyle = '#20252a'; plateContext.lineWidth = 12
+  plateContext.fillStyle = '#141a22'; plateContext.fillRect(0, 0, 1024, 224)
+  plateContext.strokeStyle = '#c2aa78'; plateContext.lineWidth = 6
   plateContext.strokeRect(8, 8, 1008, 208)
-  plateContext.fillStyle = '#173977'; plateContext.fillRect(16, 16, 78, 192)
-  plateContext.fillStyle = '#ffffff'; plateContext.font = 'bold 31px Arial, sans-serif'
-  plateContext.fillText('SRB', 22, 190)
-  plateContext.fillStyle = '#bb2632'
-  plateContext.beginPath(); plateContext.moveTo(337, 53); plateContext.lineTo(385, 53)
-  plateContext.lineTo(382, 132); plateContext.quadraticCurveTo(361, 160, 340, 132)
-  plateContext.closePath(); plateContext.fill()
-  plateContext.fillStyle = '#ffffff'; plateContext.fillRect(357, 61, 9, 79); plateContext.fillRect(342, 91, 38, 10)
-  plateContext.strokeStyle = '#d4a546'; plateContext.lineWidth = 6
-  plateContext.beginPath(); plateContext.moveTo(340, 45); plateContext.lineTo(345, 29)
-  plateContext.lineTo(359, 41); plateContext.lineTo(375, 29); plateContext.lineTo(382, 45); plateContext.stroke()
-  plateContext.fillStyle = '#11171c'
-  plateContext.font = 'bold 147px "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif'
-  plateContext.fillText('BG', 111, 168, 214)
-  plateContext.fillText('099-ST', 407, 168, 585)
-  plateContext.fillStyle = '#8b9196'
-  for (const x of [118, 960]) for (const y of [26, 197]) {
-    plateContext.beginPath(); plateContext.arc(x, y, 4, 0, Math.PI * 2); plateContext.fill()
+  plateContext.font = 'bold 86px system-ui, sans-serif'
+  plateContext.textBaseline = 'middle'
+  const markScale = .51, markWidth = 210 * markScale, gap = 42
+  const textWidth = Math.min(plateContext.measureText(plateBrand).width, 720)
+  const markX = (plateCanvas.width - markWidth - gap - textWidth) / 2
+  plateContext.fillStyle = '#ffffff'
+  plateContext.fillText(plateBrand, markX + markWidth + gap, plateCanvas.height / 2, textWidth)
+  plateContext.save()
+  plateContext.translate(markX, (plateCanvas.height - 300 * markScale) / 2)
+  plateContext.scale(markScale, markScale)
+  plateContext.strokeStyle = '#e3cb95'
+  plateContext.lineWidth = 14
+  plateContext.lineCap = plateContext.lineJoin = 'round'
+  for (const part of COLUMN_PARTS) plateContext.stroke(new Path2D(partPathD(part)))
+  for (const [x, y] of WHEELS) {
+    plateContext.beginPath(); plateContext.arc(x, y, WHEEL_R / PX, 0, Math.PI * 2); plateContext.stroke()
   }
+  plateContext.restore()
   const plateTexture = new CanvasTexture(plateCanvas)
   plateTexture.colorSpace = SRGBColorSpace
   plateTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
@@ -551,7 +551,7 @@ export async function mountDriveScene(host, options = {}) {
         calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, lastRenderMs: Math.round(lastRenderMs * 100) / 100,
         car: car.position.toArray().map(n => +n.toFixed(4)), lens: +camera.zoom.toFixed(4),
         wheels: wheels.length, wheelRoll: +(wheels[0]?.object.rotation.x || 0).toFixed(4), duplicateMeshes,
-        plateText, BGplateCount: plates.length, plateScreenBounds, carScreenBounds, carScreenHull: projected.carScreenHull, projectionStats: projected.projectionStats,
+        plateBrand, plateCount: plates.length, plateScreenBounds, carScreenBounds, carScreenHull: projected.carScreenHull, projectionStats: projected.projectionStats,
         palette: { background: `#${scene.background.getHexString()}`, road: `#${roadMaterial.color.getHexString()}`, structure: `#${structures[0].material.color.getHexString()}`, markings: `#${roadPaint.color.getHexString()}`, body: `#${bodyMaterial?.color.getHexString() ?? '000000'}` },
         lighting: { exposure: renderer.toneMappingExposure, ambient: ambient.intensity, key: key.intensity, rim: rim.intensity, fill: fill.intensity },
         structures: { total: structures.length, visible: structures.filter(s => s.mesh.visible).length, meaningfulVisible: structureScreenBounds.filter(s => s.nearWhole).length, screenBounds: projected.screenBounds, opacities: structures.map(s => +s.material.opacity.toFixed(3)) },

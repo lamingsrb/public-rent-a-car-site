@@ -2,7 +2,6 @@
 // atlas.js — section 07 "Locations" (slot E, brief 5.7)
 // ====================================
 // Data: PLACES is the only place addresses / pin positions / Maps links are defined. SR display names come from i18n (atlas.place.*).
-//   {{DOBRACINA_NO}} is replaced at build time (vite.config.js); empty by default, so the name is trimmed before use.
 // Branches (brief 7.6), exclusive:
 //   static (REDUCED | lite | static mode | stage does not fit the viewport) -> diagram fully drawn, cards stacked, nothing animates
 //   desktop && full  -> pin 1.0 vh (ScrollTrigger id atlas-pin): three steps (pin drops, route draws, card activates)
@@ -34,18 +33,17 @@ export const PLACES = [
     id: 'dobracina',
     x: 960,
     y: 520,
-    name: 'Dobračina, Belgrade {{DOBRACINA_NO}}',
-    maps: null, // CLIENT-CONFIRM: no Maps link until the street number is confirmed (brief 11.2)
+    name: 'Dobračina 59, Belgrade',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Dobra%C4%8Dina+59+Beograd',
   },
 ]
 
-const SHOW_UNCONFIRMED = import.meta.env.VITE_SHOW_UNCONFIRMED === '1'
 const VB_W = 1200
 const VB_H = 720
 
-/** Display name for a place in the current language, whitespace-normalised (the empty number token leaves a trailing space). */
+/** Display name for a place in the current language. */
 function placeName(p) {
-  return tr('atlas.place.' + p.id, p.name).replace(/\s+/g, ' ').trim()
+  return tr('atlas.place.' + p.id, p.name)
 }
 
 function navOffset() {
@@ -60,7 +58,7 @@ function pinOf(root, id) {
   return root.querySelector(`.atlas__pin[data-place="${id}"]`)
 }
 
-/** Positions from PLACES, Ask/Maps hrefs, dev badge. Safe to call again after a language swap. */
+/** Positions from PLACES and Ask/Maps hrefs. Safe to call again after a language swap. */
 function wireData(root) {
   PLACES.forEach((p) => {
     const pin = pinOf(root, p.id)
@@ -79,22 +77,9 @@ function wireData(root) {
     }
     const maps = card.querySelector('[data-maps]')
     if (maps) {
-      if (p.maps) {
-        maps.setAttribute('href', p.maps)
-        maps.setAttribute('target', '_blank')
-        maps.setAttribute('rel', 'noopener')
-      } else {
-        maps.remove()
-      }
-    }
-    if (SHOW_UNCONFIRMED && !p.maps) {
-      let badge = card.querySelector('.atlas__badge')
-      if (!badge) {
-        badge = document.createElement('span')
-        badge.className = 'chip atlas__badge'
-        card.querySelector('.atlas__card-head')?.after(badge)
-      }
-      badge.textContent = tr('atlas.confirmBadge', 'address number to confirm')
+      maps.setAttribute('href', p.maps)
+      maps.setAttribute('target', '_blank')
+      maps.setAttribute('rel', 'noopener')
     }
   })
 }

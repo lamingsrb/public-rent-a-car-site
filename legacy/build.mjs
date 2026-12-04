@@ -95,6 +95,15 @@ function image(vehicle, { detail = false, priority = false } = {}) {
   return `<img src="${escape(imageUrl)}"${srcset} alt="${escape(name(vehicle))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
 }
 
+const PHOTO_COPY = {
+  en: ['Illustrative photograph', 'Resized and branded plate'],
+  sr: ['Ilustrativna fotografija', 'Prilagođena veličina i dodat logo na tablicu'],
+  de: ['Beispielfoto', 'Bildgröße angepasst und Kennzeichen mit Logo versehen'],
+  it: ['Fotografia illustrativa', 'Immagine ridimensionata con logo sulla targa'],
+  ru: ['Иллюстративная фотография', 'Размер изменён, на номер добавлен логотип'],
+  tr: ['Temsili fotoğraf', 'Boyut düzenlendi ve plakaya logo eklendi'],
+}
+
 function pageText(page) {
   const copy = LOCALES[page.lang]
   switch (page.kind) {
@@ -116,12 +125,15 @@ function metadata(page, origin, indexable) {
   const title = `${heading} | Public Rent a Car`
   const canonical = origin + page.path
   const alternate = lang => escape(origin + correspondingPath(page, lang))
+  const vehicleImage = page.vehicle ? origin + `${page.vehicle.card.base}-${page.vehicle.card.widths[0]}.webp` : null
+  const credit = page.vehicle?.card.credit
   const schema = page.kind === 'vehicle' ? {
     '@context': 'https://schema.org', '@type': 'Vehicle', name: name(page.vehicle), url: canonical,
     vehicleModelDate: String(page.vehicle.year), seatingCapacity: page.vehicle.seats,
-    image: origin + `${page.vehicle.card.base}-${page.vehicle.card.widths[0]}.webp`,
+    image: credit ? { '@type': 'ImageObject', contentUrl: vehicleImage, creditText: credit.author,
+      creator: { '@type': 'Person', name: credit.author }, license: credit.license_url } : vehicleImage,
   } : { '@context': 'https://schema.org', '@type': 'WebPage', name: heading, description, url: canonical, inLanguage: LOCALES[page.lang].tag }
-  const ogImage = page.vehicle ? schema.image : `${origin}/assets/img/og-image.jpg`
+  const ogImage = vehicleImage || `${origin}/assets/img/og-image.jpg`
   return `<title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   ${indexable ? '' : '<meta name="robots" content="noindex, nofollow">'}
@@ -191,6 +203,7 @@ function card(lang, vehicle, index) {
       <p class="catalog-meta" id="model-${vehicle.id}">${copy.groups[vehicle.category.key]} · ${vehicle.year}</p>
       <h2 id="car-${vehicle.id}">${escape(name(vehicle))}</h2>
       <p>${copy.transmission[vehicle.transmission.key]} · ${vehicle.seats} ${copy.spec.seats.toLocaleLowerCase(lang)}</p>
+      ${vehicle.card.credit ? `<p class="catalog-photo-credit">${escape(PHOTO_COPY[lang][0])} · ${escape(vehicle.card.credit.author)} · ${escape(vehicle.card.credit.license)}</p>` : ''}
       <span aria-hidden="true" class="catalog-card__more">${copy.details} ↗</span>
     </div>
   </a></article>`
@@ -219,10 +232,13 @@ function vehiclePage(page) {
   }
   const amount = new Intl.NumberFormat(copy.tag, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(vehicle.price_from_eur)
   const description = vehicle.description?.[lang]
+  const credit = vehicle.card.credit
   return `<a class="catalog-back" href="${categoryLink(lang, vehicle.category.key)}">‹ ${copy.groups[vehicle.category.key]}</a>
     ${lead(title, description)}
     <div class="catalog-vehicle">
-      <div class="catalog-vehicle__image">${image(vehicle, { detail: true, priority: true })}</div>
+      ${credit ? `<figure class="catalog-credited-photo"><div class="catalog-vehicle__image">${image(vehicle, { detail: true, priority: true })}</div>
+      <figcaption class="catalog-photo-credit">${escape(PHOTO_COPY[lang][0])} · <a href="${escape(credit.source)}">${escape(credit.author)}</a> · <a href="${escape(credit.license_url)}">${escape(credit.license)}</a> · ${escape(PHOTO_COPY[lang][1])}</figcaption></figure>`
+        : `<div class="catalog-vehicle__image">${image(vehicle, { detail: true, priority: true })}</div>`}
       <div class="catalog-vehicle__summary">
         <dl class="catalog-specs">${Object.entries(rows).filter(([, value]) => value != null && value !== '').map(([key, value]) => `<div><dt>${copy.spec[key]}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
         ${vehicle.price_from_eur == null ? '' : `<p class="catalog-price"><strong>${escape(amount)}</strong> ${copy.price}</p>`}
@@ -243,7 +259,7 @@ function contactPage(page) {
       <section><h2>${copy.locations}</h2><ul>
         <li>${AIRPORT[lang] ? `<a href="${AIRPORT[lang].path}">${copy.airport}</a>` : copy.airport} · <a href="${map('Belgrade Nikola Tesla Airport')}">${copy.maps}</a></li>
         <li>${copy.milos} · <a href="${map('Kneza Milosa 14 Belgrade')}">${copy.maps}</a></li>
-        <li>${copy.dobracina}</li>
+        <li>${copy.dobracina} · <a href="${map('Dobračina 59, Beograd')}">${copy.maps}</a></li>
       </ul><p>${copy.locationNote}</p></section>
       <div class="catalog-actions"><a class="btn btn--ink" href="${quoteLink(lang)}">${copy.quote} <span aria-hidden="true">↗</span></a><a href="${quoteLink(lang, { anchor: 'contact-message' })}">${copy.message} <span aria-hidden="true">↗</span></a></div>
     </div>`

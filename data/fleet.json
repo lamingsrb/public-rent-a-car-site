@@ -1,8 +1,8 @@
 {
  "generated_from": "archive extract (prc/data) via scripts/build_fleet_data.py",
  "price_note": {
-  "en": "Daily starting price*. The daily price includes tax, insurance and unlimited mileage unless a promotional price says otherwise. Final price depends on rental period and season — ask us for a quote.",
-  "sr": "Početna dnevna cena*. Dnevna cena uključuje porez, osiguranje i neograničenu kilometražu, osim ako promotivna cena ne kaže drugačije. Konačna cena zavisi od dužine najma i sezone — zatražite ponudu."
+  "en": "Daily starting price*. The final price depends on rental period and season. Ask us for a quote.",
+  "sr": "Početna dnevna cena*. Konačna cena zavisi od trajanja iznajmljivanja i sezone. Zatražite ponudu."
  },
  "equipment": {
   "en": "Air conditioning, navigation, USB port, Bluetooth, parking sensors, driving assistance",
@@ -69,7 +69,6 @@
    "sr": "Hečbek",
    "vehicle_ids": [
     "polo-comfort",
-    "skoda-fabia-2",
     "skoda-fabia",
     "skoda-scala",
     "toyota-yaris"
@@ -93,7 +92,6 @@
    "vehicle_ids": [
     "skoda-octavia",
     "skoda-superb-2",
-    "skoda-superb",
     "toyota-corolla-2"
    ]
   }
@@ -155,64 +153,6 @@
    },
    "photos": [],
    "source_url": "https://publicrentacar.rs/cars/polo-comfort/",
-   "notes": []
-  },
-  {
-   "id": "skoda-fabia-2",
-   "name": "Škoda Fabia",
-   "brand": "Škoda",
-   "model_short": "Fabia",
-   "model": "Fabia Ambition 1.0 TSI",
-   "category": {
-    "key": "hatchback",
-    "en": "Hatchback",
-    "sr": "Hečbek"
-   },
-   "year": 2018,
-   "transmission": {
-    "key": "manual",
-    "en": "Manual",
-    "sr": "Manuelni"
-   },
-   "fuel": {
-    "key": "petrol",
-    "en": "Petrol",
-    "sr": "Benzin",
-    "raw": "Petrol"
-   },
-   "hp": 75,
-   "kw": 55,
-   "cc": 999,
-   "seats": 5,
-   "doors": 5,
-   "trunk_l": 330,
-   "trunk_raw": "330 L",
-   "color": {
-    "key": "white",
-    "en": "White",
-    "sr": "Bela"
-   },
-   "price_from_eur": 20.0,
-   "price_raw": "€20 /Daily Starting Price*",
-   "description": {
-    "en": "A practical city car that is easy to drive and park, with low fuel consumption. Ideal for short distances, city driving, and clients looking for an economical and reliable solution.",
-    "sr": "Praktičan gradski automobil koji se lako vozi i parkira, uz malu potrošnju goriva. Idealan za kraće relacije, gradske vožnje i klijente koji traže ekonomično i pouzdano rešenje."
-   },
-   "card": {
-    "base": "/assets/img/fleet/skoda-fabia-2/card",
-    "cut": "/assets/img/fleet/skoda-fabia-2/cut",
-    "widths": [
-     410
-    ],
-    "ratio": 1.5185,
-    "alt": {
-     "en": "Škoda Fabia (white) — Public Rent a Car Belgrade",
-     "sr": "Škoda Fabia (bela) — Public Rent a Car Beograd"
-    },
-    "src": "2026-07-7.png"
-   },
-   "photos": [],
-   "source_url": "https://publicrentacar.rs/cars/skoda-fabia-2/",
    "notes": []
   },
   {
@@ -818,16 +758,24 @@
    },
    "card": {
     "base": "/assets/img/fleet/toyota-corolla-2/card",
-    "cut": "/assets/img/fleet/toyota-corolla-2/cut",
+    "cut": null,
     "widths": [
-     410
+     480,
+     960,
+     1440
     ],
-    "ratio": 1.5185,
+    "ratio": 1.6717,
     "alt": {
-     "en": "Toyota Corolla (white) — Public Rent a Car Belgrade",
-     "sr": "Toyota Corolla (bela) — Public Rent a Car Beograd"
+     "en": "2026 Toyota Corolla Sedan, illustrative photograph",
+     "sr": "Toyota Corolla Sedan 2026, ilustrativna fotografija"
     },
-    "src": "2026-07-12.png"
+    "src": "2026-corolla-sedan-elise240sx.jpg",
+    "credit": {
+     "author": "Elise240SX",
+     "source": "https://commons.wikimedia.org/wiki/File:2026_Toyota_Corolla_LE_in_Celestite,_front_right,_2026-10-27.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
    },
    "photos": [],
    "source_url": "https://publicrentacar.rs/cars/toyota-corolla-2/",
@@ -1146,64 +1094,6 @@
     }
    ],
    "source_url": "https://publicrentacar.rs/cars/skoda-karoq/",
-   "notes": []
-  },
-  {
-   "id": "skoda-superb",
-   "name": "Škoda Superb",
-   "brand": "Škoda",
-   "model_short": "Superb",
-   "model": "Superb Style 2.0 TDI 4x4",
-   "category": {
-    "key": "sedan",
-    "en": "Sedan",
-    "sr": "Limuzina"
-   },
-   "year": 2021,
-   "transmission": {
-    "key": "automatic",
-    "en": "Automatic",
-    "sr": "Automatik"
-   },
-   "fuel": {
-    "key": "diesel",
-    "en": "Diesel",
-    "sr": "Dizel",
-    "raw": "Diesel"
-   },
-   "hp": 200,
-   "kw": 147,
-   "cc": 1968,
-   "seats": 5,
-   "doors": 5,
-   "trunk_l": 625,
-   "trunk_raw": "625 L",
-   "color": {
-    "key": "black",
-    "en": "Black",
-    "sr": "Crna"
-   },
-   "price_from_eur": 37.0,
-   "price_raw": "€37 /Daily Starting Price*",
-   "description": {
-    "en": "An ideal choice for business trips and longer journeys. Its spacious interior, high level of comfort, and premium driving experience make it the perfect vehicle for clients who want more space, comfort, and elegance.",
-    "sr": "Idealan izbor za poslovna putovanja i duže relacije. Prostran enterijer, visok nivo udobnosti i premium osećaj u vožnji čine ga savršenim vozilom za klijente koji žele više prostora, komfora i elegancije."
-   },
-   "card": {
-    "base": "/assets/img/fleet/skoda-superb/card",
-    "cut": "/assets/img/fleet/skoda-superb/cut",
-    "widths": [
-     410
-    ],
-    "ratio": 1.5185,
-    "alt": {
-     "en": "Škoda Superb (black) — Public Rent a Car Belgrade",
-     "sr": "Škoda Superb (crna) — Public Rent a Car Beograd"
-    },
-    "src": "2026-07-15.png"
-   },
-   "photos": [],
-   "source_url": "https://publicrentacar.rs/cars/skoda-superb/",
    "notes": []
   },
   {

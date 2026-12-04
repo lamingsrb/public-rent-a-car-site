@@ -125,8 +125,8 @@
   ],
   "runtimePresentation": {
     "paint": "Natural silver material response",
-    "registrationGraphic": "BG 099-ST",
-    "registrationNotice": "Illustrative Serbian BG graphic on two runtime CanvasTexture planes; not the actual rental vehicle registration. Source plate meshes are hidden without changing GLB geometry or UVs.",
+    "registrationGraphic": "Public Rent a Car",
+    "registrationNotice": "Public Rent a Car mark and wordmark on two runtime CanvasTexture planes. Source plate meshes are hidden without changing GLB geometry or UVs.",
     "journeyMetres": 36,
     "journeyProgress": [0.16, 1],
     "wheelRadiusMetres": 0.345

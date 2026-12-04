@@ -8,7 +8,7 @@ export const EN_COMMON = {
   'common.price.from': 'from €{n} / day*',
   'common.price.note': 'Daily starting price. The final price depends on rental period and season. Ask us for a quote',
   'common.price.noteStar': '* Daily starting price. The final price depends on rental period and season. Ask us for a quote',
-  'common.price.included': 'The daily price includes tax and unlimited mileage, unless a promotional price says otherwise',
+  'common.price.included': 'The daily price includes tax',
   'common.vat': 'VAT',
   'common.cta.message': 'Message us',
   'common.cta.call': 'Call',

@@ -10,7 +10,7 @@ const maxTracked = 1_000
 const locations = new Map([
   ['airport', 'Belgrade Nikola Tesla Airport'],
   ['milos', 'Kneza Miloša 14'],
-  ['dobracina', 'Dobračina'],
+  ['dobracina', 'Dobračina 59'],
   ['other', 'Other location (confirm with customer)'],
 ])
 const vehicles = new Map(fleet.vehicles.map((vehicle) => [vehicle.id, vehicle]))

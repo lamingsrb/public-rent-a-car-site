@@ -122,7 +122,12 @@
 .fleet-showroom.compact-fleet .fleet__dialog {color:#17212c;background:#ffffff;--ink:#17212c;--ink-2:#44575d;--ink-3:#52656b;--text:#17212c;--text-2:#44575d;--text-3:#52656b;--paper:#ffffff;--paper-2:#f5f6f7;--paper-3:#edf0f2;--card:#fff;--line:#17212c26;--line-ui:#536d60;--focus:#17212c;--focus-halo:#ffffff;border:1px solid #d2d7dc;border-radius:14px;box-shadow:0 25px 100px #0008}
 .fleet-showroom .fleet__dialog::backdrop {background:#07121cc4;backdrop-filter:blur(8px)}
 .fleet-showroom .fleet__dlg-title {color:#17212c}
+.fleet-showroom .fleet__dlg-credit {font-size:11px;line-height:1.45;color:var(--ink-2);padding:8px 10px}
+.fleet-showroom.compact-fleet .fleet__tile .fleet__render.is-photograph .fleet__img {mix-blend-mode:normal}
 .fleet-showroom .fleet__dlg-main {background:#f5f6f7}
+.fleet-showroom .fleet__dlg-main.is-render:has(.is-photograph) {height:auto;min-height:0;padding:0}
+.fleet-showroom .fleet__dlg-main.is-render .fleet__render.is-photograph {padding:0;max-width:none;border-radius:0;background:none}
+.fleet-showroom .fleet__dlg-main.is-render .fleet__render.is-photograph .fleet__img {position:static;display:block;max-width:none}
 .fleet-showroom .fleet__dlg-actions {background:#ffffff}
 .fleet-showroom .fleet__dlg-close {background:#ffffff;color:#17212c;border-color:#a2b6ae}
 @media(hover:hover) and (pointer:fine) {

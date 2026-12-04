@@ -37,6 +37,8 @@ const EN = {
   'fleet.catalogItem': 'Model {n}',
   'fleet.cars.other': 'Models shown: {n}',
   'fleet.illustrative': 'Illustrative image',
+  'fleet.illustrativePhoto': 'Illustrative photograph',
+  'fleet.photoEdits': 'Resized and branded plate',
   'fleet.illustrativeColour': 'Illustrative image · colour: {c}',
   'fleet.details': 'Details',
   'fleet.detailsAria': 'Details: {car}',
@@ -189,10 +191,11 @@ function renderHTML(v, { eager = false, sizes = '(min-width: 768px) 340px, 78vw'
   const cut = hasCut(v)
   const base = cut ? v.card.cut : v.card.base
   const colourNote = COLOUR_NOTE.has(v.id)
-  const tag = colourNote ? T('fleet.illustrativeColour', { c: (v.color && v.color[L()]) || '' }) : T('fleet.illustrative')
+  const tag = v.card.credit ? T('fleet.illustrativePhoto')
+    : colourNote ? T('fleet.illustrativeColour', { c: (v.color && v.color[L()]) || '' }) : T('fleet.illustrative')
   return (
-    `<span class="fleet__render${cut ? '' : ' is-mat'}">${cut ? '<i class="fleet__ground"></i>' : ''}` +
-    img(base, { alt: cardAlt(v), sizes, width: 410, eager, cls: 'fleet__img' }) +
+    `<span class="fleet__render${cut ? '' : ' is-mat'}${v.card.credit ? ' is-photograph' : ''}">${cut ? '<i class="fleet__ground"></i>' : ''}` +
+    img(base, { alt: v.card.credit ? v.card.alt[L()] : cardAlt(v), sizes, width: v.card.widths[0], eager, cls: 'fleet__img' }) +
     `</span><span class="fleet__tag">${esc(tag)}</span>`
   )
 }
@@ -924,6 +927,12 @@ function startLoopingGallery() {
     const { deltaMode, deltaX, deltaY } = event
     if (!event.cancelable || event.shiftKey || Math.abs(deltaX) >= Math.abs(deltaY)) return
 
+    // Expose the full second row before converting a vertical wheel gesture.
+    // Otherwise the left-hand cards slide away while that row is below the fold.
+    const bounds = track.getBoundingClientRect()
+    if (deltaY > 0 && bounds.bottom > window.innerHeight + 1) return
+    if (deltaY < 0 && bounds.top < navPx() - 1) return
+
     const left = track.scrollLeft
     const remaining = deltaY > 0 ? max - left : left
     // At either edge, leave vertical scrolling to the page.
@@ -1132,6 +1141,7 @@ function thumbHTML(v, s, i) {
 
 function dialogHTML(v) {
   const label = carLabel(v)
+  const credit = v.card.credit
   const rows = specRows(v)
   const desc = v.id === 'toyota-yaris' ? T('fleet.yaris') : v.description ? v.description[L()] : ''
   const equip = (FLEET.equipment && FLEET.equipment[L()]) || ''
@@ -1145,6 +1155,7 @@ function dialogHTML(v) {
     `<div class="fleet__dlg-gallery" style="--stage:${STAGE[v.category.key]}">` +
     `<div class="fleet__dlg-main${slides[slideIx].kind === 'render' ? ' is-render' : ''}" data-main>${slideHTML(v, slides[slideIx])}</div>` +
     (slides.length > 1 ? `<div class="fleet__thumbs" role="group" aria-label="${esc(T('fleet.gallery'))}" data-thumbs>${slides.map((s, i) => thumbHTML(v, s, i)).join('')}</div>` : '') +
+    (credit ? `<p class="fleet__dlg-credit"><a href="${esc(credit.source)}">${esc(credit.author)}</a> · <a href="${esc(credit.license_url)}">${esc(credit.license)}</a> · ${esc(T('fleet.photoEdits'))}</p>` : '') +
     `</div>` +
     `<div class="fleet__dlg-info">` +
     `<p class="folio"><span class="folio__tick"></span><span>${esc(groupLabel(v.category.key))}${n ? ` · ${pad2(n)}` : ''}</span></p>` +

@@ -4,7 +4,7 @@
   "common.price.from": "od {n} € / dan*",
   "common.price.note": "Početna dnevna cena. Konačna cena zavisi od dužine najma i sezone. Zatražite ponudu",
   "common.price.noteStar": "* Početna dnevna cena. Konačna cena zavisi od dužine najma i sezone. Zatražite ponudu",
-  "common.price.included": "Dnevna cena uključuje porez i neograničenu kilometražu, osim ako promotivna cena ne kaže drugačije",
+  "common.price.included": "Dnevna cena uključuje porez",
   "common.vat": "PDV",
   "common.cta.message": "Pišite nam",
   "common.cta.call": "Pozovite",

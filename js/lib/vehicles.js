@@ -3,8 +3,7 @@
 // ====================================
 // Exports: GROUP_ORDER, getVehicles(), getVehicle(id), vehicleName(v, lang), vehicleLabel(v, lang), priceLabel(v, lang),
 //          specLine(v, lang), hasPhotos(v), hasCut(v), showCar(id, opts), groupCounts()
-// Source: data/fleet.json (read-only archive copy). Display order is fixed here (not the JSON order):
-//   hatchback (5) -> suv (4) -> sedan (4) -> van (1) = 14.
+// Source: data/fleet.json. Display order is fixed here, grouped by category.
 // hasCut(v) is data-driven: true only when the cut-out render exists in the generated media index (js/lib/media-index.js);
 //   currently false for skoda-karoq, toyota-yaris-cross, toyota-yaris -> sections fall back to the card render.
 // showCar(id, {open}) is how Cover/Reel/Price/Atlas open a car in the Fleet section:
@@ -19,9 +18,9 @@ import { tr, fmt } from './tr.js'
 export const GROUP_ORDER = ['hatchback', 'suv', 'sedan', 'van']
 
 const ORDER = [
-  'polo-comfort', 'skoda-fabia-2', 'skoda-fabia', 'toyota-yaris', 'skoda-scala',
+  'polo-comfort', 'skoda-fabia', 'toyota-yaris', 'skoda-scala',
   'toyota-yaris-cross', 'skoda-kamiq-2', 'skoda-kamiq', 'skoda-karoq',
-  'skoda-octavia', 'toyota-corolla-2', 'skoda-superb', 'skoda-superb-2',
+  'skoda-octavia', 'toyota-corolla-2', 'skoda-superb-2',
   'mercedes-v',
 ]
 
@@ -94,7 +93,6 @@ export function showCar(id, opts = {}) {
   return true
 }
 
-/** { hatchback: 5, suv: 4, sedan: 4, van: 1 } */
 export function groupCounts() {
   const out = {}
   GROUP_ORDER.forEach((k) => (out[k] = 0))

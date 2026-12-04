@@ -13,6 +13,8 @@
   "fleet.cars.one": "Prikazani modeli: {n}",
   "fleet.cars.other": "Prikazani modeli: {n}",
   "fleet.illustrative": "Ilustrativna slika",
+  "fleet.illustrativePhoto": "Ilustrativna fotografija",
+  "fleet.photoEdits": "Prilagođena veličina i dodat logo na tablicu",
   "fleet.illustrativeColour": "Ilustrativna slika · boja: {c}",
   "fleet.details": "Detalji",
   "fleet.detailsAria": "Detalji: {car}",

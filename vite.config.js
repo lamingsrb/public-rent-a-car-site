@@ -2,9 +2,6 @@
 // - htmlPartials(): lets index.html pull section partials with
 //   `<!-- @include sections/hero.html -->` so parallel authors own separate files.
 // - manualChunks: Three, GSAP and Lenis have cacheable chunks. Fleet loads Flip when needed.
-// - {{DOBRACINA_NO}}: the Dobracina street number is not confirmed (brief 11.2). The token may appear in any HTML partial, JS
-//   module or i18n JSON; it renders as process.env.DOBRACINA_NO ?? '' (empty), so setting the env var at build time fills every
-//   occurrence at once. HTML via the partials step, JS/JSON via transform (dev + build), final chunks via renderChunk.
 import { defineConfig } from 'vite'
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve, dirname, relative } from 'node:path'
@@ -28,9 +25,6 @@ function inlinePartials(html, baseDir, root, depth = 0) {
   })
 }
 
-const DOBRACINA_NO = process.env.DOBRACINA_NO ?? ''
-const fillNo = (code) => (code.includes('{{DOBRACINA_NO}}') ? code.replaceAll('{{DOBRACINA_NO}}', DOBRACINA_NO) : null)
-
 function htmlPartials() {
   const root = process.cwd()
   return {
@@ -39,19 +33,9 @@ function htmlPartials() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const full = inlinePartials(html, root, root)
+        return inlinePartials(html, root, root)
           .replace('<template data-footer-details></template>', () => renderFooterDetails('en'))
-        return fillNo(full) ?? full
       },
-    },
-    transform(code, id) {
-      if (id.includes('node_modules') || !/\.(js|json|css)(\?|$)/.test(id)) return null
-      const out = fillNo(code)
-      return out === null ? null : { code: out, map: null }
-    },
-    renderChunk(code) {
-      const out = fillNo(code)
-      return out === null ? null : { code: out, map: null }
     },
     // dev server: editing a partial reloads the page
     handleHotUpdate({ file, server }) {
