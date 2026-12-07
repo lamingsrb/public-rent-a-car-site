@@ -1,3 +1,5 @@
+import { advertisingPageLocation, inquiryAdClickHref } from './lib/ad-click.js'
+
 const STORAGE_KEY = 'prc.measurement-consent.v1'
 const GA4_ID = typeof __PRC_GA4_ID__ === 'string' ? __PRC_GA4_ID__.trim() : ''
 const ADS_SEND_TO = typeof __PRC_ADS_SEND_TO__ === 'string' ? __PRC_ADS_SEND_TO__.trim() : ''
@@ -151,8 +153,12 @@ function startMeasurement() {
 
     if (advertising && !advertisingConfigured) {
       advertisingConfigured = true
-      tag('config', advertisingId, { allow_ad_personalization_signals: false })
+      tag('config', advertisingId, {
+        allow_ad_personalization_signals: false,
+        page_location: advertisingPageLocation(new URL(location.href)),
+      })
     }
+    if (!advertising) advertisingConfigured = false
 
     if (!activeTag) {
       activeTag = true
@@ -251,11 +257,34 @@ export function initAnalytics() {
   })
   settingsButton.addEventListener('click', openSettings)
   document.addEventListener('prc:langchange', localize)
+  if (advertisingId) {
+    const carryClick = (event) => {
+      if (choices.advertising === false || event.defaultPrevented) return
+      const anchor = event.target?.closest?.('a[href]')
+      if (!anchor || anchor.hasAttribute('download')) return
+      const original = anchor.getAttribute('href')
+      const href = inquiryAdClickHref(original, new URL(location.href))
+      if (!href || href === original) return
+      anchor.setAttribute('href', href)
+      // Let the browser perform the normal click, including keyboard/modifier
+      // navigation. Don't leave an identifier on the link if the page stays open.
+      setTimeout(() => {
+        if (anchor.getAttribute('href') === href) anchor.setAttribute('href', original)
+      }, 0)
+    }
+    document.addEventListener('click', carryClick, { capture: true })
+    document.addEventListener('auxclick', (event) => {
+      if (event.button === 1) carryClick(event)
+    }, { capture: true })
+  }
   document.addEventListener('prc:lead', ({ detail }) => {
     const kind = detail?.kind
     if (kind !== 'rental' && kind !== 'contact') return
     if (choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
-    if (kind === 'rental' && choices.advertising === true) tag('event', 'conversion', { send_to: ADS_SEND_TO })
+    if (kind === 'rental' && choices.advertising === true) tag('event', 'conversion', {
+      send_to: ADS_SEND_TO,
+      page_location: advertisingPageLocation(new URL(location.href)),
+    })
   })
 
   localize()

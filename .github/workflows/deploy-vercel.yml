@@ -72,6 +72,74 @@ jobs:
           test -f .vercel/output/config.json
           cmp public-source-manifest.json .vercel/output/static/public-source-manifest.json
           test -f .vercel/output/functions/api/inquiry.func/.vc-config.json
+      - name: Verify configured Google Ads measurement in production output
+        shell: bash
+        env:
+          PRC_ADS_SEND_TO: ${{ vars.PRC_ADS_SEND_TO }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { AIRPORT, LOCALES } from './legacy/copy.mjs';
+
+          const target = process.env.PRC_ADS_SEND_TO?.trim();
+          if (!target) {
+            throw Error('Google Ads destination is missing from the Public Rent a Car production build.');
+          }
+          if (!/^AW-[0-9]+\/[A-Za-z0-9_-]+$/.test(target)) {
+            throw Error('Configured Google Ads destination is not a conversion target.');
+          }
+
+          const staticRoot = '.vercel/output/static';
+          const origin = 'https://publicrentacar.rs';
+          const languages = Object.keys(LOCALES).map(lang => lang === 'en' ? '' : `${lang}/`);
+          const routes = [
+            ...languages.flatMap(lang => [`/${lang}`, `/${lang}contact-location/`]),
+            ...Object.values(AIRPORT).map(page => page.path),
+          ];
+          const read = path => readFileSync(join(staticRoot, path.slice(1)), 'utf8');
+          const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2];
+          const asset = (specifier, parent) => {
+            const url = new URL(specifier, new URL(parent, origin));
+            return url.origin === origin && /^\/assets\/[A-Za-z0-9_./-]+\.m?js$/.test(url.pathname)
+              ? url.pathname : null;
+          };
+          const modules = new Map();
+
+          // Follow the modules executed by each entry. A preload or unused chunk alone is not evidence.
+          for (const route of routes) {
+            const entries = [...read(`${route}index.html`).matchAll(/<script\b[^>]*>/gi)]
+              .map(([tag]) => attr(tag, 'type') === 'module' && attr(tag, 'src'))
+              .filter(Boolean).map(src => asset(src, route)).filter(Boolean);
+            const seen = new Set();
+            let hasTarget = false, hasLoader = false, hasEvent = false;
+            while (entries.length) {
+              const path = entries.pop();
+              if (seen.has(path)) continue;
+              seen.add(path);
+              if (!modules.has(path)) {
+                const source = read(path);
+                modules.set(path, {
+                  hasTarget: source.includes(target),
+                  hasLoader: source.includes('https://www.googletagmanager.com/gtag/js'),
+                  hasEvent: /\(\s*["']event["']\s*,\s*["']conversion["']\s*,/.test(source),
+                  imports: [...source.matchAll(/\b(?:from\s*|import\s*(?:\(\s*)?)(["'])([^"']+)\1/g)]
+                    .map(([, , specifier]) => asset(specifier, path)).filter(Boolean),
+                });
+              }
+              const found = modules.get(path);
+              hasTarget ||= found.hasTarget;
+              hasLoader ||= found.hasLoader;
+              hasEvent ||= found.hasEvent;
+              entries.push(...found.imports);
+            }
+            if (!hasTarget || !hasLoader || !hasEvent) {
+              throw Error(`Google Ads destination, loader or conversion event missing from production route ${route}.`);
+            }
+          }
+          console.log(`Verified Google Ads build output on ${routes.length} homepage and landing routes.`);
+          JS
       - name: Stage this public checkout
         id: stage
         shell: bash
