@@ -928,21 +928,41 @@ function startLoopingGallery() {
     if (!event.cancelable || event.shiftKey || Math.abs(deltaX) >= Math.abs(deltaY)) return
 
     // Expose the full second row before converting a vertical wheel gesture.
-    // Otherwise the left-hand cards slide away while that row is below the fold.
+    const direction = Math.sign(deltaY)
     const bounds = track.getBoundingClientRect()
-    if (deltaY > 0 && bounds.bottom > window.innerHeight + 1) return
-    if (deltaY < 0 && bounds.top < navPx() - 1) return
-
+    const reveal = direction > 0 ? bounds.bottom - window.innerHeight : navPx() - bounds.top
     const left = track.scrollLeft
-    const remaining = deltaY > 0 ? max - left : left
-    // At either edge, leave vertical scrolling to the page.
-    if (remaining < 1) return
+    const remaining = direction > 0 ? max - left : left
+    const pageOwnsWheel = reveal > 1 || remaining < 1
+    if (pageOwnsWheel && (!lenis || lenis.isStopped || lenis.isLocked)) return
 
     const unit = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
-      : deltaMode === WheelEvent.DOM_DELTA_PAGE ? track.clientWidth : 1
-    const distance = Math.max(1, Math.abs(deltaY) * unit)
+      : deltaMode === WheelEvent.DOM_DELTA_PAGE ? (pageOwnsWheel ? window.innerHeight : track.clientWidth) : 1
+    const distance = Math.max(1, Math.abs(deltaY) * unit) * direction
     event.preventDefault()
-    track.scrollLeft = clamp(left + Math.sign(deltaY) * distance, 0, max)
+
+    if (pageOwnsWheel) {
+      // The track opts out of Lenis for native touch/horizontal scrolling.
+      // Send vertical pass-through to the same page scroller used outside
+      // the gallery instead of combining native scrolling with Lenis inertia.
+      const pageY = lenis.actualScroll
+      const queuedY = lenis.targetScroll
+      // A deliberate reversal shouldn't have to work through the old target.
+      let target = (direction * (queuedY - pageY) < 0 ? pageY : queuedY) + distance
+      if (reveal > 1 && remaining >= 1) {
+        const boundary = pageY + direction * reveal
+        target = direction > 0 ? Math.min(target, boundary) : Math.max(target, boundary)
+      }
+      lenis.scrollTo(target, { programmatic: false, lerp: lenis.options.lerp })
+      return
+    }
+
+    // Stop the page's pending motion before the gallery takes over. This
+    // keeps the reveal boundary steady when the user reverses direction.
+    if (lenis?.isScrolling === 'smooth') {
+      lenis.scrollTo(lenis.actualScroll, { immediate: true })
+    }
+    track.scrollLeft = clamp(left + distance, 0, max)
   }
   const rebind = ({ reset = false } = {}) => {
     updating = false
