@@ -1,0 +1,76 @@
+{
+  "en": {
+    "description": "Choose between Belgrade Airport and a city pickup based on your first day, luggage, flight time and return plans.",
+    "imageAlt": "A grey Toyota Yaris Cross from the Public Rent a Car fleet",
+    "sections": [
+      {
+        "paragraphs": [
+          "If you are driving straight out of Belgrade, consider an airport pickup first. If your first few days are in the centre and you can get around without a car, a later city pickup may fit better. Check the return arrangements when making the choice."
+        ]
+      },
+      {
+        "heading": "A late arrival or an immediate onward drive",
+        "paragraphs": [
+          "Ask whether airport handover is available at your arrival time, where to meet and whom to contact if the flight is delayed. If the timing does not work, compare going straight to your accommodation and collecting the car the following day."
+        ]
+      },
+      {
+        "heading": "City time before you need the car",
+        "paragraphs": [
+          "If your first days are around Knez Mihailova Street or Kalemegdan, ask your accommodation about parking and decide when you will first need the car. Check the airport’s public transport page for routes towards your accommodation. Factor in both the airport transfer and the trip to the pickup point, along with your luggage and the number of rental days."
+        ]
+      },
+      {
+        "heading": "Include the return in the decision",
+        "paragraphs": [
+          "Name both locations if you need a different return point. Ask for written quotes for the two options that fit your trip, with exact handover times, locations and any relevant fees confirmed."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Belgrade Airport public transport",
+        "url": "https://beg.aero/eng/practical-informations/public-transportation"
+      }
+    ],
+    "title": "Belgrade Airport vs city-centre car pickup"
+  },
+  "image": "/assets/img/fleet/toyota-yaris-cross/03-960.webp",
+  "publishedAt": "2026-12-08",
+  "sr": {
+    "description": "Izaberite mesto preuzimanja vozila prema planu prvog dana, prtljagu, terminu leta i mestu vraćanja.",
+    "imageAlt": "Siva Toyota Yaris Cross iz flote Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Ako odmah nastavljate van Beograda, prvo razmotrite preuzimanje na aerodromu. Ako prve dane provodite u centru i auto vam tada ne treba, kasnije preuzimanje u gradu može bolje da prati plan puta. Uporedite i kako ćete vratiti vozilo."
+        ]
+      },
+      {
+        "heading": "Kasni let ili put odmah po sletanju",
+        "paragraphs": [
+          "Za direktan nastavak puta proverite da li je primopredaja na aerodromu dostupna u vašem terminu. Tražite tačno mesto i kontakt za slučaj kašnjenja. Ako termin ne odgovara, uporedite opciju odlaska u smeštaj i preuzimanja sutradan."
+        ]
+      },
+      {
+        "heading": "Gradski boravak pre vožnje",
+        "paragraphs": [
+          "Ako prve dane provodite oko Knez Mihailove ili Kalemegdana, pitajte smeštaj gde možete da parkirate i odredite dan kada vam vozilo prvi put treba. Proverite na sajtu aerodroma koje linije vode prema vašem smeštaju. U poređenje uključite prevoz od aerodroma i do mesta preuzimanja, prtljag i ukupno trajanje najma."
+        ]
+      },
+      {
+        "heading": "Uporedite i mesto povratka",
+        "paragraphs": [
+          "Ako su vam potrebna dva različita mesta, navedite oba u upitu. Zatražite dve pisane ponude za varijante koje zaista možete da izvedete, sa potvrđenim terminom, mestom i eventualnom doplatom."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Aerodrom Nikola Tesla – javni prevoz",
+        "url": "https://beg.aero/lat/prakticne-informacije/javni-prevoz"
+      }
+    ],
+    "title": "Aerodrom ili centar Beograda"
+  }
+}
