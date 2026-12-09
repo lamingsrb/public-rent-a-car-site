@@ -85,6 +85,8 @@ export default defineConfig({
     __TERMS_PDF_URL__: JSON.stringify(process.env.TERMS_PDF_URL || ''),
     __PRC_GA4_ID__: JSON.stringify(process.env.PRC_GA4_ID || ''),
     __PRC_ADS_SEND_TO__: JSON.stringify(process.env.PRC_ADS_SEND_TO || ''),
+    __PRC_ADS_CONTACT_SEND_TO__: JSON.stringify(process.env.PRC_ADS_CONTACT_SEND_TO || ''),
+    __PRC_ADS_PHONE_SEND_TO__: JSON.stringify(process.env.PRC_ADS_PHONE_SEND_TO || ''),
   },
   server: { port: 5177, host: '127.0.0.1' },
   preview: { port: 4177, host: '127.0.0.1', strictPort: true },

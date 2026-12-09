@@ -1,10 +1,16 @@
 import { advertisingPageLocation, inquiryAdClickHref } from './lib/ad-click.js'
+import { resolveAdsTargets } from './lib/ads-targets.js'
 
-const STORAGE_KEY = 'prc.measurement-consent.v1'
+const STORAGE_KEY = 'prc.measurement-consent.v2'
+const LEGACY_STORAGE_KEY = 'prc.measurement-consent.v1'
 const GA4_ID = typeof __PRC_GA4_ID__ === 'string' ? __PRC_GA4_ID__.trim() : ''
-const ADS_SEND_TO = typeof __PRC_ADS_SEND_TO__ === 'string' ? __PRC_ADS_SEND_TO__.trim() : ''
 const analyticsId = /^G-[A-Z0-9]+$/.test(GA4_ID) ? GA4_ID : ''
-const advertisingId = /^AW-[0-9]+\/[A-Za-z0-9_-]+$/.test(ADS_SEND_TO) ? ADS_SEND_TO.split('/')[0] : ''
+const ads = resolveAdsTargets({
+  rental: typeof __PRC_ADS_SEND_TO__ === 'string' ? __PRC_ADS_SEND_TO__ : '',
+  contact: typeof __PRC_ADS_CONTACT_SEND_TO__ === 'string' ? __PRC_ADS_CONTACT_SEND_TO__ : '',
+  phone: typeof __PRC_ADS_PHONE_SEND_TO__ === 'string' ? __PRC_ADS_PHONE_SEND_TO__ : '',
+})
+const advertisingId = ads.id
 const purposes = [analyticsId && 'analytics', advertisingId && 'advertising'].filter(Boolean)
 const denied = {
   analytics_storage: 'denied',
@@ -16,9 +22,9 @@ const denied = {
 const copy = {
   en: {
     title: 'Privacy choices',
-    both: 'With your permission, we use Google to measure site usage and how ads lead to inquiries.',
+    both: 'With your permission, Google measures visits and receives ad click and conversion signals. We do not send form details to Google.',
     analyticsIntro: 'With your permission, we use Google Analytics to measure site usage.',
-    advertisingIntro: 'With your permission, we use Google to measure how ads lead to inquiries.',
+    advertisingIntro: 'With your permission, we send ad click and conversion signals to Google for inquiries and clicks to call. We do not send form details to Google.',
     allow: 'Allow optional',
     reject: 'Reject optional',
     settings: 'Privacy settings',
@@ -26,15 +32,15 @@ const copy = {
     analytics: 'Site analytics',
     analyticsDetail: 'Measure page visits and successful inquiries.',
     advertising: 'Advertising measurement',
-    advertisingDetail: 'Measure successful inquiries from Google Ads.',
+    advertisingDetail: 'Send ad click and conversion signals to Google for sent inquiries and clicks to call.',
     save: 'Save choices',
     cancel: 'Cancel',
   },
   sr: {
     title: 'Izbor privatnosti',
-    both: 'Uz vašu saglasnost koristimo Google za merenje poseta sajtu i upita pristiglih preko oglasa.',
+    both: 'Uz vašu saglasnost Google meri posete i prima signale o klikovima na oglase i konverzijama. Sadržaj obrazaca ne šaljemo Google-u.',
     analyticsIntro: 'Uz vašu saglasnost koristimo Google Analytics za merenje poseta sajtu.',
-    advertisingIntro: 'Uz vašu saglasnost koristimo Google za merenje upita pristiglih preko oglasa.',
+    advertisingIntro: 'Uz vašu saglasnost Google-u šaljemo signale o klikovima na oglase i konverzijama za upite i klikove za poziv. Sadržaj obrazaca ne šaljemo Google-u.',
     allow: 'Dozvoli opcionalno',
     reject: 'Odbij opcionalno',
     settings: 'Podešavanja privatnosti',
@@ -42,61 +48,74 @@ const copy = {
     analytics: 'Analitika sajta',
     analyticsDetail: 'Merenje poseta stranicama i uspešno poslatih upita.',
     advertising: 'Merenje oglasa',
-    advertisingDetail: 'Merenje uspešno poslatih upita preko Google oglasa.',
+    advertisingDetail: 'Slanje signala o klikovima na oglase i konverzijama Google-u za poslate upite i klikove za poziv.',
     save: 'Sačuvaj izbor',
     cancel: 'Otkaži',
   },
   de: {
     title: 'Datenschutzauswahl',
-    both: 'Mit Ihrer Einwilligung nutzen wir Google, um Besuche auf der Website und Anfragen über Anzeigen zu messen.',
+    both: 'Mit Ihrer Einwilligung misst Google Besuche und empfängt Signale zu Anzeigenklicks und Conversions. Wir senden keine Formularinhalte an Google.',
     analyticsIntro: 'Mit Ihrer Einwilligung nutzen wir Google Analytics, um Besuche auf der Website zu messen.',
-    advertisingIntro: 'Mit Ihrer Einwilligung nutzen wir Google, um Anfragen über Anzeigen zu messen.',
+    advertisingIntro: 'Mit Ihrer Einwilligung senden wir Google Signale zu Anzeigenklicks und Conversions für Anfragen und Klicks auf Anruflinks. Formularinhalte werden nicht übermittelt.',
     allow: 'Optionale erlauben', reject: 'Optionale ablehnen', settings: 'Datenschutzeinstellungen', policy: 'Datenschutzerklärung',
     analytics: 'Website-Analyse', analyticsDetail: 'Seitenbesuche und erfolgreich gesendete Anfragen messen.',
-    advertising: 'Werbemessung', advertisingDetail: 'Erfolgreich gesendete Anfragen über Google Ads messen.',
+    advertising: 'Werbemessung', advertisingDetail: 'Signale zu Anzeigenklicks und Conversions für gesendete Anfragen und Klicks auf Anruflinks an Google senden.',
     save: 'Auswahl speichern', cancel: 'Abbrechen',
   },
   it: {
     title: 'Scelte sulla privacy',
-    both: 'Con il tuo consenso, usiamo Google per misurare le visite al sito e le richieste ricevute tramite gli annunci.',
+    both: 'Con il tuo consenso, Google misura le visite e riceve segnali su clic sugli annunci e conversioni. I contenuti dei moduli non vengono inviati a Google.',
     analyticsIntro: 'Con il tuo consenso, usiamo Google Analytics per misurare le visite al sito.',
-    advertisingIntro: 'Con il tuo consenso, usiamo Google per misurare le richieste ricevute tramite gli annunci.',
+    advertisingIntro: 'Con il tuo consenso, inviamo a Google segnali su clic sugli annunci e conversioni per richieste e clic per chiamare. Non inviamo i contenuti dei moduli.',
     allow: 'Consenti le opzioni', reject: 'Rifiuta le opzioni', settings: 'Impostazioni sulla privacy', policy: 'Informativa sulla privacy',
     analytics: 'Analisi del sito', analyticsDetail: 'Misura le visite alle pagine e le richieste inviate con successo.',
-    advertising: 'Misurazione degli annunci', advertisingDetail: 'Misura le richieste inviate con successo tramite Google Ads.',
+    advertising: 'Misurazione degli annunci', advertisingDetail: 'Invia a Google segnali su clic sugli annunci e conversioni per richieste inviate e clic per chiamare.',
     save: 'Salva le scelte', cancel: 'Annulla',
   },
   ru: {
     title: 'Выбор настроек конфиденциальности',
-    both: 'С вашего согласия мы используем Google для подсчёта посещений сайта и заявок, поступивших через рекламу.',
+    both: 'С вашего согласия Google учитывает посещения и получает сигналы о переходах по рекламе и конверсиях. Содержимое форм Google не передаётся.',
     analyticsIntro: 'С вашего согласия мы используем Google Analytics для подсчёта посещений сайта.',
-    advertisingIntro: 'С вашего согласия мы используем Google для подсчёта заявок, поступивших через рекламу.',
+    advertisingIntro: 'С вашего согласия мы передаём Google сигналы о переходах по рекламе и конверсиях для заявок и нажатий на ссылки для звонка. Содержимое форм не передаётся.',
     allow: 'Разрешить необязательные', reject: 'Отклонить необязательные', settings: 'Настройки конфиденциальности', policy: 'Политика конфиденциальности',
     analytics: 'Аналитика сайта', analyticsDetail: 'Подсчёт просмотров страниц и успешно отправленных заявок.',
-    advertising: 'Статистика рекламы', advertisingDetail: 'Подсчёт успешно отправленных заявок через Google Ads.',
+    advertising: 'Статистика рекламы', advertisingDetail: 'Передача Google сигналов о переходах по рекламе и конверсиях для отправленных заявок и нажатий на ссылки для звонка.',
     save: 'Сохранить выбор', cancel: 'Отмена',
   },
   tr: {
     title: 'Gizlilik tercihleri',
-    both: 'Onayınızla site ziyaretlerini ve reklamlardan gelen talepleri ölçmek için Google’ı kullanırız.',
+    both: 'Onayınızla Google ziyaretleri ölçer ve reklam tıklaması ile dönüşüm sinyalleri alır. Form içeriklerini Google’a göndermeyiz.',
     analyticsIntro: 'Onayınızla site ziyaretlerini ölçmek için Google Analytics’i kullanırız.',
-    advertisingIntro: 'Onayınızla reklamlardan gelen talepleri ölçmek için Google’ı kullanırız.',
+    advertisingIntro: 'Onayınızla Google’a talepler ve arama bağlantısı tıklamaları için reklam tıklaması ve dönüşüm sinyalleri göndeririz. Form içeriklerini göndermeyiz.',
     allow: 'İsteğe bağlı olanlara izin ver', reject: 'İsteğe bağlı olanları reddet', settings: 'Gizlilik ayarları', policy: 'Gizlilik politikası',
     analytics: 'Site analizi', analyticsDetail: 'Sayfa ziyaretlerini ve başarıyla gönderilen talepleri ölçer.',
-    advertising: 'Reklam ölçümü', advertisingDetail: 'Google Ads üzerinden başarıyla gönderilen talepleri ölçer.',
+    advertising: 'Reklam ölçümü', advertisingDetail: 'Gönderilen talepler ve arama bağlantısı tıklamaları için Google’a reklam tıklaması ve dönüşüm sinyalleri gönderir.',
     save: 'Tercihleri kaydet', cancel: 'İptal',
   },
 }
 
 let initialized = false
 
-function readChoices() {
+function savedChoices(key) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return Object.fromEntries(purposes.map((purpose) => [purpose, typeof saved?.[purpose] === 'boolean' ? saved[purpose] : undefined]))
+    return JSON.parse(localStorage.getItem(key))
   } catch {
-    return {}
+    return null
   }
+}
+
+function readChoices() {
+  const saved = savedChoices(STORAGE_KEY)
+  const prior = savedChoices(LEGACY_STORAGE_KEY)
+  return Object.fromEntries(purposes.map((purpose) => {
+    const value = saved?.[purpose]
+    if (typeof value === 'boolean') return [purpose, value]
+    const previous = prior?.[purpose]
+    // Earlier permission did not include Google Ads measurement data. Keep
+    // any refusal, and ask users to make a new advertising choice before granting it.
+    if (purpose === 'advertising') return [purpose, previous === false ? false : undefined]
+    return [purpose, typeof previous === 'boolean' ? previous : undefined]
+  }))
 }
 
 function tag() {
@@ -136,8 +155,7 @@ function startMeasurement() {
     tag('consent', 'update', {
       analytics_storage: analytics ? 'granted' : 'denied',
       ad_storage: adState,
-      // Standard conversion events only. Do not let account settings enable enhanced conversions.
-      ad_user_data: 'denied',
+      ad_user_data: adState,
       ad_personalization: 'denied',
     })
 
@@ -257,6 +275,16 @@ export function initAnalytics() {
   })
   settingsButton.addEventListener('click', openSettings)
   document.addEventListener('prc:langchange', localize)
+  const recordAds = (target) => {
+    if (!target || choices.advertising !== true) return
+    tag('event', 'conversion', {
+      send_to: target,
+      page_location: advertisingPageLocation(new URL(location.href)),
+      // Explicitly opt this event out of enhanced/user-provided data. Never
+      // populate this object from the inquiry or the telephone link.
+      user_data: {},
+    })
+  }
   if (advertisingId) {
     const carryClick = (event) => {
       if (choices.advertising === false || event.defaultPrevented) return
@@ -281,10 +309,14 @@ export function initAnalytics() {
     const kind = detail?.kind
     if (kind !== 'rental' && kind !== 'contact') return
     if (choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
-    if (kind === 'rental' && choices.advertising === true) tag('event', 'conversion', {
-      send_to: ADS_SEND_TO,
-      page_location: advertisingPageLocation(new URL(location.href)),
-    })
+    recordAds(ads[kind])
+  })
+  if (ads.phone) document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || !event.isTrusted || event.detail > 1) return
+    const phoneAction = event.target?.closest?.(
+      'a[href^="tel:" i]:not([download]), form[data-inquiry-form="rental"] button[data-send="tel"]:not(:disabled)'
+    )
+    if (phoneAction) recordAds(ads.phone)
   })
 
   localize()

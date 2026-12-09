@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "fe8bc721b648d13a542f21957dbfbfa4086f8549",
+  "sourceRevision": "e450fc4da4f7405626a4ee5093b58347cbdb4482",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "8b824ce19f6406b84c06181a0e68c34408e3794671b37d34135e0c56d5a5869c",
+  "contentSHA256": "b8709e6dc737b047bd9161b2de969c66dd0b09267a46485ee58bc7d013ceb4e4",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
-      "bytes": 8279,
-      "sha256": "1ed4e70ba732a09892f604eb67382b167992ffb47039cb907aca1d6ca48532f8",
+      "bytes": 9216,
+      "sha256": "f6c07bd44cf74c9826e7097339dd75c92fbe3a329b544701f435aa0e8f203ded",
       "kind": "generated"
     },
     {
@@ -303,8 +303,8 @@
     },
     {
       "path": "js/analytics.js",
-      "bytes": 14010,
-      "sha256": "39e6547950648fc2364c73ae21cb30f7cb74505f2a7c7cb6db55008337ada67b",
+      "bytes": 16353,
+      "sha256": "fb5ce8e7aab2b94fe2e5391d278bc18eccb914df9346fb761e7900cee9871df8",
       "kind": "copied"
     },
     {
@@ -359,6 +359,12 @@
       "path": "js/lib/ad-click.js",
       "bytes": 1922,
       "sha256": "e61b63f7ccadb2f7ea04170a19f20d4974f1e48694e12e0fd18d910fb251698e",
+      "kind": "copied"
+    },
+    {
+      "path": "js/lib/ads-targets.js",
+      "bytes": 723,
+      "sha256": "98ec96d2b7fd5b9ea49cd742f97246c167b1bbc844c3e8dda30ee1e13fd06b0d",
       "kind": "copied"
     },
     {
@@ -525,8 +531,8 @@
     },
     {
       "path": "legacy/copy.mjs",
-      "bytes": 22726,
-      "sha256": "2579df89e5f14e79e2116f8f0554b4da0f69d36eb627f3adefcd39178bfbf773",
+      "bytes": 24738,
+      "sha256": "20bdd9b9e2a224e7a9a8cb62cc28fbf9169dc0e416a5f874e45109d85f4a6fcb",
       "kind": "copied"
     },
     {
@@ -1821,8 +1827,8 @@
     },
     {
       "path": "vite.config.js",
-      "bytes": 4182,
-      "sha256": "f6ef1a675108d4cd8e579bbbce33df0bf7f8e96e0dbaf3a1876bbe1784ea36fa",
+      "bytes": 4362,
+      "sha256": "bd395c41d99b4b23ec1292e9b422b47805bf85eac466a203a7dbf63c5fb4ec02",
       "kind": "copied"
     }
   ],

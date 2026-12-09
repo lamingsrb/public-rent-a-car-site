@@ -49,6 +49,8 @@ jobs:
           VERCEL_ENV: production
           PRC_GA4_ID: ${{ vars.PRC_GA4_ID }}
           PRC_ADS_SEND_TO: ${{ vars.PRC_ADS_SEND_TO }}
+          PRC_ADS_CONTACT_SEND_TO: ${{ vars.PRC_ADS_CONTACT_SEND_TO }}
+          PRC_ADS_PHONE_SEND_TO: ${{ vars.PRC_ADS_PHONE_SEND_TO }}
         run: |
           set -euo pipefail
           test -z "${VERCEL_TOKEN:-}"
@@ -76,26 +78,35 @@ jobs:
         shell: bash
         env:
           PRC_ADS_SEND_TO: ${{ vars.PRC_ADS_SEND_TO }}
+          PRC_ADS_CONTACT_SEND_TO: ${{ vars.PRC_ADS_CONTACT_SEND_TO }}
+          PRC_ADS_PHONE_SEND_TO: ${{ vars.PRC_ADS_PHONE_SEND_TO }}
         run: |
           set -euo pipefail
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs';
           import { join } from 'node:path';
+          import { resolveAdsTargets } from './js/lib/ads-targets.js';
           import { AIRPORT, LOCALES } from './legacy/copy.mjs';
 
-          const target = process.env.PRC_ADS_SEND_TO?.trim();
-          if (!target) {
-            throw Error('Google Ads destination is missing from the Public Rent a Car production build.');
+          const requested = {
+            rental: process.env.PRC_ADS_SEND_TO?.trim(),
+            contact: process.env.PRC_ADS_CONTACT_SEND_TO?.trim(),
+            phone: process.env.PRC_ADS_PHONE_SEND_TO?.trim(),
+          };
+          const targets = resolveAdsTargets(requested);
+          if (!targets.rental) throw Error('Production requires a valid PRC_ADS_SEND_TO conversion target.');
+          for (const kind of ['contact', 'phone']) {
+            if (requested[kind] && !targets[kind]) {
+              throw Error(`The optional ${kind} destination must be a distinct conversion target on the rental Ads account.`);
+            }
           }
-          if (!/^AW-[0-9]+\/[A-Za-z0-9_-]+$/.test(target)) {
-            throw Error('Configured Google Ads destination is not a conversion target.');
-          }
+          const requiredTargets = [targets.rental, targets.contact, targets.phone].filter(Boolean);
 
           const staticRoot = '.vercel/output/static';
           const origin = 'https://publicrentacar.rs';
           const languages = Object.keys(LOCALES).map(lang => lang === 'en' ? '' : `${lang}/`);
           const routes = [
-            ...languages.flatMap(lang => [`/${lang}`, `/${lang}contact-location/`]),
+            ...languages.flatMap(lang => [`/${lang}`, `/${lang}contact-location/`, `/${lang}cars/`, `/${lang}blog/`]),
             ...Object.values(AIRPORT).map(page => page.path),
           ];
           const read = path => readFileSync(join(staticRoot, path.slice(1)), 'utf8');
@@ -113,7 +124,8 @@ jobs:
               .map(([tag]) => attr(tag, 'type') === 'module' && attr(tag, 'src'))
               .filter(Boolean).map(src => asset(src, route)).filter(Boolean);
             const seen = new Set();
-            let hasTarget = false, hasLoader = false, hasEvent = false;
+            const destinations = new Set();
+            let hasLoader = false, hasEvent = false;
             while (entries.length) {
               const path = entries.pop();
               if (seen.has(path)) continue;
@@ -121,7 +133,7 @@ jobs:
               if (!modules.has(path)) {
                 const source = read(path);
                 modules.set(path, {
-                  hasTarget: source.includes(target),
+                  targets: requiredTargets.filter(target => source.includes(JSON.stringify(target)) || source.includes(`'${target}'`)),
                   hasLoader: source.includes('https://www.googletagmanager.com/gtag/js'),
                   hasEvent: /\(\s*["']event["']\s*,\s*["']conversion["']\s*,/.test(source),
                   imports: [...source.matchAll(/\b(?:from\s*|import\s*(?:\(\s*)?)(["'])([^"']+)\1/g)]
@@ -129,12 +141,12 @@ jobs:
                 });
               }
               const found = modules.get(path);
-              hasTarget ||= found.hasTarget;
+              for (const target of found.targets) destinations.add(target);
               hasLoader ||= found.hasLoader;
               hasEvent ||= found.hasEvent;
               entries.push(...found.imports);
             }
-            if (!hasTarget || !hasLoader || !hasEvent) {
+            if (destinations.size !== requiredTargets.length || !hasLoader || !hasEvent) {
               throw Error(`Google Ads destination, loader or conversion event missing from production route ${route}.`);
             }
           }
