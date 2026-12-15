@@ -24,6 +24,7 @@ jobs:
     env:
       EXPECTED_VERCEL_ORG_ID: team_q4RaIK40c2Iesb8YrpHNowFG
       EXPECTED_VERCEL_PROJECT_ID: prj_BTZu2FmoDnUBRzMeJBb92L8KMwg6
+      EXPECTED_GA4_ID: G-L9LBWZGBTR
       VERCEL_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7.0.1
@@ -53,6 +54,10 @@ jobs:
           PRC_ADS_PHONE_SEND_TO: ${{ vars.PRC_ADS_PHONE_SEND_TO }}
         run: |
           set -euo pipefail
+          if [[ "${PRC_GA4_ID:-}" != "$EXPECTED_GA4_ID" ]]; then
+            echo "::error::PRC_GA4_ID must match the dedicated rental GA4 stream."
+            exit 1
+          fi
           test -z "${VERCEL_TOKEN:-}"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node --input-type=module <<'JS'
@@ -101,9 +106,9 @@ jobs:
               throw Error(`The required ${kind} destination must be a distinct conversion target on the rental Ads account.`);
             }
           }
-          const ga = process.env.PRC_GA4_ID?.trim();
-          if (ga && !/^G-[A-Z0-9]{6,16}$/.test(ga)) throw Error('Invalid PRC_GA4_ID');
-          const requiredTargets = [targets.rental, targets.contact, targets.phone, ga].filter(Boolean);
+          const ga = process.env.PRC_GA4_ID;
+          if (!ga || ga !== process.env.EXPECTED_GA4_ID) throw Error('Incorrect production PRC_GA4_ID');
+          const requiredTargets = [targets.rental, targets.contact, targets.phone, ga];
 
           const staticRoot = '.vercel/output/static';
           const origin = 'https://publicrentacar.rs';
@@ -159,10 +164,10 @@ jobs:
               entries.push(...found.imports);
             }
             if (destinations.size !== requiredTargets.length || !hasLoader || !hasEvent || !hasSignals) {
-              throw Error(`Google Ads destination, loader or conversion event missing from production route ${route}.`);
+              throw Error(`GA4 or Google Ads destination, loader or conversion event missing from production route ${route}.`);
             }
           }
-          console.log(`Verified Google Ads build output on ${routes.length} sitemap and landing routes.`);
+          console.log(`Verified GA4 and Google Ads build output on ${routes.length} sitemap and landing routes.`);
           JS
       - name: Stage this public checkout
         id: stage
@@ -185,12 +190,17 @@ jobs:
         shell: bash
         env:
           STAGED_URL: ${{ steps.stage.outputs.url }}
+          PRC_GA4_ID: ${{ vars.PRC_GA4_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_RENTACAR_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_BLOG_ENABLED }}
           VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED: ${{ vars.VERCEL_RENTACAR_PERSONAL_BLOG_ENABLED }}
         run: |
           set -euo pipefail
+          if [[ "${PRC_GA4_ID:-}" != "$EXPECTED_GA4_ID" ]]; then
+            echo "::error::PRC_GA4_ID must match the dedicated rental GA4 stream."
+            exit 1
+          fi
           blog_changed=$(node scripts/check-blog-promotion.mjs promote . "$STAGED_URL")
           printf 'blog_changed=%s\n' "$blog_changed" >> "$GITHUB_OUTPUT"
       - name: Confirm assigned rental alias
