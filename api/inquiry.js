@@ -166,11 +166,31 @@ async function sendMail(config, inquiry) {
   if (!result.accepted.length) throw new Error('SMTP did not accept the message')
 }
 
-export function createInquiryHandler({ env = process.env, send = sendMail, clock = () => new Date() } = {}) {
-  const deliveries = new Map()
-  const clients = new Map()
+// Only the rental server holds the write capability. The database assigns time.
+// Sending the form must still work when the separate reporting store is offline.
+async function writeReceipt(env, request, kind, id) {
+  const key = env.PRC_RECEIPTS_WRITER
+  const apiKey = env.PRC_RECEIPTS_PUBLISHABLE_KEY
+  if (!key && !apiKey) return false
+  if (!/^[0-9a-f]{64}$/.test(key || '') || !apiKey?.startsWith('sb_publishable_')) return false
+  try {
+    const result = await request('https://jlojevrrcvloxroquvem.supabase.co/rest/v1/rpc/prc_record', {
+      method: 'POST', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(1800),
+      headers: { apikey: apiKey, 'x-prc-writer': key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_kind: kind, p_id: id }),
+    })
+    if (result.ok && (await result.json()) === true) return true
+  } catch {}
+  console.warn('PRC receipt store unavailable')
+  return false
+}
 
-  function reserveClientAttempt(request, now) {
+export function createInquiryHandler({ env = process.env, send = sendMail, clock = () => new Date(), requestStore = fetch } = {}) {
+  const deliveries = new Map()
+  const formClients = new Map()
+  const phoneClients = new Map()
+
+  function reserveClientAttempt(request, now, clients = formClients) {
     // The deployment platform supplies this header. Skip per-client accounting
     // on other hosts where the same header cannot be trusted.
     if (env.VERCEL !== '1') return 0
@@ -191,6 +211,10 @@ export function createInquiryHandler({ env = process.env, send = sendMail, clock
 
   return async function handle(request) {
     const config = env.PRC_INQUIRY_ENABLED === 'true' ? smtpConfig(env) : null
+    if (request.method === 'GET' && new URL(request.url).searchParams.get('receipts') === 'health') {
+      const ready = Boolean(config) && await writeReceipt(env, requestStore, 'health', null)
+      return response(ready ? 200 : 503, { ready })
+    }
     if (request.method === 'GET') return response(200, { available: Boolean(config) })
     if (request.method !== 'POST') return response(405, { sent: false }, { Allow: 'GET, POST' })
     if (request.headers.get('origin') !== new URL(request.url).origin) return response(403, { sent: false })
@@ -199,7 +223,17 @@ export function createInquiryHandler({ env = process.env, send = sendMail, clock
       return response(415, { sent: false })
     }
 
-    const inquiry = parseInquiry(await parseJson(request), clock)
+    const input = await parseJson(request)
+    if (input?.kind === 'website_phone_click') {
+      if (Object.keys(input).length !== 2 || typeof input.id !== 'string' || !uuid.test(input.id)) {
+        return response(400, { recorded: false })
+      }
+      if (reserveClientAttempt(request, Date.now(), phoneClients)) return response(429, { recorded: false })
+      const recorded = await writeReceipt(env, requestStore, 'website_phone_click', input.id)
+      return response(recorded ? 200 : 503, { recorded })
+    }
+
+    const inquiry = parseInquiry(input, clock)
     if (!inquiry) return response(400, { sent: false })
 
     const now = Date.now()
@@ -211,7 +245,13 @@ export function createInquiryHandler({ env = process.env, send = sendMail, clock
       if (deliveries.size >= maxTracked) return response(503, { sent: false })
       const waitSeconds = reserveClientAttempt(request, now)
       if (waitSeconds) return response(429, { sent: false }, { 'Retry-After': String(waitSeconds) })
-      delivery = { expires: now + retryWindow, promise: Promise.resolve().then(() => send(config, inquiry)) }
+      const promise = Promise.resolve().then(async () => {
+        await send(config, inquiry)
+        if (inquiry.replyTo.toLowerCase() !== 'report-test@publicrentacar.invalid') {
+          await writeReceipt(env, requestStore, input.kind, inquiry.id)
+        }
+      })
+      delivery = { expires: now + retryWindow, promise }
       deliveries.set(inquiry.id, delivery)
     }
 

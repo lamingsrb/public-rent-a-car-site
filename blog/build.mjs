@@ -275,7 +275,7 @@ function body({ lang, post, posts }) {
   </header>
   <main id="blog-main" tabindex="-1">${post ? articleBody(post, posts, lang) : listing(posts, lang)}</main>
   <footer class="blog-footer">
-    <div class="blog-footer__inner wrap">${brand}<a href="${localePath(lang, 'contact-location/')}">${copy.contact} <span aria-hidden="true">↗</span></a></div>
+    <div class="blog-footer__inner wrap">${brand}<a class="blog-phone" href="tel:+38169693051">+381 69 693051</a><a href="${localePath(lang, 'contact-location/')}">${copy.contact} <span aria-hidden="true">↗</span></a></div>
     <div class="site-footer-extra wrap">${renderFooterDetails(lang)}</div>
   </footer>`
 }

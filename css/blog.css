@@ -56,6 +56,7 @@
 
 .blog-header__links a,
 .blog-header__langs a,
+.blog-footer__inner > .blog-phone,
 .blog-footer__inner > a:last-child {
   display: inline-flex;
   align-items: center;

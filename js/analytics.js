@@ -330,6 +330,12 @@ export function initAnalytics() {
     lastPhone = performance.now()
     if (analyticsId && choices.analytics === true) {
       tag('event', 'phone_click', { send_to: analyticsId, placement: phoneAction.tagName === 'A' ? 'link' : 'form' })
+      // Keep the dialer immediate. No URL, visitor identifier or dialled number is sent.
+      void fetch('/api/inquiry', {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'website_phone_click', id: crypto.randomUUID() }),
+      }).catch(() => {})
     }
     recordAds(ads.phone)
   })
