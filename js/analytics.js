@@ -30,7 +30,7 @@ const copy = {
     settings: 'Privacy settings',
     policy: 'Privacy policy',
     analytics: 'Site analytics',
-    analyticsDetail: 'Measure page visits and successful inquiries.',
+    analyticsDetail: 'Measure page visits, sent inquiries and clicks to call.',
     advertising: 'Advertising measurement',
     advertisingDetail: 'Send ad click and conversion signals to Google for sent inquiries and clicks to call.',
     save: 'Save choices',
@@ -46,7 +46,7 @@ const copy = {
     settings: 'Podešavanja privatnosti',
     policy: 'Politika privatnosti',
     analytics: 'Analitika sajta',
-    analyticsDetail: 'Merenje poseta stranicama i uspešno poslatih upita.',
+    analyticsDetail: 'Merenje poseta, poslatih upita i klikova na broj telefona.',
     advertising: 'Merenje oglasa',
     advertisingDetail: 'Slanje signala o klikovima na oglase i konverzijama Google-u za poslate upite i klikove za poziv.',
     save: 'Sačuvaj izbor',
@@ -58,7 +58,7 @@ const copy = {
     analyticsIntro: 'Mit Ihrer Einwilligung nutzen wir Google Analytics, um Besuche auf der Website zu messen.',
     advertisingIntro: 'Mit Ihrer Einwilligung senden wir Google Signale zu Anzeigenklicks und Conversions für Anfragen und Klicks auf Anruflinks. Formularinhalte werden nicht übermittelt.',
     allow: 'Optionale erlauben', reject: 'Optionale ablehnen', settings: 'Datenschutzeinstellungen', policy: 'Datenschutzerklärung',
-    analytics: 'Website-Analyse', analyticsDetail: 'Seitenbesuche und erfolgreich gesendete Anfragen messen.',
+    analytics: 'Website-Analyse', analyticsDetail: 'Seitenbesuche, gesendete Anfragen und Klicks auf Telefonnummern messen.',
     advertising: 'Werbemessung', advertisingDetail: 'Signale zu Anzeigenklicks und Conversions für gesendete Anfragen und Klicks auf Anruflinks an Google senden.',
     save: 'Auswahl speichern', cancel: 'Abbrechen',
   },
@@ -68,7 +68,7 @@ const copy = {
     analyticsIntro: 'Con il tuo consenso, usiamo Google Analytics per misurare le visite al sito.',
     advertisingIntro: 'Con il tuo consenso, inviamo a Google segnali su clic sugli annunci e conversioni per richieste e clic per chiamare. Non inviamo i contenuti dei moduli.',
     allow: 'Consenti le opzioni', reject: 'Rifiuta le opzioni', settings: 'Impostazioni sulla privacy', policy: 'Informativa sulla privacy',
-    analytics: 'Analisi del sito', analyticsDetail: 'Misura le visite alle pagine e le richieste inviate con successo.',
+    analytics: 'Analisi del sito', analyticsDetail: 'Misura le visite, le richieste inviate e i clic sul numero di telefono.',
     advertising: 'Misurazione degli annunci', advertisingDetail: 'Invia a Google segnali su clic sugli annunci e conversioni per richieste inviate e clic per chiamare.',
     save: 'Salva le scelte', cancel: 'Annulla',
   },
@@ -78,7 +78,7 @@ const copy = {
     analyticsIntro: 'С вашего согласия мы используем Google Analytics для подсчёта посещений сайта.',
     advertisingIntro: 'С вашего согласия мы передаём Google сигналы о переходах по рекламе и конверсиях для заявок и нажатий на ссылки для звонка. Содержимое форм не передаётся.',
     allow: 'Разрешить необязательные', reject: 'Отклонить необязательные', settings: 'Настройки конфиденциальности', policy: 'Политика конфиденциальности',
-    analytics: 'Аналитика сайта', analyticsDetail: 'Подсчёт просмотров страниц и успешно отправленных заявок.',
+    analytics: 'Аналитика сайта', analyticsDetail: 'Подсчёт просмотров, отправленных заявок и нажатий на номер телефона.',
     advertising: 'Статистика рекламы', advertisingDetail: 'Передача Google сигналов о переходах по рекламе и конверсиях для отправленных заявок и нажатий на ссылки для звонка.',
     save: 'Сохранить выбор', cancel: 'Отмена',
   },
@@ -88,7 +88,7 @@ const copy = {
     analyticsIntro: 'Onayınızla site ziyaretlerini ölçmek için Google Analytics’i kullanırız.',
     advertisingIntro: 'Onayınızla Google’a talepler ve arama bağlantısı tıklamaları için reklam tıklaması ve dönüşüm sinyalleri göndeririz. Form içeriklerini göndermeyiz.',
     allow: 'İsteğe bağlı olanlara izin ver', reject: 'İsteğe bağlı olanları reddet', settings: 'Gizlilik ayarları', policy: 'Gizlilik politikası',
-    analytics: 'Site analizi', analyticsDetail: 'Sayfa ziyaretlerini ve başarıyla gönderilen talepleri ölçer.',
+    analytics: 'Site analizi', analyticsDetail: 'Sayfa ziyaretlerini, gönderilen talepleri ve arama bağlantısı tıklamalarını ölçer.',
     advertising: 'Reklam ölçümü', advertisingDetail: 'Gönderilen talepler ve arama bağlantısı tıklamaları için Google’a reklam tıklaması ve dönüşüm sinyalleri gönderir.',
     save: 'Tercihleri kaydet', cancel: 'İptal',
   },
@@ -161,7 +161,11 @@ function startMeasurement() {
 
     if (analytics && !analyticsConfigured) {
       analyticsConfigured = true
+      // Derive a channel only with advertising consent. Keep query strings and
+      // user-entered parameters out of GA4, even when the Ads destination needs IDs.
+      const paid = advertising && new URL(advertisingPageLocation(new URL(location.href))).search
       tag('config', analyticsId, {
+        ...(paid ? { campaign_source: 'google', campaign_medium: 'cpc' } : {}),
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
@@ -275,10 +279,11 @@ export function initAnalytics() {
   })
   settingsButton.addEventListener('click', openSettings)
   document.addEventListener('prc:langchange', localize)
-  const recordAds = (target) => {
+  const recordAds = (target, receiptId) => {
     if (!target || choices.advertising !== true) return
     tag('event', 'conversion', {
       send_to: target,
+      ...(receiptId ? { transaction_id: receiptId } : {}),
       page_location: advertisingPageLocation(new URL(location.href)),
       // Explicitly opt this event out of enhanced/user-provided data. Never
       // populate this object from the inquiry or the telephone link.
@@ -305,18 +310,28 @@ export function initAnalytics() {
       if (event.button === 1) carryClick(event)
     }, { capture: true })
   }
+  const submitted = new Set()
   document.addEventListener('prc:lead', ({ detail }) => {
     const kind = detail?.kind
     if (kind !== 'rental' && kind !== 'contact') return
-    if (choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
-    recordAds(ads[kind])
+    const id = detail?.receiptId
+    if (typeof id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id) || submitted.has(id)) return
+    submitted.add(id)
+    if (analyticsId && choices.analytics === true) tag('event', 'generate_lead', { send_to: analyticsId, inquiry_kind: kind })
+    recordAds(ads[kind], id)
   })
-  if (ads.phone) document.addEventListener('click', (event) => {
+  let lastPhone = -Infinity
+  if (analyticsId || ads.phone) document.addEventListener('click', (event) => {
     if (event.defaultPrevented || !event.isTrusted || event.detail > 1) return
     const phoneAction = event.target?.closest?.(
       'a[href^="tel:" i]:not([download]), form[data-inquiry-form="rental"] button[data-send="tel"]:not(:disabled)'
     )
-    if (phoneAction) recordAds(ads.phone)
+    if (!phoneAction || performance.now() - lastPhone < 800) return
+    lastPhone = performance.now()
+    if (analyticsId && choices.analytics === true) {
+      tag('event', 'phone_click', { send_to: analyticsId, placement: phoneAction.tagName === 'A' ? 'link' : 'form' })
+    }
+    recordAds(ads.phone)
   })
 
   localize()

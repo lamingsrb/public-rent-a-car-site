@@ -62,13 +62,17 @@ export function bindInquiryForm(form, { beforeSend, additionalFields, afterSend 
       if (response.status === 400) return setState('invalid')
       if (!response.ok || (await response.json()).sent !== true) return setState('failed')
 
+      const receiptId = draft.submissionId
       draft = null
       if (JSON.stringify(getFields()) === content) {
         if (afterSend) afterSend()
         else form.reset()
       }
       setState('success')
-      document.dispatchEvent(new CustomEvent('prc:lead', { detail: { kind: fields.kind } }))
+      // Exclude the dedicated QA mailbox fixture. No form data enters analytics.
+      if (String(fields.email || '').trim().toLowerCase() !== 'report-test@publicrentacar.invalid') {
+        document.dispatchEvent(new CustomEvent('prc:lead', { detail: { kind: fields.kind, receiptId } }))
+      }
     } catch {
       setState('failed')
     }

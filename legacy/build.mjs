@@ -209,12 +209,21 @@ function card(lang, vehicle, index) {
   </a></article>`
 }
 
+function callAction(lang) {
+  const label = { en: 'Call us', sr: 'Pozovite nas', de: 'Anrufen', it: 'Chiama', ru: 'Позвонить', tr: 'Ara' }[lang]
+  return `<a class="catalog-call" href="tel:${PHONE}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1.4 3 3.1 4.7 6 6l2-3 5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/></svg>${label}</a>`
+}
+
 function fleetPage(page, fleet) {
   const { lang, group } = page
   const [title, description] = pageText(page)
   const vehicles = group ? fleet.vehicles.filter(vehicle => vehicle.category.key === group) : fleet.vehicles
   const [search, empty] = SEARCH[lang]
   return `${lead(title, description)}
+    <nav class="catalog-actions catalog-actions--home" aria-label="${LOCALES[lang].contact}">
+      <a class="btn btn--ink" href="${quoteLink(lang)}">${LOCALES[lang].quote} <span aria-hidden="true">↗</span></a>
+      ${callAction(lang)}
+    </nav>
     ${categoryNav(lang, group)}
     <label class="catalog-search" hidden data-catalog-search>${search}<input type="search" autocomplete="off" data-catalog-query></label>
     <p class="catalog-empty" role="status" hidden data-catalog-empty>${empty}</p>
@@ -285,6 +294,7 @@ function airportPage({ lang }) {
     <div class="catalog-text">
       <div class="catalog-actions">
         <a class="btn btn--ink" href="${quoteLink(lang, { pickup: 'airport' })}">${copy.quote} <span aria-hidden="true">↗</span></a>
+        ${callAction(lang)}
         <a href="${fleetLink(lang)}">${copy.fleet} <span aria-hidden="true">↗</span></a>
       </div>
       ${airport.sections.map(([heading, paragraph]) => `<section><h2>${escape(heading)}</h2><p>${escape(paragraph)}</p></section>`).join('')}
