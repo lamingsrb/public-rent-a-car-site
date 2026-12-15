@@ -211,8 +211,12 @@ export function createInquiryHandler({ env = process.env, send = sendMail, clock
 
   return async function handle(request) {
     const config = env.PRC_INQUIRY_ENABLED === 'true' ? smtpConfig(env) : null
-    if (request.method === 'GET' && new URL(request.url).searchParams.get('receipts') === 'health') {
+    const check = request.method === 'GET' && new URL(request.url).searchParams.get('receipts')
+    if (check === 'health' || check === 'options') {
       const ready = Boolean(config) && await writeReceipt(env, requestStore, 'health', null)
+      // Browsers receive only a short-lived yes/no capability. The uncached
+      // collector probe must still fail when coverage cannot be confirmed.
+      if (check === 'options') return response(200, { ready }, { 'Cache-Control': 'private, max-age=60' })
       return response(ready ? 200 : 503, { ready })
     }
     if (request.method === 'GET') return response(200, { available: Boolean(config) })

@@ -144,7 +144,7 @@ jobs:
                 const source = read(path);
                 modules.set(path, {
                   targets: requiredTargets.filter(target => source.includes(JSON.stringify(target)) || source.includes(`'${target}'`)),
-                  hasSignals: ['phone_click', 'generate_lead', 'transaction_id'].every(name => source.includes(name)),
+                  hasSignals: ['phone_click', 'website_phone_click', 'phoneStats', 'generate_lead', 'transaction_id'].every(name => source.includes(name)),
                   hasLoader: source.includes('https://www.googletagmanager.com/gtag/js'),
                   hasEvent: /\(\s*["']event["']\s*,\s*["']conversion["']\s*,/.test(source),
                   imports: [...source.matchAll(/\b(?:from\s*|import\s*(?:\(\s*)?)(["'])([^"']+)\1/g)]

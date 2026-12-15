@@ -44,6 +44,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'How to contact Public Rent a Car about personal information shared in a rental enquiry.',
     privacySections: [
+      ['Call button statistics', 'With your permission, we record a random event code, the time and the click itself. We do not record the phone number or the conversation. A tap alone does not confirm a call.'],
       ['Advertising measurement', 'If you allow advertising measurement, we send Google only the information needed to attribute ad clicks, successful inquiries and clicks to call. We do not send form contents or the telephone number clicked. A click does not tell us whether a call connected.'],
       ['Rental enquiries', 'If you send an enquiry, the details you choose to share, such as your contact details, travel dates and vehicle preference, are used to respond to your request.'],
       ['External services and privacy questions', 'When you contact us through a messaging service, that service has its own privacy policy. For questions about personal information you shared with us, email booking@publicrentacar.rs.'],
@@ -71,6 +72,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'Kontakt za pitanja o ličnim podacima koje ste podelili u upitu za najam.',
     privacySections: [
+      ['Klikovi na dugme za poziv', 'Uz Vašu saglasnost beležimo samo klik, vreme i nasumičnu oznaku događaja. Ne čuvamo broj telefona i ne snimamo razgovor. Klik ne potvrđuje da je poziv uspostavljen.'],
       ['Merenje oglasa', 'Ako dozvolite merenje oglasa, Google-u šaljemo podatke potrebne za povezivanje klikova na oglase sa uspešno poslatim upitima i klikovima za poziv. Sadržaj obrazaca i broj telefona na koji ste kliknuli ne šaljemo. Klik ne potvrđuje da je poziv uspostavljen.'],
       ['Upiti za najam', 'Podatke koje odaberete da pošaljete, kao što su kontakt podaci, datumi i željeno vozilo, koristimo za odgovor na vaš upit.'],
       ['Spoljni servisi i pitanja o privatnosti', 'Kada nam pišete preko aplikacije za poruke, važi i politika privatnosti te aplikacije. Za pitanja o podacima koje ste podelili sa nama pišite na booking@publicrentacar.rs.'],
@@ -98,6 +100,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'Kontakt bei Fragen zu personenbezogenen Daten aus einer Mietanfrage.',
     privacySections: [
+      ['Klicks auf die Anruftaste', 'Mit Ihrer Einwilligung erfassen wir nur den Klick, die Uhrzeit und eine zufällige Ereigniskennung. Wir speichern keine Telefonnummern und zeichnen keine Gespräche auf. Ein Klick bestätigt keine Verbindung.'],
       ['Werbemessung', 'Wenn Sie der Werbemessung zustimmen, senden wir Google die Angaben zur Zuordnung von Anzeigenklicks, gesendeten Anfragen und Klicks auf Anruflinks. Wir übermitteln weder Formularinhalte noch angeklickte Telefonnummern. Ein Klick bestätigt keinen verbundenen Anruf.'],
       ['Mietanfragen', 'Wir verwenden die von Ihnen gesendeten Angaben, etwa Kontaktdaten, Reisedaten und Fahrzeugwunsch, zur Bearbeitung Ihrer Anfrage.'],
       ['Externe Dienste und Datenschutzfragen', 'Für Messenger-Dienste gelten deren eigene Datenschutzbestimmungen. Fragen zu Informationen, die Sie mit uns geteilt haben, richten Sie an booking@publicrentacar.rs.'],
@@ -125,6 +128,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'Come contattare Public Rent a Car per domande sui dati personali condivisi in una richiesta di noleggio.',
     privacySections: [
+      ['Clic sul pulsante di chiamata', 'Con il tuo consenso registriamo solo il clic, l’orario e un codice casuale per l’evento. Non conserviamo il numero di telefono né registriamo la conversazione. Un clic non conferma che la chiamata sia andata a buon fine.'],
       ['Misurazione degli annunci', 'Se autorizzi la misurazione degli annunci, inviamo a Google i dati per attribuire clic sugli annunci, richieste inviate e clic per chiamare. Non inviamo i contenuti dei moduli né il numero su cui hai fatto clic. Un clic non conferma che la chiamata sia stata collegata.'],
       ['Richieste di noleggio', 'Usiamo i dati che scegli di inviare, come i recapiti, le date e il veicolo desiderato, per rispondere alla tua richiesta.'],
       ['Servizi esterni e privacy', 'I servizi di messaggistica applicano le proprie informative sulla privacy. Per domande sui dati che ci hai inviato, scrivi a booking@publicrentacar.rs.'],
@@ -152,6 +156,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'Контакт для вопросов о персональных данных, переданных в запросе на аренду.',
     privacySections: [
+      ['Нажатия на кнопку звонка', 'С вашего согласия мы сохраняем только факт нажатия, время и случайный код события. Номер телефона не сохраняется, разговор не записывается. Нажатие не подтверждает соединение.'],
       ['Измерение рекламы', 'Если вы разрешите измерение рекламы, мы передадим Google сведения для сопоставления переходов по рекламе с отправленными заявками и нажатиями на ссылки для звонка. Содержимое форм и номер телефона не передаются. Нажатие не подтверждает соединение.'],
       ['Запросы на аренду', 'Мы используем данные, которыми вы решили поделиться, например контакты, даты и выбранный автомобиль, чтобы ответить на запрос.'],
       ['Сторонние сервисы и вопросы', 'У сервисов обмена сообщениями есть собственные правила конфиденциальности. По вопросам о переданных нам данных пишите на booking@publicrentacar.rs.'],
@@ -179,6 +184,7 @@ export const LOCALES = {
     ],
     privacyDescription: 'Kiralama talebinde paylaştığınız kişisel bilgiler hakkında Public Rent a Car ile iletişime geçin.',
     privacySections: [
+      ['Arama düğmesi tıklamaları', 'İzninizle yalnızca tıklamayı, saati ve rastgele bir etkinlik kodunu kaydederiz. Telefon numarasını saklamayız ve konuşmayı kaydetmeyiz. Tıklama, görüşmenin gerçekleştiğini göstermez.'],
       ['Reklam ölçümü', 'İzin verirseniz reklam tıklamalarını gönderilen talepler ve arama bağlantısı tıklamalarıyla ilişkilendirmek için Google’a gerekli bilgileri göndeririz. Form içeriklerini veya tıklanan telefon numarasını göndermeyiz. Tıklama, aramanın bağlandığını doğrulamaz.'],
       ['Kiralama talepleri', 'İletişim bilgileriniz, tarihleriniz ve araç tercihiniz gibi paylaşmayı seçtiğiniz bilgileri talebinize yanıt vermek için kullanırız.'],
       ['Harici hizmetler ve gizlilik', 'Mesajlaşma hizmetlerinin kendi gizlilik politikaları vardır. Bizimle paylaştığınız bilgilerle ilgili sorularınızı booking@publicrentacar.rs adresine gönderin.'],

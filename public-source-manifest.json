@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "c499676cf1655dca2e9c789ea9faaa70d32c1e4e",
+  "sourceRevision": "5aa9431f9f253006ecd3002c017e99758c278079",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "934ea85af99f0b472ec455dc25ad4340572b62074e9caa07d5dfdc979a423cce",
+  "contentSHA256": "96c005ec26563f876b0a009dda6caf2c9d722785eb50d64fc486c420fb5ff54b",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
-      "bytes": 10028,
-      "sha256": "6b8a4c02ecbac748089f9791b11aab2c46fcaeecf465debfd3319e2ed148070b",
+      "bytes": 10065,
+      "sha256": "a3cc8db6c8f6af29bf7eb77acf1f0cfc59d893c3e9e361fc327a71f4b95c9a62",
       "kind": "generated"
     },
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "api/inquiry.js",
-      "bytes": 10741,
-      "sha256": "2f45663b37b47e46f8bfc6c2f148b2574914b9a761fc86f6f1fb0de6f4844f5a",
+      "bytes": 11048,
+      "sha256": "ec6c8172759ef67bc165e6247b1bd6575cb1dfc85c9ce2a293ad174625d6d2e7",
       "kind": "copied"
     },
     {
@@ -309,8 +309,8 @@
     },
     {
       "path": "js/analytics.js",
-      "bytes": 17792,
-      "sha256": "aaf88ba4d18af3c2bfd8742e72f5500c35fd508d2d2db6c9b62ea7aaf1afc98c",
+      "bytes": 21807,
+      "sha256": "efc557efeb941a4503ed4f08aad1107961737242196eadd691c7c58077944944",
       "kind": "copied"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "legacy/copy.mjs",
-      "bytes": 24738,
-      "sha256": "20bdd9b9e2a224e7a9a8cb62cc28fbf9169dc0e416a5f874e45109d85f4a6fcb",
+      "bytes": 26308,
+      "sha256": "5f30529666f061eca4d49f4e863b274c42afdfbf6e719b2796c52efc287c3015",
       "kind": "copied"
     },
     {

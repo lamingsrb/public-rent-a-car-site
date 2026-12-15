@@ -11,7 +11,8 @@ const ads = resolveAdsTargets({
   phone: typeof __PRC_ADS_PHONE_SEND_TO__ === 'string' ? __PRC_ADS_PHONE_SEND_TO__ : '',
 })
 const advertisingId = ads.id
-const purposes = [analyticsId && 'analytics', advertisingId && 'advertising'].filter(Boolean)
+const googlePurposes = [analyticsId && 'analytics', advertisingId && 'advertising'].filter(Boolean)
+const allPurposes = [...googlePurposes, 'phoneStats']
 const denied = {
   analytics_storage: 'denied',
   ad_storage: 'denied',
@@ -22,6 +23,8 @@ const denied = {
 const copy = {
   en: {
     title: 'Privacy choices',
+    phoneStats: 'Call button statistics', phoneStatsIntro: 'We can also count taps on the call button separately.',
+    phoneStatsDetail: 'With your permission, we record a random event code, the time and the click itself. We do not record the phone number or the conversation. A tap alone does not confirm a call.',
     both: 'With your permission, Google measures visits and receives ad click and conversion signals. We do not send form details to Google.',
     analyticsIntro: 'With your permission, we use Google Analytics to measure site usage.',
     advertisingIntro: 'With your permission, we send ad click and conversion signals to Google for inquiries and clicks to call. We do not send form details to Google.',
@@ -38,6 +41,8 @@ const copy = {
   },
   sr: {
     title: 'Izbor privatnosti',
+    phoneStats: 'Klikovi na dugme za poziv', phoneStatsIntro: 'Zasebno možemo da brojimo klikove na dugme za poziv.',
+    phoneStatsDetail: 'Uz Vašu saglasnost beležimo samo klik, vreme i nasumičnu oznaku događaja. Ne čuvamo broj telefona i ne snimamo razgovor. Klik ne potvrđuje da je poziv uspostavljen.',
     both: 'Uz vašu saglasnost Google meri posete i prima signale o klikovima na oglase i konverzijama. Sadržaj obrazaca ne šaljemo Google-u.',
     analyticsIntro: 'Uz vašu saglasnost koristimo Google Analytics za merenje poseta sajtu.',
     advertisingIntro: 'Uz vašu saglasnost Google-u šaljemo signale o klikovima na oglase i konverzijama za upite i klikove za poziv. Sadržaj obrazaca ne šaljemo Google-u.',
@@ -54,6 +59,8 @@ const copy = {
   },
   de: {
     title: 'Datenschutzauswahl',
+    phoneStats: 'Klicks auf die Anruftaste', phoneStatsIntro: 'Wir können Klicks auf die Anruftaste auch separat zählen.',
+    phoneStatsDetail: 'Mit Ihrer Einwilligung erfassen wir nur den Klick, die Uhrzeit und eine zufällige Ereigniskennung. Wir speichern keine Telefonnummern und zeichnen keine Gespräche auf. Ein Klick bestätigt keine Verbindung.',
     both: 'Mit Ihrer Einwilligung misst Google Besuche und empfängt Signale zu Anzeigenklicks und Conversions. Wir senden keine Formularinhalte an Google.',
     analyticsIntro: 'Mit Ihrer Einwilligung nutzen wir Google Analytics, um Besuche auf der Website zu messen.',
     advertisingIntro: 'Mit Ihrer Einwilligung senden wir Google Signale zu Anzeigenklicks und Conversions für Anfragen und Klicks auf Anruflinks. Formularinhalte werden nicht übermittelt.',
@@ -64,6 +71,8 @@ const copy = {
   },
   it: {
     title: 'Scelte sulla privacy',
+    phoneStats: 'Clic sul pulsante di chiamata', phoneStatsIntro: 'Possiamo anche contare separatamente i clic sul pulsante di chiamata.',
+    phoneStatsDetail: 'Con il tuo consenso registriamo solo il clic, l’orario e un codice casuale per l’evento. Non conserviamo il numero di telefono né registriamo la conversazione. Un clic non conferma che la chiamata sia andata a buon fine.',
     both: 'Con il tuo consenso, Google misura le visite e riceve segnali su clic sugli annunci e conversioni. I contenuti dei moduli non vengono inviati a Google.',
     analyticsIntro: 'Con il tuo consenso, usiamo Google Analytics per misurare le visite al sito.',
     advertisingIntro: 'Con il tuo consenso, inviamo a Google segnali su clic sugli annunci e conversioni per richieste e clic per chiamare. Non inviamo i contenuti dei moduli.',
@@ -74,6 +83,8 @@ const copy = {
   },
   ru: {
     title: 'Выбор настроек конфиденциальности',
+    phoneStats: 'Нажатия на кнопку звонка', phoneStatsIntro: 'Мы также можем отдельно учитывать нажатия на кнопку звонка.',
+    phoneStatsDetail: 'С вашего согласия мы сохраняем только факт нажатия, время и случайный код события. Номер телефона не сохраняется, разговор не записывается. Нажатие не подтверждает соединение.',
     both: 'С вашего согласия Google учитывает посещения и получает сигналы о переходах по рекламе и конверсиях. Содержимое форм Google не передаётся.',
     analyticsIntro: 'С вашего согласия мы используем Google Analytics для подсчёта посещений сайта.',
     advertisingIntro: 'С вашего согласия мы передаём Google сигналы о переходах по рекламе и конверсиях для заявок и нажатий на ссылки для звонка. Содержимое форм не передаётся.',
@@ -84,6 +95,8 @@ const copy = {
   },
   tr: {
     title: 'Gizlilik tercihleri',
+    phoneStats: 'Arama düğmesi tıklamaları', phoneStatsIntro: 'Arama düğmesine yapılan tıklamaları ayrıca sayabiliriz.',
+    phoneStatsDetail: 'İzninizle yalnızca tıklamayı, saati ve rastgele bir etkinlik kodunu kaydederiz. Telefon numarasını saklamayız ve konuşmayı kaydetmeyiz. Tıklama, görüşmenin gerçekleştiğini göstermez.',
     both: 'Onayınızla Google ziyaretleri ölçer ve reklam tıklaması ile dönüşüm sinyalleri alır. Form içeriklerini Google’a göndermeyiz.',
     analyticsIntro: 'Onayınızla site ziyaretlerini ölçmek için Google Analytics’i kullanırız.',
     advertisingIntro: 'Onayınızla Google’a talepler ve arama bağlantısı tıklamaları için reklam tıklaması ve dönüşüm sinyalleri göndeririz. Form içeriklerini göndermeyiz.',
@@ -107,9 +120,11 @@ function savedChoices(key) {
 function readChoices() {
   const saved = savedChoices(STORAGE_KEY)
   const prior = savedChoices(LEGACY_STORAGE_KEY)
-  return Object.fromEntries(purposes.map((purpose) => {
+  return Object.fromEntries(allPurposes.map((purpose) => {
     const value = saved?.[purpose]
     if (typeof value === 'boolean') return [purpose, value]
+    // A prior Google preference never grants permission for our own counter.
+    if (purpose === 'phoneStats' && (saved || prior)) return [purpose, false]
     const previous = prior?.[purpose]
     // Earlier permission did not include Google Ads measurement data. Keep
     // any refusal, and ask users to make a new advertising choice before granting it.
@@ -210,6 +225,10 @@ const panel = `
       <input type="checkbox" name="analytics">
       <span><strong data-copy="analytics"></strong><small data-copy="analyticsDetail"></small></span>
     </label>
+    <label class="prc-consent__option" data-purpose="phoneStats">
+      <input type="checkbox" name="phoneStats">
+      <span><strong data-copy="phoneStats"></strong><small data-copy="phoneStatsDetail"></small></span>
+    </label>
     <label class="prc-consent__option" data-purpose="advertising">
       <input type="checkbox" name="advertising">
       <span><strong data-copy="advertising"></strong><small data-copy="advertisingDetail"></small></span>
@@ -220,29 +239,39 @@ const panel = `
     </div>
   </dialog>`
 
+// A first-party capability check, with no cookies, identifiers or event data.
+// Only offer the optional counter if the rental store confirms readiness.
+async function phoneStatsReady() {
+  try {
+    const response = await fetch('/api/inquiry?receipts=options', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: AbortSignal.timeout(3000),
+    })
+    return response.ok && (await response.json()).ready === true
+  } catch {
+    return false
+  }
+}
+
 export function initAnalytics() {
-  if (initialized || purposes.length === 0) return
+  if (initialized || (!googlePurposes.length && !['publicrentacar.rs', 'www.publicrentacar.rs'].includes(location.hostname))) return
   initialized = true
 
   let choices = readChoices()
   const applyMeasurement = startMeasurement()
+  const readiness = phoneStatsReady()
+  let purposes = googlePurposes
   const root = document.createElement('div')
   root.className = 'prc-consent'
   root.innerHTML = panel
   const banner = root.querySelector('.prc-consent__banner')
   const dialog = root.querySelector('dialog')
-  for (const row of dialog.querySelectorAll('[data-purpose]')) {
-    row.hidden = !purposes.includes(row.dataset.purpose)
-  }
 
   const settingsButton = document.createElement('button')
   settingsButton.type = 'button'
   settingsButton.className = 'prc-consent-settings'
   const footer = document.querySelector('.footer__settings') || document.querySelector('footer')
-  if (footer) footer.append(settingsButton)
-  else root.append(settingsButton)
 
-  const settingsInputs = Object.fromEntries(purposes.map((purpose) => [purpose, dialog.querySelector(`[name="${purpose}"]`)]))
+  const settingsInputs = Object.fromEntries(allPurposes.map((purpose) => [purpose, dialog.querySelector(`[name="${purpose}"]`)]))
   function openSettings() {
     for (const purpose of purposes) settingsInputs[purpose].checked = choices[purpose] === true
     dialog.showModal()
@@ -253,7 +282,8 @@ export function initAnalytics() {
     const lang = Object.hasOwn(copy, tag) ? tag : 'en'
     const strings = copy[lang]
     for (const element of root.querySelectorAll('[data-copy]')) element.textContent = strings[element.dataset.copy]
-    root.querySelector('[data-intro]').textContent = purposes.length === 2 ? strings.both : strings[`${purposes[0]}Intro`]
+    const googleIntro = googlePurposes.length === 2 ? strings.both : strings[`${googlePurposes[0]}Intro`]
+    root.querySelector('[data-intro]').textContent = [googleIntro, purposes.includes('phoneStats') && strings.phoneStatsIntro].filter(Boolean).join(' ')
     root.querySelector('[data-policy]').href = `/${lang === 'en' ? '' : `${lang}/`}privacy-policy/`
     settingsButton.textContent = strings.settings
   }
@@ -321,7 +351,7 @@ export function initAnalytics() {
     recordAds(ads[kind], id)
   })
   let lastPhone = -Infinity
-  if (analyticsId || ads.phone) document.addEventListener('click', (event) => {
+  document.addEventListener('click', (event) => {
     if (event.defaultPrevented || !event.isTrusted || event.detail > 1) return
     const phoneAction = event.target?.closest?.(
       'a[href^="tel:" i]:not([download]), form[data-inquiry-form="rental"] button[data-send="tel"]:not(:disabled)'
@@ -330,18 +360,34 @@ export function initAnalytics() {
     lastPhone = performance.now()
     if (analyticsId && choices.analytics === true) {
       tag('event', 'phone_click', { send_to: analyticsId, placement: phoneAction.tagName === 'A' ? 'link' : 'form' })
-      // Keep the dialer immediate. No URL, visitor identifier or dialled number is sent.
-      void fetch('/api/inquiry', {
-        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'website_phone_click', id: crypto.randomUUID() }),
-      }).catch(() => {})
     }
     recordAds(ads.phone)
+    // The dialer is never blocked. Re-check consent after a slow readiness
+    // response. The fresh event nonce carries no customer or ad identifiers.
+    const selected = choices
+    if (selected.phoneStats === true) void readiness.then(ready => {
+      if (!ready || selected !== choices || choices.phoneStats !== true) return
+      return fetch('/api/inquiry', {
+        method: 'POST', credentials: 'omit', referrer: '', keepalive: true, redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'website_phone_click', id: crypto.randomUUID() }),
+      })
+    }).catch(() => {})
   })
 
-  localize()
-  banner.hidden = purposes.every((purpose) => typeof choices[purpose] === 'boolean')
-  document.body.append(root)
+  // A slow or unavailable optional store cannot delay previously consented
+  // Google measurement or the inquiry handlers. Never expose an inactive option.
   applyMeasurement(choices)
+  void readiness.then(ready => {
+    if (ready) purposes = allPurposes
+    if (!purposes.length) return
+    for (const row of dialog.querySelectorAll('[data-purpose]')) {
+      if (!purposes.includes(row.dataset.purpose)) row.remove()
+    }
+    localize()
+    banner.hidden = purposes.every(purpose => typeof choices[purpose] === 'boolean')
+    document.body.append(root)
+    if (footer) footer.append(settingsButton)
+    else root.append(settingsButton)
+  })
 }
