@@ -1,0 +1,256 @@
+{
+  "en": {
+    "title": "Choosing a rental car for your Belgrade trip",
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/cars/skoda-fabia/"
+      },
+      {
+        "label": "Public Rent a Car fleet",
+        "url": "https://publicrentacar.rs/cars/"
+      }
+    ],
+    "imageAlt": "A Mercedes V-Class from the Public Rent a Car fleet",
+    "sections": [
+      {
+        "paragraphs": [
+          "Start with the passenger and luggage count, then choose a transmission and think about your route. A compact car is a practical starting point for short city drives with light luggage. For a larger group or bigger bags, check the seat layout and usable boot space before you book."
+        ]
+      },
+      {
+        "heading": "City cars and automatics",
+        "paragraphs": [
+          "The Škoda Fabia currently listed by Public Rent a Car has an automatic gearbox.",
+          "In your enquiry, specify the transmission you need and ask for confirmation for the car offered. Mention any pushchair or child seat you plan to bring."
+        ]
+      },
+      {
+        "heading": "SUVs and passenger vans",
+        "paragraphs": [
+          "The current Public Rent a Car catalogue lists the Škoda Karoq and Mercedes V-Class.",
+          "Compare the seating layout and ask how much luggage space remains with everyone seated. For a winter trip, check the equipment for the vehicle offered and your planned route."
+        ]
+      },
+      {
+        "heading": "Ask for the configuration you need",
+        "paragraphs": [
+          "Include your dates, passenger count, luggage and largest items, preferred transmission and rough itinerary. Ask for confirmation of the class and equipment for your rental period."
+        ]
+      }
+    ],
+    "description": "Compare a city car, automatic, SUV and passenger van using your passenger count, luggage, route and transmission needs."
+  },
+  "sr": {
+    "title": "Kako izabrati gradski auto, automatik, SUV ili putnički kombi",
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/sr/cars/skoda-fabia/"
+      },
+      {
+        "label": "Vozni park Public Rent a Car",
+        "url": "https://publicrentacar.rs/sr/cars/"
+      }
+    ],
+    "imageAlt": "Mercedes V-klase iz flote Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Počnite od broja putnika i kofera, zatim odredite tip menjača i glavnu rutu. Mali auto je razuman prvi izbor za kratke gradske vožnje sa malo prtljaga. Za veću grupu ili više kofera unapred proverite raspored sedišta i prtljažni prostor."
+        ]
+      },
+      {
+        "heading": "Gradski auto i automatik",
+        "paragraphs": [
+          "Škoda Fabia u aktuelnoj ponudi Public Rent a Car-a ima automatski menjač.",
+          "U upitu navedite tip menjača koji vam treba i zatražite potvrdu za ponuđeno vozilo. Napomenite ako planirate da ponesete kolica ili dečje sedište."
+        ]
+      },
+      {
+        "heading": "SUV i putnički kombi",
+        "paragraphs": [
+          "Aktuelni katalog Public Rent a Car-a navodi Škodu Karoq i Mercedes V-klase.",
+          "Uporedite raspored sedišta i pitajte koliko mesta za prtljag ostaje kada svi putnici sednu. Za zimski put proverite opremu za ponuđeno vozilo i planiranu rutu."
+        ]
+      },
+      {
+        "heading": "Zatražite odgovarajuću konfiguraciju",
+        "paragraphs": [
+          "U upitu navedite datume, putnike, količinu i najveće komade prtljaga, menjač i približnu rutu. Tražite potvrdu klase i opreme za svoj termin."
+        ]
+      }
+    ],
+    "description": "Uporedite klase vozila prema broju putnika, prtljagu, menjaču i ruti. Zatražite potvrdu odgovarajuće konfiguracije."
+  },
+  "image": "/assets/img/fleet/mercedes-v/03-960.webp",
+  "publishedAt": "2026-12-15",
+  "de": {
+    "title": "Welcher Mietwagen passt zu Ihrer Reise nach Belgrad?",
+    "description": "Vergleichen Sie Stadtwagen, Automatik, SUV und Kleinbus nach Personen, Gepäck und geplanter Strecke.",
+    "imageAlt": "Ein Mercedes der V-Klasse aus der Flotte von Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Überlegen Sie zuerst, wie viele Personen mitfahren, was ins Auto passen muss und welche Strecken Sie fahren. Ein kompakter Wagen eignet sich für kurze Wege in der Stadt mit wenig Gepäck. Bei mehr Mitreisenden oder sperrigen Koffern sollten Sie Sitzaufteilung und nutzbaren Kofferraum vorab klären."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Der aktuell bei Public Rent a Car gelistete Škoda Fabia hat ein Automatikgetriebe.",
+          "Nennen Sie in Ihrer Anfrage den benötigten Getriebetyp und lassen Sie ihn für das angebotene Fahrzeug bestätigen. Geben Sie an, wenn Sie einen Kinderwagen oder Kindersitz mitbringen möchten."
+        ],
+        "heading": "Kompaktwagen und Automatik"
+      },
+      {
+        "paragraphs": [
+          "Im aktuellen Angebot von Public Rent a Car stehen der Škoda Karoq und die Mercedes V-Klasse.",
+          "Vergleichen Sie die Sitzaufteilung und fragen Sie, wie viel Platz für Gepäck bei belegten Sitzen bleibt. Klären Sie für eine Winterfahrt die Ausstattung des angebotenen Fahrzeugs für Ihre Strecke."
+        ],
+        "heading": "SUV oder Kleinbus"
+      },
+      {
+        "paragraphs": [
+          "Nennen Sie Reisedaten, Personenzahl, Anzahl und Größe der Gepäckstücke, gewünschten Getriebetyp und grobe Strecke. Lassen Sie Fahrzeugklasse und Ausstattung für Ihren Mietzeitraum bestätigen."
+        ],
+        "heading": "Gezielt nach dem passenden Fahrzeug fragen"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/de/cars/skoda-fabia/"
+      },
+      {
+        "label": "Public Rent a Car: Fahrzeugangebot",
+        "url": "https://publicrentacar.rs/de/cars/"
+      }
+    ]
+  },
+  "it": {
+    "title": "Quale auto a noleggio scegliere per un viaggio a Belgrado",
+    "description": "Confronta utilitarie, automatiche, SUV e van in base a passeggeri, bagagli e itinerario.",
+    "imageAlt": "Mercedes Classe V della flotta di Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Parti dal numero di passeggeri, dai bagagli e dal percorso. Per spostamenti brevi in città e pochi bagagli, un’auto compatta è un buon punto di partenza. Per un gruppo più numeroso o valigie ingombranti, verifica prima la disposizione dei posti e lo spazio effettivo del bagagliaio."
+        ]
+      },
+      {
+        "paragraphs": [
+          "La Škoda Fabia attualmente in catalogo da Public Rent a Car ha il cambio automatico.",
+          "Nella richiesta, indica il tipo di cambio che ti serve e chiedi conferma per l’auto proposta. Segnala se prevedi di portare un passeggino o un seggiolino."
+        ],
+        "heading": "Auto da città e cambio automatico"
+      },
+      {
+        "paragraphs": [
+          "Nel catalogo attuale di Public Rent a Car trovi la Škoda Karoq e la Mercedes Classe V.",
+          "Confronta la disposizione dei sedili e chiedi quanto spazio resta per i bagagli con tutti i passeggeri a bordo. Per un viaggio in inverno, verifica la dotazione del veicolo proposto per il tuo itinerario."
+        ],
+        "heading": "SUV o van per passeggeri"
+      },
+      {
+        "paragraphs": [
+          "Indica le date, il numero di passeggeri, quanti bagagli porterai e quali sono i più ingombranti, il cambio che preferisci e l’itinerario indicativo. Chiedi conferma della categoria e della dotazione per il tuo periodo di noleggio."
+        ],
+        "heading": "Chiedi la configurazione giusta"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/it/cars/skoda-fabia/"
+      },
+      {
+        "label": "Public Rent a Car: flotta",
+        "url": "https://publicrentacar.rs/it/cars/"
+      }
+    ]
+  },
+  "ru": {
+    "title": "Как выбрать автомобиль для аренды в Белграде",
+    "description": "Сравните компактный автомобиль, машину с автоматической коробкой, кроссовер и минивэн с учётом маршрута, пассажиров и багажа.",
+    "imageAlt": "Mercedes V-класса из автопарка Public Rent a Car",
+    "sections": [
+      {
+        "paragraphs": [
+          "Начните с числа пассажиров, объёма багажа и маршрута. Компактный автомобиль удобен для коротких поездок по городу, если багажа немного. Для большой компании или крупных чемоданов заранее уточните, как расположены сиденья и сколько места останется в багажнике."
+        ]
+      },
+      {
+        "paragraphs": [
+          "У Škoda Fabia, которая сейчас указана в каталоге Public Rent a Car, автоматическая коробка передач.",
+          "Укажите в заявке, какая коробка передач вам нужна, и попросите подтвердить её для предложенной машины. Сообщите, если собираетесь взять с собой коляску или детское кресло."
+        ],
+        "heading": "Городской автомобиль и автоматическая коробка"
+      },
+      {
+        "paragraphs": [
+          "В текущем каталоге Public Rent a Car указаны Škoda Karoq и Mercedes V-класса.",
+          "Сравните расположение сидений и спросите, сколько места останется для багажа, когда все усядутся. Для зимней поездки уточните оснащение предложенной машины с учётом маршрута."
+        ],
+        "heading": "Кроссовер или минивэн"
+      },
+      {
+        "paragraphs": [
+          "Укажите даты, число пассажиров, количество багажа и размеры самых крупных вещей, предпочтительную коробку передач и примерный маршрут. Попросите подтвердить класс машины и оснащение на ваш срок аренды."
+        ],
+        "heading": "Сообщите, какая машина вам нужна"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/ru/cars/skoda-fabia/"
+      },
+      {
+        "label": "Public Rent a Car: автопарк",
+        "url": "https://publicrentacar.rs/ru/cars/"
+      }
+    ]
+  },
+  "tr": {
+    "title": "Belgrad seyahatiniz için doğru kiralık aracı nasıl seçersiniz?",
+    "description": "Yolcu sayısı, bagaj, şanzıman tercihi ve rotaya göre şehir otomobili, SUV ve yolcu minibüsünü karşılaştırın.",
+    "imageAlt": "Public Rent a Car filosundan Mercedes V-Serisi",
+    "sections": [
+      {
+        "paragraphs": [
+          "Önce yolcu sayısını, bagajı ve rotayı belirleyin. Az bagajla kısa şehir içi yolculuklar için kompakt bir otomobili değerlendirin. Kalabalık bir grupla seyahat ediyorsanız veya büyük valizleriniz varsa koltuk düzenini ve kullanılabilir bagaj alanını önceden sorun."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Public Rent a Car’ın güncel kataloğundaki Škoda Fabia otomatik viteslidir.",
+          "Talebinizde ihtiyacınız olan vites türünü belirtin ve size sunulan araç için teyit isteyin. Yanınızda bebek arabası veya çocuk koltuğu getirecekseniz bunu belirtin."
+        ],
+        "heading": "Şehir otomobili ve otomatik vites"
+      },
+      {
+        "paragraphs": [
+          "Public Rent a Car’ın güncel kataloğunda Škoda Karoq ve Mercedes V-Serisi yer alıyor.",
+          "Koltuk düzenini karşılaştırın ve herkes oturduğunda bagaj için ne kadar yer kaldığını sorun. Kış yolculuğu için önerilen araçtaki donanımı rotanıza göre kontrol edin."
+        ],
+        "heading": "SUV veya yolcu minibüsü"
+      },
+      {
+        "paragraphs": [
+          "Tarihleri, yolcu sayısını, bagaj miktarını ve en büyük parçaları, vites tercihinizi ve yaklaşık rotayı belirtin. Kiralama tarihleriniz için araç sınıfını ve donanımı teyit ettirin."
+        ],
+        "heading": "İhtiyacınıza uygun aracı sorun"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car: Škoda Fabia",
+        "url": "https://publicrentacar.rs/tr/cars/skoda-fabia/"
+      },
+      {
+        "label": "Public Rent a Car: araç filosu",
+        "url": "https://publicrentacar.rs/tr/cars/"
+      }
+    ]
+  }
+}
