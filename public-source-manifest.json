@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "04b0a81b57b8a6d16cd983ab6a2534168d9882d3",
+  "sourceRevision": "93f75a88249c3c799d74b3bdfbf3ed6e93489fb7",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "e2f2be70ab06741474f9300afed529e87409dd15f4d0f2e2353e35dcc7ad27ea",
+  "contentSHA256": "89f936ec10b163a5881460fa9244a78ef7633c7cdf09886886e465d4a0d6cbde",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -59,6 +59,12 @@
       "path": "blog/posts/belgrade-car-rental-total-price.json",
       "bytes": 14970,
       "sha256": "f230af9ef43e1aab1e9b5656e6bb1d041df5207f066fba7de09b693e45c3e827",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/belgrade-street-parking-zones.json",
+      "bytes": 14745,
+      "sha256": "1e358491da4381c189c287832e25ce211fda332be1bcd688d8b47ea9ae0acc44",
       "kind": "copied"
     },
     {

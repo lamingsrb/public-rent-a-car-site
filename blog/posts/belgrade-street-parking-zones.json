@@ -1,0 +1,226 @@
+{
+  "de": {
+    "description": "So prüfen Sie in Stari Grad die Parkzone und das Kennzeichen vor der Zahlung und planen genügend Zeit für den Rückweg ein.",
+    "imageAlt": "Grauer Škoda Karoq aus der Flotte von Public Rent a Car",
+    "sections": [
+      {
+        "heading": "Wie lange dauert der Rückweg?",
+        "paragraphs": [
+          "Rechnen Sie beim Mittagessen oder beim Einchecken im Hotel auch den Fußweg vom Parkplatz und zurück ein. Brauchen Sie zehn Minuten bis zur Rezeption, planen Sie weitere zehn für den Rückweg ein. Schon das kann die Wahl des Parkplatzes beeinflussen."
+        ]
+      },
+      {
+        "heading": "Straße suchen und Schild am Parkplatz prüfen",
+        "paragraphs": [
+          "Auf der Website der Stadt Belgrad finden Sie einen Link zur Straßensuche nach Parkzonen. Suchen Sie die Straße und prüfen Sie am Schild vor Ort die Zone, die gebührenpflichtigen Zeiten und die Höchstparkdauer.",
+          "Für die violette Zone in Stari Grad gibt die Stadt 30 Minuten ohne Verlängerungsmöglichkeit an. Könnte das Einchecken länger dauern, suchen Sie vorher ein Parkhaus oder fragen Sie im Hotel nach einem Platz für einen längeren Aufenthalt."
+        ]
+      },
+      {
+        "heading": "Für welches Kennzeichen zahlen Sie?",
+        "paragraphs": [
+          "Die Stadt nennt für Stari Grad die Zahlung per SMS, per elektronischem Parkschein oder über die App von Parking Servis. Prüfen Sie vorab, ob die gewählte Methode auf Ihrem Handy funktioniert.",
+          "Hat die App Ihr eigenes Auto gespeichert, vergleichen Sie das ausgewählte Kennzeichen mit dem des Mietwagens. Prüfen Sie die Bestätigung und stellen Sie eine Erinnerung mit genügend Zeit für den Rückweg ein. Bleibt die Bestätigung aus, klären Sie die Zahlung, bevor Sie weggehen."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Belgrader Straßensuche nach Parkzone",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Parkzonen und Zahlungsarten in Stari Grad",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Mit dem Mietwagen im Zentrum von Belgrad parken"
+  },
+  "en": {
+    "description": "Check your street parking zone in Stari Grad, pay for the right registration and allow enough time to walk back to your rental car.",
+    "imageAlt": "Grey Škoda Karoq from the Public Rent a Car fleet",
+    "sections": [
+      {
+        "heading": "How much time will you need to get back?",
+        "paragraphs": [
+          "For lunch or a hotel check-in, include the walk from the parking space and back. If it takes ten minutes to walk to reception, allow another ten for the return trip. That simple calculation can change where you decide to park."
+        ]
+      },
+      {
+        "heading": "Check the street and the sign by the car",
+        "paragraphs": [
+          "The City of Belgrade website links to a street search by parking zone. Look up the street, then check the sign at your space for the zone, charging hours and maximum stay.",
+          "The city sets a 30-minute limit in the purple zone in Stari Grad, with no extension. If check-in might take a while, look for a garage in advance or ask your hotel where you can stay longer."
+        ]
+      },
+      {
+        "heading": "Which registration are you paying for?",
+        "paragraphs": [
+          "For Stari Grad, the city lists payment by SMS, electronic parking ticket or the Parking Servis app. Check that your chosen method works on your phone before you pay.",
+          "If the app remembers your own car, compare the selected registration with the plates on the rental. Check the payment confirmation and set a reminder early enough to walk back. If you get no confirmation, check the payment before you leave the car."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Belgrade street search by parking zone",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Stari Grad parking zones and payment options",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Parking a rental car in central Belgrade"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "A Stari Grad controlla la zona e la targa prima di pagare la sosta e calcola il tempo per tornare a piedi alla tua auto.",
+    "imageAlt": "Škoda Karoq grigia della flotta di Public Rent a Car",
+    "sections": [
+      {
+        "heading": "Quanto tempo ti serve per tornare?",
+        "paragraphs": [
+          "Per un pranzo o il check-in in albergo, includi il tragitto a piedi dal parcheggio e ritorno. Se per raggiungere la reception servono dieci minuti, calcolane altri dieci per tornare. Questo semplice conto può farti scegliere un altro posto."
+        ]
+      },
+      {
+        "heading": "Cerca la via e leggi il cartello",
+        "paragraphs": [
+          "Il sito del Comune di Belgrado rimanda alla ricerca delle vie per zona di sosta. Cerca la via, poi verifica sul cartello accanto all’auto la zona, gli orari a pagamento e la durata massima.",
+          "Per la zona viola di Stari Grad il Comune indica un limite di 30 minuti senza possibilità di proroga. Se il check-in rischia di durare a lungo, cerca prima un’autorimessa o chiedi all’albergo dove lasciare l’auto più a lungo."
+        ]
+      },
+      {
+        "heading": "Per quale targa stai pagando?",
+        "paragraphs": [
+          "Per Stari Grad il Comune indica il pagamento tramite SMS, biglietto elettronico o app di Parking Servis. Prima di pagare verifica che il metodo scelto funzioni sul tuo telefono.",
+          "Se l’app ricorda la tua auto, confronta la targa selezionata con quella dell’auto a noleggio. Controlla la conferma e imposta un promemoria che ti lasci il tempo di tornare. Se la conferma non arriva, verifica il pagamento prima di allontanarti."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ricerca delle vie di Belgrado per zona di sosta",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Zone di sosta e pagamenti a Stari Grad",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Dove parcheggiare l’auto a noleggio nel centro di Belgrado"
+  },
+  "publishedAt": "2026-12-16",
+  "ru": {
+    "description": "Как проверить парковочную зону в районе Стари-Град, оплатить стоянку для нужного автомобиля и оставить время на обратную дорогу.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Сколько времени займёт обратная дорога?",
+        "paragraphs": [
+          "Если вы приехали на обед или заселяетесь в отель, учитывайте и путь от стоянки и обратно. Если до стойки регистрации идти десять минут, оставьте ещё десять на возвращение. От этого простого расчёта может зависеть выбор места."
+        ]
+      },
+      {
+        "heading": "Найдите улицу и прочитайте знак у машины",
+        "paragraphs": [
+          "На сайте города Белграда есть ссылка на поиск улиц по парковочным зонам. Найдите улицу и проверьте по знаку у места стоянки зону, часы оплаты и максимальную продолжительность парковки.",
+          "Для фиолетовой зоны в районе Стари-Град город указывает лимит в 30 минут без возможности продления. Если заселение может затянуться, заранее найдите крытую парковку или спросите в отеле, где можно оставить машину подольше."
+        ]
+      },
+      {
+        "heading": "Для какого номера вы оплачиваете стоянку?",
+        "paragraphs": [
+          "Для района Стари-Град город указывает оплату по СМС, с помощью электронного парковочного билета или приложения Parking Servis. Сначала убедитесь, что выбранный способ работает на вашем телефоне.",
+          "Если приложение запомнило вашу машину, сверьте выбранный номер с номером арендованного автомобиля. Проверьте подтверждение оплаты и поставьте напоминание с запасом на дорогу обратно. Если подтверждения нет, проверьте платёж, прежде чем уходить."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Поиск улиц Белграда по парковочным зонам",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Парковочные зоны и способы оплаты в районе Стари-Град",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Как припарковать арендованную машину в центре Белграда"
+  },
+  "sr": {
+    "description": "Kako da proverite parking zonu na Starom gradu, platite za pravu registraciju i procenite da li imate vremena da se vratite do automobila.",
+    "imageAlt": "Siva Škoda Karoq iz flote Public Rent a Car",
+    "sections": [
+      {
+        "heading": "Koliko Vam vremena treba do povratka?",
+        "paragraphs": [
+          "Za ručak ili prijavu u hotel računajte i na pešačenje od parkinga i nazad. Ako Vam samo do recepcije treba deset minuta, još toliko ostavite za povratak do automobila. Ta kratka računica može da promeni izbor mesta."
+        ]
+      },
+      {
+        "heading": "Proverite ulicu i znak pored vozila",
+        "paragraphs": [
+          "Na sajtu Grada Beograda postoji veza do pretrage ulica po parking zonama. Potražite ulicu, a zatim na licu mesta proverite oznaku zone, vreme naplate i dozvoljeno trajanje parkiranja.",
+          "Za ljubičastu zonu na Starom gradu Grad navodi ograničenje od 30 minuta bez mogućnosti produženja. Ako očekujete da će prijava u hotel potrajati, unapred potražite garažu ili pitajte hotel gde možete da se parkirate duže."
+        ]
+      },
+      {
+        "heading": "Čiju registraciju unosite?",
+        "paragraphs": [
+          "Grad za Stari grad navodi plaćanje SMS-om, elektronskom parking kartom ili aplikacijom Parking servisa. Pre plaćanja proverite da li izabrani način radi na Vašem telefonu.",
+          "Ako aplikacija pamti Vaš automobil, uporedite izabranu registraciju sa tablicama iznajmljenog vozila. Proverite potvrdu i podesite podsetnik dovoljno rano da stignete nazad. Ako potvrda izostane, proverite uplatu pre nego što se udaljite."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Pretraga ulica po zonama u Beogradu",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Zone i načini plaćanja na Starom gradu",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Parking u centru Beograda za vozače iznajmljenih automobila"
+  },
+  "tr": {
+    "description": "Stari Grad’da park bölgesini ve ödeme yapacağınız plakayı nasıl kontrol edeceğinizi ve araca dönüş süresini nasıl hesaplayacağınızı öğrenin.",
+    "imageAlt": "Public Rent a Car filosundan gri Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Araca dönmek ne kadar sürer?",
+        "paragraphs": [
+          "Öğle yemeği veya otele giriş için süre hesaplarken park yerinden gidiş ve dönüş yürüyüşünü de ekleyin. Resepsiyona yürümek on dakika sürüyorsa dönüş için de on dakika ayırın. Bu basit hesap park yeri seçiminizi değiştirebilir."
+        ]
+      },
+      {
+        "heading": "Sokağı arayın ve park yerindeki tabelayı okuyun",
+        "paragraphs": [
+          "Belgrad Belediyesinin sitesinde park bölgesine göre sokak arama bağlantısı bulunuyor. Sokağı arayın, ardından park ettiğiniz yerdeki tabeladan bölgeyi, ücretli saatleri ve azami park süresini kontrol edin.",
+          "Belediyeye göre Stari Grad’daki mor bölgede park süresi 30 dakika ve bu süre uzatılamıyor. Otele giriş uzun sürecekse önceden bir kapalı otopark bulun veya aracı daha uzun süre nereye bırakabileceğinizi otele sorun."
+        ]
+      },
+      {
+        "heading": "Hangi plaka için ödeme yapıyorsunuz?",
+        "paragraphs": [
+          "Belediye Stari Grad için SMS, elektronik park bileti veya Parking Servis uygulamasıyla ödeme seçeneklerini sıralıyor. Ödemeden önce seçtiğiniz yöntemin telefonunuzda çalıştığını kontrol edin.",
+          "Uygulamada kendi aracınız kayıtlıysa seçili plakayı kiralık aracın plakasıyla karşılaştırın. Ödeme onayını kontrol edin ve dönüşe zaman kalacak şekilde bir hatırlatıcı ayarlayın. Onay gelmezse araçtan uzaklaşmadan ödemeyi kontrol edin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Belgrad’da park bölgesine göre sokak arama",
+        "url": "https://www.beograd.rs/lat/usluge/a108951/Saobracaj-javni-prevoz-i-parking.html"
+      },
+      {
+        "label": "Stari Grad’da park bölgeleri ve ödeme seçenekleri",
+        "url": "https://www.beograd.rs/lat/zivot-u-beogradu/beogradska-riznica/a111498/Redefinisane-parking-zone-na-starom-gradu.html"
+      }
+    ],
+    "title": "Belgrad merkezinde kiralık araçla park etme"
+  }
+}
