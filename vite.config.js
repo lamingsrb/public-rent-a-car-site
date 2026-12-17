@@ -5,7 +5,7 @@
 import { defineConfig } from 'vite'
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve, dirname, relative } from 'node:path'
-import { blogPagePlugin, blogPaths } from './blog/build.mjs'
+import { blogPagePlugin, blogDates } from './blog/build.mjs'
 import { legacyPagePlugin, legacyPaths } from './legacy/build.mjs'
 import { siteLaunch, siteSeoPlugin } from './site-seo.mjs'
 import { renderFooterDetails } from './footer-details.mjs'
@@ -80,7 +80,7 @@ function publicSourceManifest() {
 export default defineConfig({
   appType: 'mpa',
   plugins: [htmlPartials(), htmlShip(), publicSourceManifest(), blogPagePlugin(launch), legacyPagePlugin(launch),
-    siteSeoPlugin({ ...launch, paths: () => [...blogPaths(), ...legacyPaths()] })],
+    siteSeoPlugin({ ...launch, paths: legacyPaths, blogDates })],
   define: {
     __TERMS_PDF_URL__: JSON.stringify(process.env.TERMS_PDF_URL || ''),
     __PRC_GA4_ID__: JSON.stringify(process.env.PRC_GA4_ID || ''),

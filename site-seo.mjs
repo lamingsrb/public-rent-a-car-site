@@ -47,7 +47,7 @@ function translatedHome(html, root, origin) {
     })
 }
 
-export function siteSeoPlugin({ origin, indexable, paths }) {
+export function siteSeoPlugin({ origin, indexable, paths, blogDates }) {
   let root
   return {
     name: 'prc-site-seo',
@@ -69,10 +69,13 @@ export function siteSeoPlugin({ origin, indexable, paths }) {
         const robots = indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n'
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots })
         if (!indexable) return
-        const indexedPaths = [...new Set(['/', '/sr/', ...paths()])].sort()
+        const dates = blogDates()
+        const indexedPaths = [...new Set(['/', '/sr/', ...paths(), ...dates.keys()])].sort()
         const entries = indexedPaths.map(path => {
           if (!/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*$/.test(path)) throw new Error(`Invalid sitemap path: ${path}`)
-          return `  <url><loc>${escape(origin + path)}</loc></url>`
+          const modified = dates.get(path)
+          const lastmod = modified ? `<lastmod>${escape(modified)}</lastmod>` : ''
+          return `  <url><loc>${escape(origin + path)}</loc>${lastmod}</url>`
         })
         this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: '<?xml version="1.0" encoding="UTF-8"?>\n' +
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries.join('\n') + '\n</urlset>\n' })

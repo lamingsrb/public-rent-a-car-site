@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderFooterDetails } from '../footer-details.mjs'
 import { AIRPORT, LOCALES } from './copy.mjs'
+import { blogPaths } from '../blog/build.mjs'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const ENTRY = 'legacy/index.html'
@@ -182,8 +183,29 @@ function pageFooter(lang) {
   </footer>`
 }
 
-function lead(title, description) {
-  return `<header class="catalog-lead"><h1>${escape(title)}</h1>${description ? `<p class="lead">${escape(description)}</p>` : ''}</header>`
+// Link existing, relevant copy only when the guide exists in this language.
+// If the article or phrasing changes, keep the original text and omit the link.
+function guideLink(page, slug, text, phrase = text) {
+  const path = link(page.lang, `blog/${slug}/`)
+  const copy = escape(text)
+  if (!page.blog.has(path) || !phrase) return copy
+  return copy.replace(escape(phrase), label => `<a href="${path}">${label}</a>`)
+}
+
+const comparisonText = {
+  en: ['compare specifications', 'Compare vehicles'],
+  sr: ['uporedite specifikacije vozila', 'Uporedite vozila'],
+  de: ['Vergleichen Sie Fahrzeuge', 'Vergleichen Sie Fahrzeuge'],
+  it: ['Confronta i veicoli', 'Confronta i veicoli'],
+  ru: ['Сравните характеристики автомобилей', 'Сравните автомобили'],
+  tr: ['Araçların özelliklerini karşılaştırın', 'Araçları karşılaştırın'],
+}
+
+function lead(title, description, page) {
+  const content = page
+    ? guideLink(page, 'choose-belgrade-rental-car', description, comparisonText[page.lang]?.[page.group ? 1 : 0] || '')
+    : escape(description || '')
+  return `<header class="catalog-lead"><h1>${escape(title)}</h1>${content ? `<p class="lead">${content}</p>` : ''}</header>`
 }
 
 function categoryNav(lang, active) {
@@ -219,7 +241,7 @@ function fleetPage(page, fleet) {
   const [title, description] = pageText(page)
   const vehicles = group ? fleet.vehicles.filter(vehicle => vehicle.category.key === group) : fleet.vehicles
   const [search, empty] = SEARCH[lang]
-  return `${lead(title, description)}
+  return `${lead(title, description, page)}
     <nav class="catalog-actions catalog-actions--home" aria-label="${LOCALES[lang].contact}">
       <a class="btn btn--ink" href="${quoteLink(lang)}">${LOCALES[lang].quote} <span aria-hidden="true">↗</span></a>
       ${callAction(lang)}
@@ -250,7 +272,7 @@ function vehiclePage(page) {
         : `<div class="catalog-vehicle__image">${image(vehicle, { detail: true, priority: true })}</div>`}
       <div class="catalog-vehicle__summary">
         <dl class="catalog-specs">${Object.entries(rows).filter(([, value]) => value != null && value !== '').map(([key, value]) => `<div><dt>${copy.spec[key]}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
-        ${vehicle.price_from_eur == null ? '' : `<p class="catalog-price"><strong>${escape(amount)}</strong> ${copy.price}</p>`}
+        ${vehicle.price_from_eur == null ? '' : `<p class="catalog-price"><strong>${escape(amount)}</strong> ${guideLink(page, 'belgrade-car-rental-total-price', copy.price)}</p>`}
         <p>${copy.quoteNote}</p>
         <a class="btn btn--ink" href="${quoteLink(lang, { vehicle })}">${copy.quote} <span aria-hidden="true">↗</span></a>
       </div>
@@ -266,10 +288,10 @@ function contactPage(page) {
     <div class="catalog-text">
       <div class="catalog-contact"><a href="tel:${PHONE}">${PHONE_DISPLAY}</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
       <section><h2>${copy.locations}</h2><ul>
-        <li>${AIRPORT[lang] ? `<a href="${AIRPORT[lang].path}">${copy.airport}</a>` : copy.airport} · <a href="${map('Belgrade Nikola Tesla Airport')}">${copy.maps}</a></li>
+        <li>${AIRPORT[lang] ? `<a href="${AIRPORT[lang].path}">${copy.airport}</a>` : guideLink(page, 'belgrade-airport-car-rental-pickup', copy.airport)} · <a href="${map('Belgrade Nikola Tesla Airport')}">${copy.maps}</a></li>
         <li>${copy.milos} · <a href="${map('Kneza Milosa 14 Belgrade')}">${copy.maps}</a></li>
         <li>${copy.dobracina} · <a href="${map('Dobračina 59, Beograd')}">${copy.maps}</a></li>
-      </ul><p>${copy.locationNote}</p></section>
+      </ul><p>${guideLink(page, 'belgrade-airport-vs-city-centre-pickup', copy.locationNote, { en: 'meeting point', sr: 'mesto preuzimanja' }[lang] || '')}</p></section>
       <div class="catalog-actions"><a class="btn btn--ink" href="${quoteLink(lang)}">${copy.quote} <span aria-hidden="true">↗</span></a><a href="${quoteLink(lang, { anchor: 'contact-message' })}">${copy.message} <span aria-hidden="true">↗</span></a></div>
     </div>`
 }
@@ -312,10 +334,10 @@ function homepage(page, fleet) {
     <div class="catalog-grid">${featured.map((vehicle, index) => card(lang, vehicle, index)).join('')}</div>`
 }
 
-function render(template, page, fleet, origin, indexable, contractUrl) {
+function render(template, page, fleet, origin, indexable, contractUrl, blog) {
   if (!template.includes(HEAD) || !template.includes(BODY)) throw new Error('Missing catalog HTML template markers.')
   const sections = { home: homepage, fleet: fleetPage, category: fleetPage, vehicle: vehiclePage, contact: contactPage, terms: policyPage, privacy: policyPage, airport: airportPage }
-  const main = `<main id="catalog-main" class="wrap catalog-main" tabindex="-1">${sections[page.kind](page, fleet, contractUrl)}</main>`
+  const main = `<main id="catalog-main" class="wrap catalog-main" tabindex="-1">${sections[page.kind]({ ...page, blog }, fleet, contractUrl)}</main>`
   return template.replace('<html lang="en">', `<html lang="${LOCALES[page.lang].tag}">`)
     .replace(HEAD, () => metadata(page, origin, indexable)).replace(BODY, () => `${pageHeader(page)}${main}${pageFooter(page.lang)}`)
 }
@@ -333,7 +355,7 @@ export function legacyPagePlugin({ origin = new URL(process.env.SITE_URL || 'htt
           const fleet = loadFleet()
           const page = routes(fleet).find(item => item.path === pathname)
           if (!page) return next()
-          const html = render(readFileSync(resolve(ROOT, ENTRY), 'utf8'), page, fleet, origin, false, contractUrl)
+          const html = render(readFileSync(resolve(ROOT, ENTRY), 'utf8'), page, fleet, origin, false, contractUrl, new Set(blogPaths()))
           const transformed = await server.transformIndexHtml(`/${ENTRY}`, html, req.url)
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
           res.end(req.method === 'HEAD' ? undefined : transformed)
@@ -349,9 +371,10 @@ export function legacyPagePlugin({ origin = new URL(process.env.SITE_URL || 'htt
         if (builtEntry?.type !== 'asset') this.error(`Missing Vite catalog HTML entry: ${ENTRY}`)
         const template = builtEntry.source.toString()
         const fleet = loadFleet()
+        const blog = new Set(blogPaths())
         delete bundle[ENTRY]
         for (const page of routes(fleet)) {
-          this.emitFile({ type: 'asset', fileName: `${page.path.slice(1)}index.html`, source: render(template, page, fleet, origin, indexable, contractUrl) })
+          this.emitFile({ type: 'asset', fileName: `${page.path.slice(1)}index.html`, source: render(template, page, fleet, origin, indexable, contractUrl, blog) })
         }
       },
     },

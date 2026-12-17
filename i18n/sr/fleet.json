@@ -52,6 +52,7 @@
   "fleet.featured": "Izdvojeno",
   "fleet.priceOrder": "Početna cena: rastuće",
   "fleet.explore": "Katalog vozila",
+  "fleet.catalogUrl": "/sr/cars/",
   "fleet.empty": "Nema vozila za zadatu pretragu. Promenite upit ili filtere",
   "fleet.askCompact": "Upit",
   "fleet.pause": "Zaustavite kretanje",

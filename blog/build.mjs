@@ -121,9 +121,22 @@ function pagePath(lang, slug) {
   return slug ? `${listing}${slug}/` : listing
 }
 
+export function blogDates(posts = readBlogPosts()) {
+  // Use editorial dates, never the build clock. A translation only affects its own listing.
+  const dates = new Map()
+  for (const post of posts) {
+    const modified = post.updatedAt || post.publishedAt
+    for (const lang of postLanguages(post)) {
+      const listing = pagePath(lang)
+      dates.set(pagePath(lang, post.slug), modified)
+      if (!dates.has(listing) || dates.get(listing) < modified) dates.set(listing, modified)
+    }
+  }
+  return dates
+}
+
 export function blogPaths(posts = readBlogPosts()) {
-  return [...listingLanguages(posts).map(lang => pagePath(lang)), ...posts.flatMap(post =>
-    postLanguages(post).map(lang => pagePath(lang, post.slug)))]
+  return [...blogDates(posts).keys()]
 }
 
 function displayDate(date, lang) {
@@ -136,7 +149,7 @@ function head({ lang, post, posts, populatedListings, origin, indexable }) {
   const copy = blogCopy(lang)
   const article = post?.[lang]
   const page = origin + pagePath(lang, post?.slug)
-  const title = `${article?.title || copy.blog} | Public Rent a Car`
+  const title = `${article?.title || `${copy.blog} · ${copy.listingTitle}`} | Public Rent a Car`
   const description = article?.description || copy.listingDescription
   const image = origin + (post?.image || '/assets/img/og-image.jpg')
   const organization = { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Public Rent a Car', url: origin }
@@ -257,7 +270,7 @@ function articleBody(post, posts, lang) {
   </article>`
 }
 
-function body({ lang, post, posts }) {
+function body({ lang, post, posts, populatedListings }) {
   const copy = blogCopy(lang)
   const home = localePath(lang)
   const brand = `<a class="blog-brand" href="${home}"><img src="/favicon.svg" width="22" height="22" alt="">Public Rent a Car</a>`
@@ -269,7 +282,7 @@ function body({ lang, post, posts }) {
         <a href="${home}">${copy.home}</a><a href="${localePath(lang, 'cars/')}">${copy.fleet}</a><a href="${pagePath(lang)}" aria-current="${post ? 'location' : 'page'}">${copy.blog}</a>
       </nav>
       <div class="blog-header__langs" role="group" aria-label="${copy.language}">
-        ${postLanguages(post).map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${LOCALES[code].tag}" lang="${LOCALES[code].tag}" aria-label="${LOCALES[code].label}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
+        ${(post ? postLanguages(post) : populatedListings).map(code => `<a href="${pagePath(code, post?.slug)}" hreflang="${LOCALES[code].tag}" lang="${LOCALES[code].tag}" aria-label="${LOCALES[code].label}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
       </div>
     </div>
   </header>
