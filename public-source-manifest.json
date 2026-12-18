@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "2fdcebd09bc73561ca5f7a484de2bbae3b360c80",
+  "sourceRevision": "e70a3ad52f22fc25691cfbe63ec7678d0f9f1518",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "9416be78136daa12e823a363401eefba427198d49cabcc1ebbf0057cb385ca74",
+  "contentSHA256": "51d50a54f25bcd9e4f9e5a9a89c2d2b220d72492812d1dfa00e2fc7ae2135838",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -59,6 +59,12 @@
       "path": "blog/posts/belgrade-car-rental-total-price.json",
       "bytes": 14970,
       "sha256": "f230af9ef43e1aab1e9b5656e6bb1d041df5207f066fba7de09b693e45c3e827",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/belgrade-long-weekend-without-centre-driving.json",
+      "bytes": 13925,
+      "sha256": "46123c5f1009a2668cbd26320276d2b904dab724349ec96fb3084c3dbdbd91ed",
       "kind": "copied"
     },
     {
