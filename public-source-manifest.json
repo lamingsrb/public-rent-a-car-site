@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "e70a3ad52f22fc25691cfbe63ec7678d0f9f1518",
+  "sourceRevision": "9df063ca268d8615fbbc66690bd2613bd72e042c",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "51d50a54f25bcd9e4f9e5a9a89c2d2b220d72492812d1dfa00e2fc7ae2135838",
+  "contentSHA256": "dda372f67930c44a45f356819aec210cdb037fe5c9de96ccf82fdb1176b62fc7",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -77,6 +77,12 @@
       "path": "blog/posts/choose-belgrade-rental-car.json",
       "bytes": 13209,
       "sha256": "b83af4f96f669e1424d40614fe98f21ca6e288692266f997980f19855ed3fcd2",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/what-happens-after-public-rent-a-car-inquiry.json",
+      "bytes": 11866,
+      "sha256": "674f18c7e307a051eb20653951b6282ee8f4d31966a87dc7ebd255fc13d4c783",
       "kind": "copied"
     },
     {

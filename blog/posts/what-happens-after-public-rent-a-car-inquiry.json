@@ -1,0 +1,226 @@
+{
+  "de": {
+    "description": "Prüfen Sie die Angaben zu Abholung und Rückgabe und lassen Sie sich von Public Rent a Car die Verfügbarkeit und den Endpreis für Ihren Zeitraum bestätigen.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Ist der Mietwagen mit der Anfrage schon bestätigt?",
+        "paragraphs": [
+          "Beim Absenden der Mietanfrage ist keine Zahlung fällig. Public Rent a Car muss die Verfügbarkeit und den Endpreis noch bestätigen.",
+          "Warten Sie diese Bestätigung ab, bevor Sie mit einem bestimmten Wagen planen. Ändern sich Ihre Reisedaten, senden Sie die neuen Angaben und bitten Sie um ein aktualisiertes Angebot."
+        ]
+      },
+      {
+        "heading": "Welche Angaben sind hilfreich?",
+        "paragraphs": [
+          "Geben Sie für die Abholung und die Rückgabe jeweils Datum, Uhrzeit und Ort an. Prüfen Sie Ihre E-Mail-Adresse und die Landesvorwahl Ihrer Telefonnummer.",
+          "Wenn Sie das Auto am Flughafen Belgrad Nikola Tesla abholen und in der Stadt zurückgeben möchten, nennen Sie beide Orte. Bei einer Landung um Mitternacht prüfen Sie, an welchem Kalendertag Sie das Auto tatsächlich abholen werden."
+        ]
+      },
+      {
+        "heading": "Was sollten Sie vor der Abfahrt klären?",
+        "paragraphs": [
+          "Fragen Sie nach dem genauen Treffpunkt und den Öffnungszeiten. Vergleichen Sie Datum und Uhrzeit im Angebot mit Ihren Plänen und fragen Sie, welche Gebühren im Gesamtpreis enthalten sind."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Mietanfrage bei Public Rent a Car",
+        "url": "https://publicrentacar.rs/"
+      },
+      {
+        "label": "Kontakt und Standorte",
+        "url": "https://publicrentacar.rs/de/contact-location/"
+      }
+    ],
+    "title": "Was sollten Sie nach einer Anfrage bei Public Rent a Car prüfen?"
+  },
+  "en": {
+    "description": "Check your pick-up and return details, then ask Public Rent a Car to confirm availability and the final price for your dates.",
+    "imageAlt": "Škoda Karoq (grey) — Public Rent a Car Belgrade, photo 3",
+    "sections": [
+      {
+        "heading": "Does sending the enquiry confirm a car?",
+        "paragraphs": [
+          "There is no payment when you send a rental enquiry. Public Rent a Car still needs to confirm availability and the final price.",
+          "Wait for that confirmation before counting on a particular car. If your dates change, send the updated details and ask for a revised quote."
+        ]
+      },
+      {
+        "heading": "Which details should you include?",
+        "paragraphs": [
+          "Give the date, time and place for both pick-up and return. Check the spelling of your email address and the country code on your phone number.",
+          "If you plan to collect the car at Belgrade Nikola Tesla Airport and return it in the city, give both locations. If your flight lands near midnight, check which calendar day you will actually pick up the car."
+        ]
+      },
+      {
+        "heading": "What should you confirm before setting out?",
+        "paragraphs": [
+          "Ask for the exact meeting point and opening hours. Compare the dates and times in the quote with your plans and ask which charges are included in the total."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car rental enquiry",
+        "url": "https://publicrentacar.rs/"
+      },
+      {
+        "label": "Contact and locations",
+        "url": "https://publicrentacar.rs/contact-location/"
+      }
+    ],
+    "title": "What should you check after a Public Rent a Car enquiry?"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "Verifica i dettagli del ritiro e della riconsegna e chiedi a Public Rent a Car di confermare la disponibilità e il prezzo finale per le tue date.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "La richiesta conferma già la disponibilità dell’auto?",
+        "paragraphs": [
+          "Quando invii la richiesta di noleggio non devi pagare nulla. Public Rent a Car deve ancora confermare la disponibilità e il prezzo finale.",
+          "Aspetta questa conferma prima di fare affidamento su un’auto specifica. Se cambi le date, invia i nuovi dettagli e chiedi un preventivo aggiornato."
+        ]
+      },
+      {
+        "heading": "Quali dati conviene indicare?",
+        "paragraphs": [
+          "Indica data, ora e luogo sia per il ritiro sia per la riconsegna. Controlla l’indirizzo e-mail e il prefisso internazionale del tuo numero di telefono.",
+          "Se vuoi ritirare l’auto all’aeroporto Nikola Tesla di Belgrado e riconsegnarla in città, indica entrambe le località. Se atterri intorno a mezzanotte, verifica la data in cui ritirerai effettivamente l’auto."
+        ]
+      },
+      {
+        "heading": "Cosa chiarire prima di partire?",
+        "paragraphs": [
+          "Chiedi il punto d’incontro preciso e gli orari di apertura. Confronta le date e gli orari del preventivo con i tuoi programmi e chiedi quali spese sono comprese nel totale."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Richiesta di noleggio a Public Rent a Car",
+        "url": "https://publicrentacar.rs/"
+      },
+      {
+        "label": "Contatti e sedi",
+        "url": "https://publicrentacar.rs/it/contact-location/"
+      }
+    ],
+    "title": "Cosa controllare dopo una richiesta a Public Rent a Car?"
+  },
+  "publishedAt": "2026-12-17",
+  "ru": {
+    "description": "Проверьте данные о получении и возврате автомобиля и попросите Public Rent a Car подтвердить наличие машины и итоговую стоимость на ваши даты.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Подтверждена ли машина сразу после отправки заявки?",
+        "paragraphs": [
+          "При отправке заявки на аренду платить не нужно. Сотрудникам Public Rent a Car ещё предстоит подтвердить наличие автомобиля и итоговую стоимость.",
+          "Дождитесь подтверждения, прежде чем рассчитывать на конкретную машину. Если даты изменились, отправьте новые данные и попросите пересчитать стоимость."
+        ]
+      },
+      {
+        "heading": "Какие данные указать?",
+        "paragraphs": [
+          "Укажите дату, время и место получения и возврата машины. Проверьте адрес электронной почты и код страны в номере телефона.",
+          "Если вы хотите получить машину в аэропорту Белграда имени Николы Теслы, а вернуть в городе, укажите оба места. Если самолёт прилетает около полуночи, уточните, на какую дату приходится получение машины."
+        ]
+      },
+      {
+        "heading": "Что уточнить перед выездом?",
+        "paragraphs": [
+          "Узнайте точное место встречи и часы работы. Сравните даты и время в предложении с вашими планами и уточните, какие сборы входят в общую стоимость."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Заявка на аренду в Public Rent a Car",
+        "url": "https://publicrentacar.rs/"
+      },
+      {
+        "label": "Контакты и адреса",
+        "url": "https://publicrentacar.rs/ru/contact-location/"
+      }
+    ],
+    "title": "Что проверить после отправки заявки в Public Rent a Car?"
+  },
+  "sr": {
+    "description": "Proverite detalje preuzimanja i vraćanja vozila i zatražite od agencije Public Rent a Car potvrdu dostupnosti i konačne cene za Vaš termin.",
+    "imageAlt": "Škoda Karoq (siva) — Public Rent a Car Beograd, fotografija 3",
+    "sections": [
+      {
+        "heading": "Da li je vozilo potvrđeno čim pošaljete upit?",
+        "paragraphs": [
+          "Prilikom slanja upita nema plaćanja. Operateri agencije Public Rent a Car treba da Vam potvrde dostupnost vozila i konačnu cenu.",
+          "Sačekajte tu potvrdu pre nego što se oslonite na određeni automobil. Ako promenite datume, pošaljite nove podatke i zatražite ažuriranu ponudu."
+        ]
+      },
+      {
+        "heading": "Koje podatke da navedete?",
+        "paragraphs": [
+          "Navedite datum, vreme i mesto preuzimanja, kao i datum, vreme i mesto vraćanja vozila. Proverite da li ste tačno upisali adresu e-pošte i pozivni broj države uz broj telefona.",
+          "Ako želite da preuzmete automobil na Aerodromu Nikola Tesla u Beogradu i vratite ga u gradu, navedite oba mesta. Ako slećete oko ponoći, proverite kog datuma ćete zapravo preuzeti vozilo."
+        ]
+      },
+      {
+        "heading": "Šta da potvrdite pre polaska?",
+        "paragraphs": [
+          "Pitajte za tačno mesto susreta i radno vreme. Uporedite datume i satnicu iz ponude sa svojim planom i proverite koje su naknade uključene u ukupnu cenu."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Upit za iznajmljivanje vozila kod agencije Public Rent a Car",
+        "url": "https://publicrentacar.rs/sr/"
+      },
+      {
+        "label": "Kontakt i lokacije",
+        "url": "https://publicrentacar.rs/sr/contact-location/"
+      }
+    ],
+    "title": "Šta da proverite nakon slanja upita za iznajmljivanje vozila?"
+  },
+  "tr": {
+    "description": "Aracı teslim alma ve iade bilgilerini kontrol edin. Seçtiğiniz tarihler için Public Rent a Car’dan müsaitliği ve nihai fiyatı teyit etmesini isteyin.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Talebi gönderince araç kesinleşir mi?",
+        "paragraphs": [
+          "Araç kiralama talebini gönderirken ödeme yapmazsınız. Public Rent a Car’ın aracın müsaitliğini ve nihai fiyatı ayrıca teyit etmesi gerekir.",
+          "Belirli bir araca göre plan yapmadan önce bu teyidi bekleyin. Tarihleriniz değişirse yeni bilgileri iletip güncel bir fiyat teklifi isteyin."
+        ]
+      },
+      {
+        "heading": "Hangi bilgileri vermelisiniz?",
+        "paragraphs": [
+          "Teslim alma ve iade için tarih, saat ve yer bilgilerini ayrı ayrı belirtin. E-posta adresinizi ve telefon numaranızın ülke kodunu kontrol edin.",
+          "Aracı Belgrad Nikola Tesla Havalimanı’ndan alıp şehirde iade etmek istiyorsanız her iki yeri de belirtin. Gece yarısı civarında inecekseniz aracı hangi tarihte teslim alacağınızı kontrol edin."
+        ]
+      },
+      {
+        "heading": "Yola çıkmadan önce neleri teyit etmelisiniz?",
+        "paragraphs": [
+          "Buluşma noktasını ve çalışma saatlerini sorun. Teklifteki tarihleri ve saatleri planınızla karşılaştırın ve toplam fiyata hangi ücretlerin dahil olduğunu öğrenin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public Rent a Car araç kiralama talebi",
+        "url": "https://publicrentacar.rs/"
+      },
+      {
+        "label": "İletişim ve konumlar",
+        "url": "https://publicrentacar.rs/tr/contact-location/"
+      }
+    ],
+    "title": "Public Rent a Car’a talep gönderdikten sonra neleri kontrol etmelisiniz?"
+  }
+}
