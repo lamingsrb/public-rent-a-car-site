@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "9df063ca268d8615fbbc66690bd2613bd72e042c",
+  "sourceRevision": "d5825be95c5ef70dc67b3d08c33c698f57ccbf24",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "dda372f67930c44a45f356819aec210cdb037fe5c9de96ccf82fdb1176b62fc7",
+  "contentSHA256": "932f484d99513829b1ffd44c1f25162edc332567a52c57f04a4e9def96433b87",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -68,6 +68,12 @@
       "kind": "copied"
     },
     {
+      "path": "blog/posts/belgrade-old-town-walk-kalemegdan.json",
+      "bytes": 23549,
+      "sha256": "ee741d142999c02d14f4614318bcbb51fe2c6cdf2397944bd3c9cc3130412c8c",
+      "kind": "copied"
+    },
+    {
       "path": "blog/posts/belgrade-street-parking-zones.json",
       "bytes": 14745,
       "sha256": "1e358491da4381c189c287832e25ce211fda332be1bcd688d8b47ea9ae0acc44",
@@ -77,6 +83,12 @@
       "path": "blog/posts/choose-belgrade-rental-car.json",
       "bytes": 13209,
       "sha256": "b83af4f96f669e1424d40614fe98f21ca6e288692266f997980f19855ed3fcd2",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/serbia-roadworks-before-driving.json",
+      "bytes": 12479,
+      "sha256": "1b2d5e4922addbcd9dc92fabb4cc0fadc20a7f3cec412efbef143b1f0e1d3fe3",
       "kind": "copied"
     },
     {

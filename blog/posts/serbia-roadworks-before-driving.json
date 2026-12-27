@@ -1,0 +1,214 @@
+{
+  "de": {
+    "description": "Suchen Sie bei Putevi Srbije nach dem geplanten Streckenabschnitt. Prüfen Sie die Termine, die Fahrtrichtung und mögliche Umleitungen.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Die Quelle für Ihre Strecke finden",
+        "paragraphs": [
+          "Das Informationszentrum von Putevi Srbije meldet Baustellen, Sperrungen und Änderungen auf Staatsstraßen der Kategorien I und II. Schriftliche Meldungen finden Sie unter Servisne informacije. Wenn Ihre Fahrt im Belgrader Zentrum beginnt, prüfen Sie die innerstädtischen Straßen gesondert."
+        ]
+      },
+      {
+        "heading": "Straße, Richtung und Zeiten abgleichen",
+        "paragraphs": [
+          "Notieren Sie die Straßennummer und den geplanten Abschnitt. Vergleichen Sie die Fahrtrichtung in der Meldung mit Ihrer Route und lesen Sie den Beginn und das voraussichtliche Ende der Arbeiten. Ist eine Umleitung angegeben, prüfen Sie, an welcher Stelle sie von Ihrer Route abzweigt. Halten Sie bei einem festen Ankunftstermin eine Alternative bereit."
+        ]
+      },
+      {
+        "heading": "Kurz vor der Abfahrt erneut prüfen",
+        "paragraphs": [
+          "Suchen Sie in den Verkehrsmeldungen kurz vor dem Start nach einer neueren Meldung für denselben Abschnitt. Bei Unklarheiten erreichen Sie das Informationszentrum unter 0800 100 104 rund um die Uhr. Wenn Sie ein Auto am Flughafen abholen, prüfen Sie den ersten Streckenabschnitt vor der Abfahrt."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Informationszentrum",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Verkehrsmeldungen (Serbisch)",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "So prüfen Sie vor der Fahrt, wo in Serbien gebaut wird"
+  },
+  "en": {
+    "description": "Look up notices from Putevi Srbije for the section you plan to drive. Check the dates, direction of travel and any suggested diversion.",
+    "imageAlt": "Škoda Karoq (grey) — Public Rent a Car Belgrade, photo 3",
+    "sections": [
+      {
+        "heading": "Find the source for your road",
+        "paragraphs": [
+          "Use the Putevi Srbije Information Centre for works, closures and traffic changes on category I and II state roads. For the written updates, open the Serbian service bulletins, labelled Servisne informacije. Check separately for city streets if your trip begins in central Belgrade."
+        ]
+      },
+      {
+        "heading": "Match the road, direction and hours",
+        "paragraphs": [
+          "Write down the road number and the section you plan to drive. In a relevant notice, compare the direction of travel with your own and read the start and expected end dates. If the notice gives a detour, trace it from the point where it leaves your route. Keep an alternative in mind for a time-sensitive trip."
+        ]
+      },
+      {
+        "heading": "Check again before you set off",
+        "paragraphs": [
+          "Open the service bulletins shortly before departure and scan for a newer update on the same section. If the wording is unclear, call the Information Centre at 0800 100 104. Its advice line is available around the clock. When collecting a car at the airport, check the first road segment before you leave."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Information Centre",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Service bulletins (Serbian)",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "How to check for roadworks in Serbia before you set off"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "Cerca negli avvisi di Putevi Srbije il tratto che percorrerai. Controlla le date, il senso di marcia e le eventuali deviazioni.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Trova la fonte per il tuo percorso",
+        "paragraphs": [
+          "Il Centro informazioni di Putevi Srbije segnala lavori, chiusure e modifiche alla viabilità sulle strade statali di categoria I e II. Gli avvisi scritti sono nella sezione Servisne informacije. Se parti dal centro di Belgrado, controlla a parte le strade urbane."
+        ]
+      },
+      {
+        "heading": "Confronta strada, direzione e orari",
+        "paragraphs": [
+          "Annota il numero della strada e il tratto che percorrerai. Confronta la direzione indicata nell’avviso con quella del tuo viaggio, poi leggi la data di inizio e quella prevista per la fine dei lavori. Se è segnalata una deviazione, verifica da dove si stacca dal tuo itinerario. Se hai un orario di arrivo fisso, prepara un percorso alternativo."
+        ]
+      },
+      {
+        "heading": "Controlla di nuovo prima di partire",
+        "paragraphs": [
+          "Poco prima di partire, cerca nel bollettino un aggiornamento più recente sullo stesso tratto. In caso di dubbi puoi chiamare il Centro informazioni al numero 0800 100 104, disponibile a tutte le ore. Se ritiri l’auto in aeroporto, controlla il primo tratto prima di partire."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Centro informazioni",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Bollettini stradali (in serbo)",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "Come verificare prima della partenza se ci sono lavori sulle strade serbe"
+  },
+  "publishedAt": "2026-12-17",
+  "ru": {
+    "description": "Найдите нужный участок в сообщениях Putevi Srbije. Проверьте даты, направление движения и возможные варианты объезда.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Откройте источник для своего маршрута",
+        "paragraphs": [
+          "Информационный центр Putevi Srbije сообщает о ремонте, закрытиях и изменениях движения на государственных дорогах категорий I и II. Письменные сводки размещены в разделе Servisne informacije. Если вы выезжаете из центра Белграда, отдельно проверьте городские улицы."
+        ]
+      },
+      {
+        "heading": "Сверьте дорогу, направление и время",
+        "paragraphs": [
+          "Запишите номер дороги и участок, по которому планируете ехать. Сверьте направление в сообщении со своим маршрутом и уточните начало и планируемый срок окончания работ. Если указан объезд, посмотрите, где он отходит от вашего маршрута. Продумайте запасной путь, если вам нужно прибыть к определённому времени."
+        ]
+      },
+      {
+        "heading": "Проверьте ещё раз перед выездом",
+        "paragraphs": [
+          "Незадолго до выезда поищите более свежее сообщение о том же участке. Если формулировка неясна, позвоните в информационный центр по номеру 0800 100 104. Консультации доступны круглосуточно. Если вы забираете автомобиль в аэропорту, проверьте первый участок маршрута перед выездом."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Информационный центр",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Дорожные сообщения на сербском",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "Как перед поездкой проверить, где в Сербии ремонтируют дороги"
+  },
+  "sr": {
+    "description": "U obaveštenjima Puteva Srbije pronađite deonicu kojom planirate da vozite. Proverite datume, smer kretanja i eventualni obilazak.",
+    "imageAlt": "Škoda Karoq (siva) — Public Rent a Car Beograd, fotografija 3",
+    "sections": [
+      {
+        "heading": "Pronađite izvor za svoju deonicu",
+        "paragraphs": [
+          "Informativni centar Puteva Srbije izveštava o radovima, zatvaranjima i izmenama saobraćaja na državnim putevima I i II reda. Otvorite zvaničnu stranicu Servisne informacije za pisana obaveštenja. Ako polazite iz centra Beograda, gradske ulice proverite zasebno."
+        ]
+      },
+      {
+        "heading": "Uporedite put, smer i vreme",
+        "paragraphs": [
+          "Zapišite broj puta i deonicu kojom planirate da vozite. U odgovarajućem obaveštenju uporedite navedeni smer sa svojim putem i pročitajte početak i planirani završetak radova. Ako je naveden obilazak, proverite gde se odvaja od vaše trase. Za put sa tačno određenim vremenom dolaska pripremite i rezervnu trasu."
+        ]
+      },
+      {
+        "heading": "Proverite ponovo pred polazak",
+        "paragraphs": [
+          "Pred polazak otvorite Servisne informacije i potražite noviju objavu za istu deonicu. Ako obaveštenje nije jasno, pozovite Informativni centar na 0800 100 104. Telefonski saveti dostupni su 24 sata dnevno. Ako vozilo preuzimate na aerodromu, proverite prvu deonicu pre nego što krenete."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Informativni centar",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Servisne informacije",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "Kako da proverite radove na putevima u Srbiji pre polaska"
+  },
+  "tr": {
+    "description": "Putevi Srbije duyurularında geçeceğiniz yol kesimini bulun. Tarihleri, gidiş yönünü ve varsa alternatif güzergâhı kontrol edin.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Güzergâhınız için doğru kaynağı açın",
+        "paragraphs": [
+          "Putevi Srbije Bilgi Merkezi, I ve II. kategori devlet yollarındaki çalışmaları, kapanmaları ve trafik düzeni değişikliklerini bildirir. Yazılı duyurular Servisne informacije bölümündedir. Belgrad merkezinden çıkıyorsanız şehir içi yolları ayrıca kontrol edin."
+        ]
+      },
+      {
+        "heading": "Yolu, yönü ve saatleri karşılaştırın",
+        "paragraphs": [
+          "Yol numarasını ve kullanacağınız kesimi not edin. Duyurudaki yönü kendi güzergâhınızla karşılaştırın, çalışmaların başlangıç ve öngörülen bitiş tarihlerini okuyun. Alternatif yol belirtiliyorsa güzergâhınızdan nerede ayrıldığını kontrol edin. Belirli bir saatte varmanız gerekiyorsa bir yedek rota hazırlayın."
+        ]
+      },
+      {
+        "heading": "Hareket etmeden önce tekrar bakın",
+        "paragraphs": [
+          "Yola çıkmadan kısa süre önce aynı kesimle ilgili daha yeni bir duyuru olup olmadığına bakın. Duyuru net değilse 0800 100 104 numaralı Bilgi Merkezi’ni arayın. Hat günün her saati bilgi verir. Aracı havalimanından alıyorsanız hareket etmeden önce ilk yol kesimini kontrol edin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Bilgi Merkezi",
+        "url": "https://www.putevi-srbije.rs/index.php/en/information-center-on-road-conditions"
+      },
+      {
+        "label": "Yol duyuruları (Sırpça)",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/servisne-informacije-all"
+      }
+    ],
+    "title": "Sırbistan’da yola çıkmadan önce yol çalışmaları nasıl kontrol edilir?"
+  }
+}
