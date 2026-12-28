@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "d5825be95c5ef70dc67b3d08c33c698f57ccbf24",
+  "sourceRevision": "b97ab495815388faffa42e586791377fbb229433",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "932f484d99513829b1ffd44c1f25162edc332567a52c57f04a4e9def96433b87",
+  "contentSHA256": "1ac57e175125474a284bdaf5f4d3999c726deeda90dbc17c3bd9e88102f812a1",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -83,6 +83,12 @@
       "path": "blog/posts/choose-belgrade-rental-car.json",
       "bytes": 13209,
       "sha256": "b83af4f96f669e1424d40614fe98f21ca6e288692266f997980f19855ed3fcd2",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/serbia-driving-roadside-breakdown.json",
+      "bytes": 34722,
+      "sha256": "a6ac3fab9505bb4b04ad54753b6a78d77064731c7951b63822cb03b0246313d6",
       "kind": "copied"
     },
     {

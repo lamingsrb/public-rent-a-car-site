@@ -1,0 +1,454 @@
+{
+  "de": {
+    "description": "Eine Planungs-Checkliste für Reisende mit Mietwagen in Serbien: welche Nummern Sie speichern, was Sie notieren und was Sie vorab beim Vermieter klären sollten.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Die Entscheidung vor der Mietwagenanfrage",
+        "paragraphs": [
+          "Entscheiden Sie vor der Abfahrt, wen Sie bei einer Panne zuerst anrufen: den Vermieter, einen Pannendienst oder beide. Treffen Sie diese Wahl jetzt, solange Sie Empfang, ein geladenes Handy und Zeit für Rückfragen haben. Der Rest dieses Ratgebers hilft Ihnen, diesen Anruf vorzubereiten."
+        ]
+      },
+      {
+        "heading": "Diese Nummern speichern",
+        "paragraphs": [
+          "Der Auto-Moto Savez Srbije (AMSS, der serbische Auto- und Motorradverband) nimmt Pannenhilfe-Anrufe innerhalb Serbiens unter 1987 und aus dem Ausland unter +381 11 3331200 entgegen. Die Einsatzzentrale ist rund um die Uhr besetzt und steht auch Fahrern offen, die keine AMSS-Mitglieder sind.",
+          "Für die Straßenlage auf Staatsstraßen betreibt das Informationszentrum von Putevi Srbije (der staatlichen Straßenverwaltung) eine gebührenfreie Nummer, 0800 100 104, die 24 Stunden täglich besetzt ist. Bei einem Unfall statt einer Panne nennt der AMSS-Leitfaden die Polizei unter 192 und bei Verletzten den Rettungsdienst unter 194.",
+          "Tragen Sie die eigene Kontaktnummer Ihres Vermieters in dieselbe Liste ein."
+        ]
+      },
+      {
+        "heading": "Angaben, die Sie griffbereit haben sollten",
+        "paragraphs": [
+          "Eine praktische Checkliste zum Aufschreiben oder als Screenshot: Kennzeichen des Fahrzeugs, Mietunterlagen, Ihr genauer Standort (Straßenname, Fahrtrichtung, nächste Ausfahrt oder Orientierungspunkt) und eine kurze Beschreibung des Defekts. Welche Angaben der Vermieter braucht und ob Sie vor Abschleppen oder Reparatur seine Zustimmung einholen müssen, ist in keiner von uns gefundenen offiziellen Quelle geregelt. Fragen Sie den Vermieter vor der Abfahrt und bewahren Sie die Antwort bei den Mietunterlagen auf."
+        ]
+      },
+      {
+        "heading": "Sicherheit an der Pannenstelle",
+        "paragraphs": [
+          "Auf Autobahnen darf der Standstreifen laut Putevi Srbije nur bei einem Fahrzeugdefekt oder einer plötzlichen Fahrunfähigkeit des Fahrers genutzt werden. Nach einem Unfall rät AMSS, den Motor abzustellen, alle Warnblinker einzuschalten und das Warndreieck aufzustellen. Außerdem empfiehlt AMSS, bis zum Eintreffen der Polizei vor Ort zu bleiben und die Unfallstelle zu fotografieren. Folgen Sie für Ihre konkrete Situation der aktuellen offiziellen Anleitung und nicht allein dieser Zusammenfassung."
+        ]
+      },
+      {
+        "heading": "Das Auto bei der Übernahme prüfen",
+        "paragraphs": [
+          "AMSS nennt als gesetzlich vorgeschriebene Fahrzeugausstattung: Verbandkasten, Warnweste, Warndreieck, Radschlüssel, Ersatzlampen, Abschleppseil und Reserverad. Lassen Sie sich diese Dinge bei der Übernahme zeigen, damit Sie wissen, was im Auto ist, bevor Sie es brauchen. Für den Winter schreibt AMSS Winterausrüstung für Pkw vor. Ob ein Mietwagen damit ausgestattet ist, bestätigt keine der von uns gefundenen Quellen. Fragen Sie den Vermieter deshalb direkt."
+        ]
+      },
+      {
+        "heading": "Fragen an den Vermieter und eine Alternative",
+        "paragraphs": [
+          "Fragen Sie: Wen rufe ich bei einer Panne zuerst an? Brauche ich vor dem Abschleppen oder einer Reparatur Ihre Genehmigung? Ist die Pannenhilfe in meiner Miete enthalten, oder bezahle ich AMSS selbst? Wir haben keine Quelle gefunden, die bestätigt, dass AMSS-Hilfe für Mietwagenkunden kostenlos oder abgedeckt ist, und AMSS-Seiten nennen für Nichtmitglieder Zahlung nach der AMSS-Preisliste. Sind die Antworten des Vermieters unklar, bitten Sie vor der Übernahme des Wagens um eine schriftliche Auskunft."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: Pannenhilfe und Informationen",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: Einsatzzentrale auch für Nichtmitglieder",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: Informationszentrum",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: Standstreifen auf Autobahnen",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: Verhalten nach einem Unfall",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: Fahrzeugvorbereitung und vorgeschriebene Ausstattung",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: Pflichtausstattung, auch im Winter",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Autopanne in Serbien: Was sollten Sie vor dem Anruf bereithalten?"
+  },
+  "en": {
+    "description": "A planning checklist for travellers renting a car in Serbia: which numbers to save, what to note down, and what to ask the rental operator before you drive.",
+    "imageAlt": "Škoda Karoq (grey) — Public Rent a Car Belgrade, photo 3",
+    "sections": [
+      {
+        "heading": "The decision to make before you request the car",
+        "paragraphs": [
+          "Before you drive away, decide who you will call first if the car stops: the rental operator, a roadside assistance service, or both. Make that choice now, while you have a signal, a charged phone and time to ask questions. The rest of this guide helps you prepare for that call."
+        ]
+      },
+      {
+        "heading": "Save these numbers",
+        "paragraphs": [
+          "The Auto-Moto Savez Srbije (AMSS, the Serbian auto-moto association) takes roadside assistance calls on 1987 from within Serbia and on +381 11 3331200 from abroad. Its operations centre is staffed 24/7 and is also open to drivers who are not AMSS members.",
+          "For road conditions on state roads, the Putevi Srbije Information Centre (the state road authority) has a toll-free line, 0800 100 104, staffed 24 hours a day. If you have an accident rather than a breakdown, AMSS guidance lists the police on 192 and an ambulance on 194 if anyone is injured.",
+          "Add your rental operator's own contact number to the same list."
+        ]
+      },
+      {
+        "heading": "Details to have in front of you",
+        "paragraphs": [
+          "A practical checklist to write down or screenshot: the car's plate number, your rental documents, your exact location (road name, direction, nearest exit or landmark), and a short description of the fault. Which details the rental operator needs, and whether you need its approval before towing or repair, are not set out in any official source we found. Ask the operator before you leave, and keep its answer with your pickup documents."
+        ]
+      },
+      {
+        "heading": "Safety at the scene",
+        "paragraphs": [
+          "On motorways, Putevi Srbije says the emergency (stopping) lane is only for stopping because of a vehicle fault or a driver's sudden incapacity. AMSS guidance after an accident is to turn off the engine, switch on all hazard lights and place the warning triangle. It also advises staying at the scene until the police arrive and photographing the scene. Follow current official guidance for your exact situation rather than relying on a summary like this one."
+        ]
+      },
+      {
+        "heading": "Check the car at pickup",
+        "paragraphs": [
+          "AMSS lists the legally required car equipment as a first aid kit, safety vest, triangle, wheel wrench, spare bulbs, tow rope and spare wheel. Ask to see these at pickup, so you know what is in the car before you need it. In winter, AMSS says passenger cars must carry winter equipment, but whether a rental car comes equipped is not confirmed in any source we found, so ask the operator directly."
+        ]
+      },
+      {
+        "heading": "Questions for the operator, and a fallback",
+        "paragraphs": [
+          "Ask: Who do I call first in a breakdown? Do I need your authorization before towing or repair? Is roadside assistance covered by my rental, or do I pay AMSS directly? We found no source confirming that AMSS assistance is free or covered for rental customers, and AMSS pages say non-members pay according to its price list. If the operator's answers are unclear, request them in writing before you collect the car."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: roadside assistance and information",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: operations centre open to non-members",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: Information Centre",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: emergency lane on motorways",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: steps after an accident",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: vehicle preparation and required equipment",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: mandatory equipment, including winter",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Car trouble in Serbia: what should you have ready to call?"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "Lista di controllo per chi noleggia un'auto in Serbia: quali numeri salvare, quali dati annotare e cosa chiedere all'operatore di noleggio prima di partire.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "La scelta da fare prima di richiedere l'auto",
+        "paragraphs": [
+          "Prima di partire, decidete chi chiamerete per primo se l'auto si ferma: l'operatore di noleggio, un servizio di assistenza stradale o entrambi. Fatelo adesso, finché avete segnale, il telefono carico e il tempo di fare domande. Il resto di questa guida serve a preparare quella telefonata."
+        ]
+      },
+      {
+        "heading": "Numeri da salvare",
+        "paragraphs": [
+          "L'Auto-Moto Savez Srbije (AMSS, l'associazione automobilistica serba) risponde alle richieste di soccorso stradale al 1987 dalla Serbia e al +381 11 3331200 dall'estero. La centrale operativa è attiva 24 ore su 24, tutti i giorni, ed è aperta anche ai conducenti che non sono soci AMSS.",
+          "Per informazioni sulle condizioni delle strade statali, il Centro informazioni di Putevi Srbije (l'ente gestore delle strade statali) ha un numero verde, 0800 100 104, attivo 24 ore su 24. In caso di incidente, e non di semplice guasto, la guida AMSS indica la polizia al 192 e l'ambulanza al 194 se ci sono feriti.",
+          "Aggiungete alla stessa lista il numero di contatto del vostro operatore di noleggio."
+        ]
+      },
+      {
+        "heading": "I dati da avere sotto mano",
+        "paragraphs": [
+          "Una lista pratica da scrivere o salvare con uno screenshot: targa dell'auto, documenti del noleggio, posizione esatta (nome della strada, direzione, uscita o punto di riferimento più vicino) e una breve descrizione del problema. Quali dati richieda l'operatore di noleggio, e se serva la sua autorizzazione prima di un traino o di una riparazione, non risulta da nessuna fonte ufficiale che abbiamo trovato. Chiedetelo all'operatore prima di partire e conservate la risposta insieme ai documenti del ritiro."
+        ]
+      },
+      {
+        "heading": "Sicurezza sul posto",
+        "paragraphs": [
+          "In autostrada, Putevi Srbije indica che la corsia di emergenza (corsia di sosta) va usata solo per fermarsi a causa di un guasto del veicolo o di un improvviso malore del conducente. Dopo un incidente, la guida AMSS consiglia di spegnere il motore, accendere tutte le luci di emergenza e posizionare il triangolo. Consiglia inoltre di restare sul posto fino all'arrivo della polizia e di fotografare la scena. Per la vostra situazione specifica fate riferimento alle indicazioni ufficiali aggiornate, non a un riassunto come questo."
+        ]
+      },
+      {
+        "heading": "Controllare l'auto al ritiro",
+        "paragraphs": [
+          "L'AMSS elenca come dotazione obbligatoria dell'auto: cassetta di pronto soccorso, giubbotto ad alta visibilità, triangolo, chiave per le ruote, lampadine di ricambio, cavo di traino e ruota di scorta. Chiedete di vederli al ritiro, così saprete cosa c'è a bordo prima di averne bisogno. In inverno, secondo l'AMSS, le auto private devono avere l'equipaggiamento invernale, ma non abbiamo trovato conferma che un'auto a noleggio ne sia dotata: chiedetelo direttamente all'operatore."
+        ]
+      },
+      {
+        "heading": "Domande per l'operatore e un'alternativa",
+        "paragraphs": [
+          "Chiedete: chi devo chiamare per primo in caso di guasto? Serve la vostra autorizzazione prima di traino o riparazione? L'assistenza stradale è coperta dal mio noleggio o pago direttamente l'AMSS? Non abbiamo trovato fonti che confermino che l'assistenza AMSS sia gratuita o coperta per i clienti a noleggio, e le pagine AMSS indicano che i non soci pagano secondo il suo listino. Se le risposte dell'operatore non sono chiare, chiedetele per iscritto prima di ritirare l'auto."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: assistenza stradale e informazioni",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: centrale operativa aperta ai non soci",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: Centro informazioni",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: corsia di emergenza in autostrada",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: cosa fare dopo un incidente",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: preparazione del veicolo e dotazione obbligatoria",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: dotazione obbligatoria, inclusa quella invernale",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Auto in panne in Serbia: cosa avere pronto prima di chiamare?"
+  },
+  "publishedAt": "2026-12-25",
+  "ru": {
+    "description": "Памятка для путешественников, арендующих авто в Сербии: какие номера сохранить, что записать и о чём спросить оператора проката до выезда.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Решение, которое нужно принять до выезда",
+        "paragraphs": [
+          "Пока вы не уехали с парковки, решите, кому звонить первым, если машина остановится: оператору проката, службе помощи на дороге или обоим сразу. Лучше сделать это заранее, пока есть связь, заряженный телефон и время задавать вопросы. Остальная часть памятки поможет подготовиться к этому звонку."
+        ]
+      },
+      {
+        "heading": "Сохраните эти номера",
+        "paragraphs": [
+          "Сербский автомотосоюз Auto-Moto Savez Srbije (AMSS) принимает звонки на помощь на дороге по номеру 1987 внутри Сербии и по номеру +381 11 3331200 из-за рубежа. Оперативный центр работает круглосуточно, а обратиться в него могут и водители, не состоящие в AMSS.",
+          "Информационный центр Putevi Srbije (государственное управление дорог) предоставляет бесплатную линию 0800 100 104 с круглосуточной работой. Там можно узнать о ситуации на государственных дорогах. Если у вас не поломка, а авария, AMSS в своих рекомендациях указывает полицию — 192 и скорую помощь — 194, если есть пострадавшие.",
+          "Добавьте в тот же список контакт вашего оператора проката."
+        ]
+      },
+      {
+        "heading": "Данные, которые стоит держать под рукой",
+        "paragraphs": [
+          "Запишите или сделайте скриншот: номерной знак автомобиля, документы по аренде, точное местоположение (название дороги, направление, ближайший съезд или ориентир) и краткое описание неисправности. Какие именно сведения нужны оператору проката и требуется ли его согласие на эвакуацию или ремонт, мы в официальных источниках не нашли. Уточните это у оператора до выезда и храните ответ вместе с документами, полученными при выдаче авто."
+        ]
+      },
+      {
+        "heading": "Безопасность на месте",
+        "paragraphs": [
+          "Putevi Srbije указывает: на автомагистрали аварийная полоса (полоса остановки) предназначена только для остановки из-за неисправности автомобиля или внезапной неспособности водителя управлять. По рекомендациям AMSS после аварии нужно заглушить двигатель, включить аварийную сигнализацию и выставить знак аварийной остановки. Также советуют оставаться на месте до приезда полиции и сфотографировать место происшествия. В конкретной ситуации ориентируйтесь на актуальные официальные рекомендации, а не только на это краткое изложение."
+        ]
+      },
+      {
+        "heading": "Проверьте автомобиль при получении",
+        "paragraphs": [
+          "AMSS называет обязательным оборудованием автомобиля аптечку, светоотражающий жилет, знак аварийной остановки, балонный ключ, запасные лампы, буксировочный трос и запасное колесо. Попросите показать их при получении машины, чтобы заранее знать, что находится в салоне. По данным AMSS, зимой легковые автомобили должны возить зимнее оборудование, однако входит ли оно в комплектацию арендной машины, мы ни в одном источнике не нашли. Спросите об этом оператора напрямую."
+        ]
+      },
+      {
+        "heading": "Вопросы оператору и запасной вариант",
+        "paragraphs": [
+          "Спросите: кому звонить первым при поломке? Нужно ли ваше разрешение на эвакуацию или ремонт? Покрывает ли аренда помощь на дороге или платить AMSS придётся самому? Подтверждения, что помощь AMSS бесплатна или входит в аренду, мы не нашли; на страницах AMSS сказано, что не члены союза платят по его прейскуранту. Если ответы оператора неясны, запросите их письменно до получения автомобиля."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: помощь на дороге и информация",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: оперативный центр открыт и для не членов союза",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: информационный центр",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: аварийная полоса на автомагистралях",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: порядок действий после аварии",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: подготовка автомобиля и обязательное оборудование",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: обязательное оборудование, включая зимнее",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Поломка авто в Сербии: что подготовить заранее, чтобы позвонить?"
+  },
+  "sr": {
+    "description": "Plan za putnike koji iznajmljuju auto u Srbiji: koje brojeve sačuvati, šta zapisati i šta pitati iznajmljivača pre vožnje.",
+    "imageAlt": "Škoda Karoq (siva) — Public Rent a Car Beograd, fotografija 3",
+    "sections": [
+      {
+        "heading": "Odluka pre nego što zatražite auto",
+        "paragraphs": [
+          "Pre nego što krenete, odlučite koga prvo zovete ako auto stane: iznajmljivača, službu pomoći na putu ili oba. Tu odluku donesite sada, dok imate signal, napunjen telefon i vremena da postavite pitanja. Ostatak teksta pomaže vam da se pripremite za taj poziv."
+        ]
+      },
+      {
+        "heading": "Sačuvajte ove brojeve",
+        "paragraphs": [
+          "Auto-moto savez Srbije (AMSS) prima pozive za pomoć na putu na broj 1987 iz Srbije i na +381 11 3331200 iz inostranstva. Operativni centar radi 24 sata dnevno, svakog dana, i otvoren je i za vozače koji nisu članovi AMSS-a.",
+          "Za stanje na državnim putevima Informacioni centar Putevi Srbije ima besplatan broj 0800 100 104, koji radi 24 sata dnevno. Ako se desi saobraćajna nezgoda, a ne kvar, AMSS u svojim uputstvima navodi policiju na 192 i hitnu pomoć na 194 ako ima povređenih.",
+          "Na istu listu dodajte i kontakt broj svog iznajmljivača."
+        ]
+      },
+      {
+        "heading": "Podaci koje treba da imate pri ruci",
+        "paragraphs": [
+          "Praktična lista koju možete zapisati ili snimiti ekran telefona: registarski broj vozila, dokumenta iz ugovora o iznajmljivanju, tačna lokacija (naziv puta, smer, najbliži izlaz ili orijentir) i kratak opis kvara. Koje podatke iznajmljivač traži u slučaju kvara i da li je potrebna njegova saglasnost za šlepanje ili popravku, nismo pronašli ni u jednom zvaničnom izvoru. Pitajte iznajmljivača pre polaska i odgovor sačuvajte uz dokumenta koja dobijete pri preuzimanju."
+        ]
+      },
+      {
+        "heading": "Bezbednost na mestu kvara",
+        "paragraphs": [
+          "Na autoputu, kako navode Putevi Srbije, zaustavna traka služi samo za zaustavljanje zbog kvara vozila ili iznenadne nesposobnosti vozača. Uputstvo AMSS-a nakon nezgode jeste: ugasiti motor, uključiti sva četiri migavca i postaviti trougao, a zatim ostati na mestu do dolaska policije i fotografisati mesto događaja. Za svoju konkretnu situaciju pratite aktuelna zvanična uputstva, a ne ovakav sažetak."
+        ]
+      },
+      {
+        "heading": "Proverite auto pri preuzimanju",
+        "paragraphs": [
+          "AMSS kao obaveznu opremu automobila navodi: kutiju prve pomoći, reflektujući prsluk, trougao, ključ za točkove, rezervne sijalice, uže za vuču i rezervni točak. Zamolite da vam se pokaže šta je od toga u autu, da znate šta imate pre nego što vam zatreba. Zimi, prema AMSS-u, putnički automobili moraju imati zimsku opremu, ali nismo pronašli izvor koji potvrđuje da je iznajmljeni auto njome opremljen, pa to pitajte direktno iznajmljivača."
+        ]
+      },
+      {
+        "heading": "Pitanja za iznajmljivača i rezervni plan",
+        "paragraphs": [
+          "Pitajte: Koga prvo zovem u slučaju kvara? Da li mi je potrebno vaše odobrenje za šlepanje ili popravku? Da li je pomoć na putu obuhvaćena iznajmljivanjem ili AMSS plaćam sam? Nismo našli izvor koji potvrđuje da je pomoć AMSS-a besplatna ili pokrivena za korisnike iznajmljenih vozila, a stranice AMSS-a navode da nečlanovi plaćaju prema cenovniku. Ako su odgovori iznajmljivača nejasni, zatražite ih u pisanom obliku pre preuzimanja automobila."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: pomoć na putu i informacije",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: operativni centar otvoren i za nečlanove",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: Informacioni centar",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: zaustavna traka na autoputu",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: postupci u slučaju nezgode",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: priprema vozila i obavezna oprema",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: obavezna oprema, uključujući zimsku",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Kvar kola u Srbiji: šta pripremiti pre poziva za pomoć?"
+  },
+  "tr": {
+    "description": "Sırbistan'da araç kiralamayı planlayanlar için bir kontrol listesi: hangi numaralar kaydedilmeli, hangi bilgiler not alınmalı ve sürüşten önce kiralama şirketine neler sorulmalı.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Araç talebinden önce vermeniz gereken karar",
+        "paragraphs": [
+          "Araç yolda durursa önce kimi arayacağınıza sürüşe başlamadan karar verin: kiralama şirketini mi, yol yardım hizmetini mi, yoksa ikisini birden mi? Bu kararı şimdi, telefonunuz çekerken ve şarjlıyken, soru sormak için vaktiniz varken verin. Bu rehberin geri kalanı, o aramaya hazırlanmanıza yardımcı olur."
+        ]
+      },
+      {
+        "heading": "Şu numaraları kaydedin",
+        "paragraphs": [
+          "Auto-Moto Savez Srbije (AMSS, Sırbistan otomobil ve motor birliği) yol yardım çağrılarını Sırbistan içinden 1987 numarasından, yurt dışından ise +381 11 3331200 numarasından kabul eder. Operasyon merkezi her gün 7/24 çalışır ve AMSS üyesi olmayan sürücülere de açıktır.",
+          "Devlet yollarındaki durum için Putevi Srbije (Sırbistan karayolları idaresi) Bilgi Merkezi'nin ücretsiz hattı 0800 100 104'tür ve günün 24 saati hizmet verir. Arıza değil de kaza yaşarsanız, AMSS rehberi polis için 192'yi, yaralı varsa ambulans için 194'ü belirtir.",
+          "Aynı listeye kiralama şirketinizin kendi iletişim numarasını da ekleyin."
+        ]
+      },
+      {
+        "heading": "Arama sırasında elinizde olması gereken bilgiler",
+        "paragraphs": [
+          "Not alabileceğiniz veya ekran görüntüsü çekebileceğiniz pratik bir liste: aracın plaka numarası, kiralama belgeleriniz, tam konumunuz (yolun adı, yönünüz, en yakın çıkış veya belirgin bir nokta) ve arızanın kısa bir tarifi. Kiralama şirketinin hangi bilgileri istediği ve çekme ya da onarımdan önce onayının gerekip gerekmediği, bulduğumuz hiçbir resmî kaynakta belirtilmiyor. Yola çıkmadan önce şirkete sorun ve cevabını teslim belgelerinizle birlikte saklayın."
+        ]
+      },
+      {
+        "heading": "Olay yerinde güvenlik",
+        "paragraphs": [
+          "Putevi Srbije'ye göre otoyollardaki acil durum (durma) şeridi yalnızca aracın arızası veya sürücünün ani rahatsızlanması nedeniyle durmak içindir. AMSS'nin kaza sonrası rehberi şöyledir: motoru kapatın, tüm dörtlü flaşörleri yakın ve reflektörü yerleştirin. Ayrıca polis gelene kadar olay yerinde kalmayı ve ortamın fotoğrafını çekmeyi tavsiye eder. Bu özet yerine, kendi durumunuz için güncel resmî rehberi izleyin."
+        ]
+      },
+      {
+        "heading": "Teslim alırken aracı kontrol edin",
+        "paragraphs": [
+          "AMSS, yasal olarak zorunlu araç donanımını şöyle sıralar: ilk yardım çantası, reflektörlü yelek, reflektör (üçgen), bijon anahtarı, yedek ampuller, çekme halatı ve yedek lastik. İhtiyaç duymadan önce aracın içinde neler olduğunu bilmek için bunları teslim sırasında görmek isteyin. Kış koşulları için AMSS, binek araçların kış donanımı taşıması gerektiğini söyler; ancak bir kiralık aracın donanımla gelip gelmediği bulduğumuz hiçbir kaynakta doğrulanmıyor, bu yüzden şirkete doğrudan sorun."
+        ]
+      },
+      {
+        "heading": "Şirkete sorulacak sorular ve yedek plan",
+        "paragraphs": [
+          "Şunları sorun: Arızada önce kimi aramalıyım? Çekme veya onarımdan önce sizin onayınız gerekir mi? Yol yardımı kiralamama dahil mi, yoksa AMSS'ye kendim mi ödeyeceğim? AMSS yardımının kiralama müşterileri için ücretsiz ya da kapsamda olduğunu doğrulayan bir kaynak bulamadık; AMSS sayfaları üye olmayanların fiyat listesine göre ödeme yaptığını belirtiyor. Şirketin cevapları net değilse, aracı teslim almadan önce yazılı olarak isteyin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "AMSS: yol yardımı ve bilgi",
+        "url": "https://www.amss.org.rs/na-putu/na-putu-srbija/pomoc-na-putu/strana/pomoc-na-putu-i-informacije"
+      },
+      {
+        "label": "AMSS: üye olmayanlara da açık operasyon merkezi",
+        "url": "https://www.amss.org.rs/o-nama/strana/poslovni-sistem"
+      },
+      {
+        "label": "Putevi Srbije: Bilgi Merkezi",
+        "url": "https://www.putevi-srbije.rs/index.php/en/organisation/sector-for-traffic-control-information-systems/information-center"
+      },
+      {
+        "label": "Putevi Srbije: otoyollarda acil durum şeridi",
+        "url": "https://www.putevi-srbije.rs/index.php/sr/arhiva-svih-korporativnih-vesti-2025/po%C5%A1tujte-saobra%C4%87ajne-propise-%E2%80%93-ne-vozi-zaustavnom-trakom-i-ne-blokiraj-zaustavnu-traku"
+      },
+      {
+        "label": "AMSS: kaza sonrası yapılacaklar",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/postupci-u-slucaju-nezgode"
+      },
+      {
+        "label": "AMSS: araç hazırlığı ve zorunlu donanım",
+        "url": "https://www.amss.org.rs/na-putu/priprema-za-put/strana/pripreme-vozila-za-put"
+      },
+      {
+        "label": "AMSS: zorunlu donanım, kış donanımı dahil",
+        "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+      }
+    ],
+    "title": "Sırbistan'da araç arızalanırsa kimi arayacaksınız?"
+  }
+}
