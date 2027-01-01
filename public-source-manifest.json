@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "b97ab495815388faffa42e586791377fbb229433",
+  "sourceRevision": "c64e87f52bb15d2295afa982250598b8d467acba",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "1ac57e175125474a284bdaf5f4d3999c726deeda90dbc17c3bd9e88102f812a1",
+  "contentSHA256": "9802a212febe1a4ab7fa188d6860fcc6dffa7a3c97949508307f507c5592bb97",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -59,6 +59,12 @@
       "path": "blog/posts/belgrade-car-rental-total-price.json",
       "bytes": 14970,
       "sha256": "f230af9ef43e1aab1e9b5656e6bb1d041df5207f066fba7de09b693e45c3e827",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/belgrade-exhibition-samples-hatchback-or-estate.json",
+      "bytes": 27502,
+      "sha256": "3f31e77fc24883da845a3d84e471a88dedb34629ccc039b0023e280484fffd03",
       "kind": "copied"
     },
     {

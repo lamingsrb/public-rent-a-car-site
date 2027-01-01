@@ -1,0 +1,274 @@
+{
+  "de": {
+    "description": "Sie planen einen Ausstellungsbesuch in Belgrad mit Musterkoffern? Messen Sie das Gepäck, klären Sie die benötigten Rücksitze und den Veranstaltungsort und fragen Sie nach den Maßen des konkret angebotenen Mietwagens.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Was muss zusammen mit dem Team ins Auto?",
+        "paragraphs": [
+          "Entscheiden Sie vor der Fahrzeuganfrage, welche Ausstellungsmaterialien zusammen mit dem Team fahren müssen und welche Rücksitze nutzbar bleiben sollen. Die Wahl zwischen Schrägheck und Kombi beantwortet das noch nicht: Weder die Maße der Musterkoffer noch die Maße eines konkreten Mietwagens liegen hier vor.",
+          "Erstellen Sie eine Packliste mit jedem festen Musterkoffer, Displayelement, Ständer und persönlichen Gepäckstück. Notieren Sie Länge, Breite und Höhe der sperrigen Teile – einschließlich Griffe oder Verpackungen, die nicht entfernt werden können. Halten Sie fest, was gestapelt werden darf und was aufrecht stehen muss. Schreiben Sie daneben, wie viele Rücksitze Ihr Team braucht. Ein Ladeplan mit umgeklapptem Sitz funktioniert nicht, wenn dort jemand mitfahren muss."
+        ]
+      },
+      {
+        "heading": "Passt der Koffer durch die Öffnung?",
+        "paragraphs": [
+          "Entscheidend kann die Ladeöffnung sein, nicht nur der Platz dahinter. Fragen Sie den Vermieter nach der nutzbaren Breite und Höhe der Öffnung am konkret angebotenen Fahrzeug. Vergleichen Sie diese Maße mit Ihren Koffern in der Lage, in der Sie sie einladen würden.",
+          "Fragen Sie auch nach den nutzbaren Maßen der Ladefläche, während die benötigten Rücksitze verfügbar bleiben. Erst muss ein Koffer durch die Öffnung passen; danach zählt die Fläche im Fahrzeug. Geht der Plan nur mit umgeklapptem Rücksitz auf, fragen Sie nach einem anderen Fahrzeug, statt anzunehmen, ein Kombi werde das Problem lösen. Die Fahrzeugklasse allein belegt weder die Passform noch den Fahrkomfort oder ein bestimmtes Gepäckvolumen."
+        ]
+      },
+      {
+        "heading": "Welcher Ausstellungsort ist gemeint?",
+        "paragraphs": [
+          "Bestätigen Sie die konkrete Ausstellung und ihren Veranstaltungsort beim Organisator, bevor Sie die Fahrt planen. „Eine Ausstellung in Belgrad“ ist noch kein ausreichendes Fahrziel. Der Name der Veranstaltung allein klärt weder den Eingang noch das Entladen oder die Parkmöglichkeit für das Team.",
+          "Bitten Sie den Organisator um die Zieladresse und Hinweise zum Einbringen der Ausstellungsmaterialien. Falls das Team über den Flughafen Belgrad Nikola Tesla anreist: Laut der Tourismusorganisation Belgrads befindet sich deren Informationsstand im Gepäckausgabebereich der internationalen Ankünfte. Das Personal kann Besucher zu Wegen an ihr Ziel beraten. Diese Auskunft ersetzt jedoch nicht die Anweisungen des Organisators zum Veranstaltungsort."
+        ]
+      },
+      {
+        "heading": "Mit Maßen statt Fahrzeugklassen anfragen",
+        "paragraphs": [
+          "Im Fahrzeugkatalog von Public Rent a Car können Sie gelistete Fahrzeuge vergleichen und die Verfügbarkeit für Ihre Mietdaten anfragen. Wählen Sie dort einen Kandidaten aus und schicken Sie dem Vermieter Ihre Packliste sowie die benötigte Rücksitzanordnung. Fragen Sie konkret: „Wie groß sind beim tatsächlich angebotenen Auto die nutzbare Ladeöffnung und Ladefläche, wenn diese Sitze verfügbar bleiben?“",
+          "Bestätigen Sie Fahrzeug und Maße mit dem Vermieter, bevor Sie sich auf den Ladeplan verlassen. Ein Katalogeintrag sagt nicht, welches Auto verfügbar sein wird. Passen die gemessenen Koffer bei den benötigten Rücksitzen nicht durch die Öffnung, fragen Sie nach einem anderen Fahrzeug oder organisieren Sie den Transport eines Teils der Ausstellungsmaterialien separat."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Touristeninformation am Flughafen",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Fahrzeugübersicht",
+        "url": "https://publicrentacar.rs/de/cars/"
+      }
+    ],
+    "title": "Schrägheck oder Kombi für Messe-Musterkoffer?"
+  },
+  "en": {
+    "description": "Planning a Belgrade exhibition visit with sample cases? Measure the load, check which rear seats must remain usable, confirm the venue, and ask for the exact rental car’s dimensions before choosing.",
+    "imageAlt": "Škoda Karoq (grey) — Public Rent a Car Belgrade, photo 3",
+    "sections": [
+      {
+        "heading": "Decide what must travel with the team",
+        "paragraphs": [
+          "Before requesting a car, decide which display materials must travel in the same vehicle as the team, and which rear seats must remain usable. A hatchback-versus-estate label cannot answer that question: neither the team’s case dimensions nor the dimensions of a particular rental car have been established.",
+          "Make one packing list covering each rigid sample case, display panel, stand and personal bag. Record the length, width and height of the awkward items, including handles or packaging that cannot be removed. Note which pieces may be stacked and which must stay upright. Keep the list beside the number of rear seats your team needs; a plan that relies on folding a seat is no good if someone must sit there."
+        ]
+      },
+      {
+        "heading": "Compare the opening, not just the boot",
+        "paragraphs": [
+          "The deciding measurement may be the loading opening rather than the space behind it. Ask the rental operator for the opening’s usable width and height on the exact vehicle offered, then compare those figures with the cases in the orientation in which you would load them.",
+          "Also ask for the usable load-floor dimensions with the required rear seats in place. A case must pass through the opening before floor space matters. If the proposed layout only works with a rear seat folded, ask about another vehicle rather than assuming an estate will solve it. Do not treat a vehicle class as evidence of fit, ride comfort or a particular amount of luggage space."
+        ]
+      },
+      {
+        "heading": "Confirm the exhibition destination separately",
+        "paragraphs": [
+          "Confirm the named exhibition and its venue with the organiser before planning the drive. “A Belgrade exhibition” is not a usable destination: the exhibition name alone does not establish an entrance, an unloading arrangement or where the team may park.",
+          "Ask the organiser for the destination address and any instructions for bringing in display materials. If the team is arriving through Belgrade Nikola Tesla Airport, the Tourist Organization of Belgrade says its information booth is in the international-arrivals baggage-claim area and its staff can advise visitors on routes to a destination. That route advice does not replace the organiser’s venue instructions."
+        ]
+      },
+      {
+        "heading": "Turn the measurements into a rental request",
+        "paragraphs": [
+          "Public Rent a Car’s vehicle catalogue lets you compare listed vehicles and request availability for your rental dates. Use it to identify a candidate, then send the operator your packing list and required rear-seat layout. Ask: “For the exact car you can offer, what are the usable loading-opening and load-floor dimensions with those seats available?”",
+          "Confirm the vehicle and its measurements with the operator before relying on a loading plan; a catalogue listing alone does not establish which car will be available. If the measured cases cannot pass through the opening while preserving the needed seats, change the vehicle request or arrange to move some display materials separately."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tourist information at the airport",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Vehicle catalogue",
+        "url": "https://publicrentacar.rs/cars/"
+      }
+    ],
+    "title": "Hatchback or estate for exhibition sample cases?"
+  },
+  "image": "/assets/img/fleet/skoda-karoq/03-960.webp",
+  "it": {
+    "description": "Per una visita a una fiera di Belgrado, misura i colli, verifica quali sedili posteriori devono restare utilizzabili, conferma la sede dell’evento e chiedi le dimensioni dell’auto proposta prima di scegliere.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Decidi cosa deve viaggiare con il gruppo",
+        "paragraphs": [
+          "Prima di richiedere un’auto, decidi quali campionari e materiali espositivi devono viaggiare insieme al gruppo e quali sedili posteriori devono restare utilizzabili. La scelta tra hatchback e station wagon non si può fare sulla sola categoria: non conosciamo né le misure dei colli né quelle dell’auto che verrà proposta.",
+          "Prepara una lista con valigie rigide per i campioni, pannelli, supporti e borse personali. Misura lunghezza, larghezza e altezza dei pezzi più ingombranti, comprese maniglie o confezioni che non puoi togliere. Segna quali oggetti si possono sovrapporre e quali devono restare in verticale. Accanto alla lista, annota quanti posti posteriori servono: un piano che richiede di abbattere un sedile non funziona se qualcuno deve occuparlo."
+        ]
+      },
+      {
+        "heading": "Confronta l’apertura di carico",
+        "paragraphs": [
+          "La misura decisiva potrebbe essere l’apertura del bagagliaio, non soltanto lo spazio al suo interno. Chiedi all’operatore la larghezza e l’altezza utilizzabili dell’apertura dell’auto effettivamente proposta. Confrontale con le misure dei colli nella posizione in cui intendi caricarli.",
+          "Chiedi anche le dimensioni utilizzabili del piano di carico mantenendo disponibili i sedili posteriori necessari. Un collo deve prima passare dall’apertura; solo dopo conta lo spazio sul piano. Se la disposizione funziona soltanto abbattendo un sedile, chiedi un’altra auto invece di presumere che una station wagon risolva il problema. La categoria del veicolo, da sola, non dimostra la capienza, il comfort o la compatibilità con i tuoi colli."
+        ]
+      },
+      {
+        "heading": "Verifica la sede della fiera a parte",
+        "paragraphs": [
+          "Conferma il nome della fiera e la sua sede con l’organizzatore prima di pianificare il tragitto. «Una fiera a Belgrado» non basta come destinazione: il nome dell’evento, da solo, non chiarisce quale ingresso usare, come scaricare i materiali o dove sia consentito parcheggiare.",
+          "Chiedi all’organizzatore l’indirizzo di destinazione e le istruzioni per introdurre i materiali espositivi. Se il gruppo arriva all’aeroporto di Belgrado Nikola Tesla, l’Ente turistico di Belgrado indica uno sportello informativo nell’area di ritiro bagagli degli arrivi internazionali; il personale può consigliare un percorso verso la destinazione. Questa indicazione non sostituisce le istruzioni dell’organizzatore per la sede."
+        ]
+      },
+      {
+        "heading": "Invia le misure nella richiesta",
+        "paragraphs": [
+          "Il catalogo di Public Rent a Car permette di confrontare i veicoli elencati e richiedere la disponibilità per le date del noleggio. Individua un candidato, poi invia all’operatore la lista dei colli e la disposizione dei sedili necessaria. La domanda concreta è: «Per l’auto che potete proporre, quali sono le dimensioni utilizzabili dell’apertura e del piano di carico lasciando disponibili quei sedili?»",
+          "Conferma con l’operatore il veicolo e le sue misure prima di basarti su uno schema di carico: una scheda nel catalogo non stabilisce quale auto sarà disponibile. Se i colli misurati non passano dall’apertura mantenendo i posti necessari, cambia la richiesta di veicolo oppure organizza il trasporto separato di parte dei materiali."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Informazioni turistiche in aeroporto",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Catalogo delle auto",
+        "url": "https://publicrentacar.rs/it/cars/"
+      }
+    ],
+    "title": "Hatchback o station wagon per i campionari in fiera?"
+  },
+  "publishedAt": "2027-01-01",
+  "ru": {
+    "description": "Планируете поездку на выставку в Белграде с образцами? Измерьте кофры, определите, какие задние сиденья нужны команде, уточните место проведения и запросите размеры конкретной машины.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Решите, что поедет вместе с командой",
+        "paragraphs": [
+          "Прежде чем запрашивать машину, решите, какие выставочные материалы должны ехать вместе с командой и какие задние сиденья должны остаться свободными для пассажиров. Выбрать между хэтчбеком и универсалом по названию кузова нельзя: размеры кофров и конкретного прокатного автомобиля пока неизвестны.",
+          "Составьте один список: жёсткие кофры с образцами, панели, стойки и личные сумки. Измерьте длину, ширину и высоту самых неудобных предметов вместе с несъёмными ручками или упаковкой. Отметьте, что можно ставить друг на друга, а что должно стоять вертикально. Рядом запишите, сколько задних мест нужно людям: складывать сиденье, на котором должен ехать пассажир, не получится."
+        ]
+      },
+      {
+        "heading": "Сравните проём и пространство за ним",
+        "paragraphs": [
+          "Решающим размером может оказаться погрузочный проём, а не пространство за ним. Попросите прокатную компанию сообщить полезную ширину и высоту проёма именно того автомобиля, который она предложит. Сравните их с размерами кофров в том положении, в котором будете их загружать.",
+          "Затем запросите размеры доступной площадки для груза при сохранении нужных задних сидений. Сначала кофр должен пройти через проём, и только потом имеет значение место внутри. Если план размещения работает лишь при сложенном сиденье, спросите о другом автомобиле, а не исходите из того, что универсал обязательно подойдёт. Тип кузова сам по себе не подтверждает вместимость, удобство поездки или объём багажа."
+        ]
+      },
+      {
+        "heading": "Уточните место выставки отдельно",
+        "paragraphs": [
+          "Перед планированием поездки подтвердите название выставки и место её проведения у организатора. Слова «выставка в Белграде» не дают точного пункта назначения; даже название мероприятия само по себе не определяет вход, порядок разгрузки или место парковки.",
+          "Попросите у организатора адрес и инструкции по доставке выставочных материалов. Если команда прибывает через белградский аэропорт Никола Тесла, по данным Туристической организации Белграда, её информационная стойка находится в зоне выдачи багажа международных прилётов. Сотрудники могут подсказать маршрут до пункта назначения, но их совет не заменяет указаний организатора о месте проведения."
+        ]
+      },
+      {
+        "heading": "Передайте размеры при запросе машины",
+        "paragraphs": [
+          "В каталоге Public Rent a Car можно сравнить перечисленные автомобили и запросить их доступность на даты аренды. Выберите возможный вариант и отправьте компании список вещей и схему размещения пассажиров. Задайте конкретный вопрос: «Каковы полезные размеры погрузочного проёма и площадки для груза у машины, которую вы можете предложить, если нужные задние сиденья остаются доступными?»",
+          "Прежде чем рассчитывать на выбранную схему погрузки, подтвердите с компанией автомобиль и его размеры: запись в каталоге не означает, что именно эта машина будет доступна. Если кофры не проходят через проём при сохранении нужных мест, запросите другой автомобиль или организуйте отдельную перевозку части материалов."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Туристическая информация в аэропорту",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Каталог автомобилей",
+        "url": "https://publicrentacar.rs/ru/cars/"
+      }
+    ],
+    "title": "Хэтчбек или универсал для поездки на выставку?"
+  },
+  "sr": {
+    "description": "Planirate posetu izložbi u Beogradu sa koferima uzoraka? Izmerite teret, odredite koja zadnja sedišta ostaju u upotrebi, potvrdite odredište i tražite mere konkretnog automobila.",
+    "imageAlt": "Škoda Karoq (siva) — Public Rent a Car Beograd, fotografija 3",
+    "sections": [
+      {
+        "heading": "Odlučite šta putuje zajedno s ekipom",
+        "paragraphs": [
+          "Pre nego što zatražite automobil, odlučite koji izložbeni materijal mora da putuje u istom vozilu kao ekipa i koja zadnja sedišta moraju ostati u upotrebi. Oznake „hečbek” i „karavan” ne rešavaju taj izbor: mere kofera nisu poznate, kao ni mere konkretnog vozila koje biste iznajmili.",
+          "Napravite jedan spisak za svaki kruti kofer s uzorcima, izložbeni panel, stalak i ličnu torbu. Izmerite dužinu, širinu i visinu nezgodnih komada, zajedno s ručkama ili ambalažom koja se ne skida. Zabeležite šta sme da se slaže jedno na drugo, a šta mora da stoji uspravno. Uz spisak upišite koliko zadnjih sedišta ekipi treba. Plan koji zahteva obaranje sedišta ne odgovara ako neko na njemu treba da sedi."
+        ]
+      },
+      {
+        "heading": "Uporedite otvor za utovar i prostor iza njega",
+        "paragraphs": [
+          "Presudna mera može biti otvor za utovar, a ne samo prostor iza njega. Tražite od operatera upotrebljivu širinu i visinu otvora na tačno onom automobilu koji nudi. Uporedite ih s merama kofera u položaju u kom biste ih unosili.",
+          "Zatražite i upotrebljive mere poda prtljažnog prostora dok potrebna zadnja sedišta ostaju dostupna. Kofer najpre mora da prođe kroz otvor. Ako raspored funkcioniše samo s oborenim sedištem, pitajte za drugo vozilo umesto da pretpostavite da će karavan rešiti problem. Klasa vozila sama po sebi ne dokazuje da će teret stati, koliko će mesta biti za prtljag niti kakva će biti udobnost vožnje."
+        ]
+      },
+      {
+        "heading": "Posebno potvrdite odredište izložbe",
+        "paragraphs": [
+          "Pre planiranja vožnje, potvrdite naziv izložbe i mesto održavanja kod organizatora. „Izložba u Beogradu” nije dovoljno precizno odredište. Ni sam naziv događaja ne potvrđuje koji ulaz treba koristiti, kako se unosi materijal ili gde ekipa može da parkira.",
+          "Pitajte organizatora za adresu odredišta i uputstva za unošenje izložbenog materijala. Ako ekipa stiže preko Aerodroma Nikola Tesla, Turistička organizacija Beograda navodi da ima informativni pult u prostoru za preuzimanje prtljaga pri međunarodnim dolascima, gde osoblje može da posavetuje posetioce o putu do odredišta. Taj savet ne zamenjuje uputstva organizatora za dolazak na mesto izložbe."
+        ]
+      },
+      {
+        "heading": "Pošaljite mere uz zahtev za vozilo",
+        "paragraphs": [
+          "U katalogu Public Rent a Car možete uporediti navedena vozila i poslati upit o dostupnosti za datume najma. Izaberite kandidata, pa operateru pošaljite spisak tereta i raspored zadnjih sedišta koji morate da zadržite. Konkretno pitanje glasi: „Kolike su upotrebljive mere otvora za utovar i poda prtljažnog prostora na automobilu koji možete da ponudite, dok ta sedišta ostaju dostupna?”",
+          "Potvrdite vozilo i njegove mere s operaterom pre nego što se oslonite na plan utovara. Stavka u katalogu ne potvrđuje koji će automobil biti dostupan. Ako izmereni koferi ne mogu da prođu kroz otvor uz potreban raspored sedišta, promenite zahtev za vozilo ili organizujte odvojen prevoz dela izložbenog materijala."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Turističke informacije na aerodromu",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Ponuda vozila",
+        "url": "https://publicrentacar.rs/sr/cars/"
+      }
+    ],
+    "title": "Hečbek ili karavan za uzorke za izložbu?"
+  },
+  "tr": {
+    "description": "Belgrad’daki bir fuar ziyareti için numune çantaları taşıyacaksanız yükü ölçün, hangi arka koltukların kullanılacağını belirleyin, fuar yerini doğrulayın ve araç seçmeden önce sunulan otomobilin ölçülerini isteyin.",
+    "imageAlt": "Škoda Karoq",
+    "sections": [
+      {
+        "heading": "Ekiple birlikte nelerin taşınacağını belirleyin",
+        "paragraphs": [
+          "Araç talep etmeden önce hangi teşhir malzemelerinin ekiple aynı otomobilde taşınması gerektiğine ve hangi arka koltukların kullanılacağına karar verin. Yalnızca “hatchback” veya “station wagon” sınıfına bakarak seçim yapamazsınız: Ekibin çantalarının da kiralanacak belirli aracın da ölçüleri henüz bilinmiyor.",
+          "Sert numune çantalarını, teşhir panolarını, stant parçalarını ve kişisel çantaları tek bir listeye yazın. Yerleştirmesi zor parçaların uzunluk, genişlik ve yüksekliklerini; çıkarılamayan kulp ve ambalajları da dahil ederek ölçün. Hangilerinin üst üste konabileceğini, hangilerinin dik durması gerektiğini belirtin. Listenin yanına ekibin ihtiyaç duyduğu arka koltuk sayısını yazın; birinin oturacağı koltuğu katlamaya dayanan plan işe yaramaz."
+        ]
+      },
+      {
+        "heading": "Yalnızca bagajı değil, yükleme açıklığını karşılaştırın",
+        "paragraphs": [
+          "Belirleyici ölçü, bagajın iç hacminden çok yükleme açıklığı olabilir. Kiralama operatöründen teklif ettiği belirli aracın kullanılabilir yükleme açıklığının genişliğini ve yüksekliğini isteyin. Bu ölçüleri, çantaları yerleştirmeyi düşündüğünüz konumdaki ölçüleriyle karşılaştırın.",
+          "Gerekli arka koltuklar kullanılabilir durumdayken yükleme zemininin kullanılabilir ölçülerini de sorun. Zemin alanı önemli olsa bile çanta önce açıklıktan geçmelidir. Düzen ancak arka koltuk katlanırsa mümkün görünüyorsa station wagon sınıfının sorunu çözeceğini varsaymak yerine başka bir araç sorun. Araç sınıfını sığma, yolculuk konforu veya belirli bir bagaj kapasitesi için kanıt saymayın."
+        ]
+      },
+      {
+        "heading": "Fuarın yerini ayrıca doğrulayın",
+        "paragraphs": [
+          "Yola çıkışı planlamadan önce fuarın adını ve düzenlendiği yeri organizatörden doğrulayın. “Belgrad’da bir fuar” yeterli bir varış noktası değildir: Fuarın adı tek başına hangi girişin kullanılacağını, malzemelerin nasıl indirileceğini veya ekibin nereye park edebileceğini göstermez.",
+          "Organizatörden varış adresini ve teşhir malzemelerinin içeri alınmasına ilişkin talimatları isteyin. Ekip Belgrad Nikola Tesla Havalimanı üzerinden geliyorsa Belgrad Turizm Örgütü, danışma noktasının dış hatlar geliş bölümündeki bagaj alım alanında bulunduğunu ve görevlilerin varış noktasına giden güzergâhlar hakkında bilgi verebildiğini belirtiyor. Bu güzergâh bilgisi, organizatörün mekâna ilişkin talimatlarının yerine geçmez."
+        ]
+      },
+      {
+        "heading": "Ölçüleri araç talebine dönüştürün",
+        "paragraphs": [
+          "Public Rent a Car’ın araç kataloğunda listelenen araçları karşılaştırabilir ve kiralama tarihleriniz için müsaitlik talep edebilirsiniz. Bir aday belirledikten sonra operatöre eşya listenizi ve kullanılabilir kalması gereken arka koltuk düzenini gönderin. Şunu sorun: “Teklif edebileceğiniz aracın, bu koltuklar kullanılabilir durumdayken yükleme açıklığının ve yükleme zemininin kullanılabilir ölçüleri nedir?”",
+          "Yerleştirme planına güvenmeden önce aracı ve ölçülerini operatörle doğrulayın; katalogdaki bir kayıt, hangi aracın müsait olacağını tek başına göstermez. Ölçtüğünüz çantalar gerekli koltuklar kullanılabilir durumdayken açıklıktan geçmiyorsa farklı bir araç talep edin veya teşhir malzemelerinin bir kısmını ayrı taşımayı planlayın."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Havalimanı turist danışma noktası",
+        "url": "https://www.tob.rs/en/info/tic/tourist-info-center-airport"
+      },
+      {
+        "label": "Araç kataloğu",
+        "url": "https://publicrentacar.rs/tr/cars/"
+      }
+    ],
+    "title": "Fuar numune çantaları için hatchback mi, station wagon mı?"
+  }
+}
