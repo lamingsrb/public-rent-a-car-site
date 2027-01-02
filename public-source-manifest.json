@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "lamingsrb/public_rent_a_car",
-  "sourceRevision": "c64e87f52bb15d2295afa982250598b8d467acba",
+  "sourceRevision": "e08711efcfe0856fedd4040fe271043c296c9d70",
   "sourceTreeClean": true,
   "localBootstrap": false,
   "hashAlgorithm": "sha256",
-  "contentSHA256": "9802a212febe1a4ab7fa188d6860fcc6dffa7a3c97949508307f507c5592bb97",
+  "contentSHA256": "c928df1221b3aaac54a615a45cb37be8519ffd411044935449361b0983d1a335",
   "files": [
     {
       "path": ".github/workflows/deploy-vercel.yml",
@@ -89,6 +89,12 @@
       "path": "blog/posts/choose-belgrade-rental-car.json",
       "bytes": 13209,
       "sha256": "b83af4f96f669e1424d40614fe98f21ca6e288692266f997980f19855ed3fcd2",
+      "kind": "copied"
+    },
+    {
+      "path": "blog/posts/kosmaj-family-day-trip-car-or-crossover.json",
+      "bytes": 14370,
+      "sha256": "055b64fddab3f4afb119fcfb4c7d922fd25cee5619f49cade90a47464f259dd2",
       "kind": "copied"
     },
     {
